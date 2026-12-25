@@ -1,0 +1,9 @@
+node_modules/
+dist/
+index.html
+/lab/
+/info/
+/projects/
+/404.html
+.vercel/
+.env*

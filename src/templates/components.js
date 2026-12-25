@@ -1,0 +1,132 @@
+import { categories, categoryLabels } from '../../content/categories.js';
+import { profile } from '../../content/profile.js';
+
+const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => entities[char]);
+export const categoryText = (ids = []) => esc(ids.map((id) => categoryLabels[id]).join(' / '));
+const arrowDirections = { '→': 'right', '←': 'left', '↑': 'up', '↓': 'down', '↗': 'diagonal' };
+export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[glyph]}" aria-hidden="true"></span>`;
+
+export function shell({ title, description, current, body }) {
+  const links = [
+    ['Work', current === 'home' ? '#work' : '/#work'],
+    ['Lab', '/lab/'],
+    ['Info', '/info/'],
+  ];
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${esc(description || profile.intro)}">
+  <meta name="theme-color" content="#faf9f6">
+  <title>${esc(title ? `${title} — ${profile.name}` : `${profile.name} — Design Portfolio`)}</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/styles/site.css">
+  <script type="module" src="/src/client/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="nav-brand" href="${current === 'home' ? '#top' : '/#top'}">${esc(profile.name)}</a>
+      <ul class="nav-links">${links.map(([label, href]) =>
+        `<li><a href="${href}"${current === label.toLowerCase() ? ' aria-current="page"' : ''}>${label}</a></li>`,
+      ).join('')}</ul>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">${body}</main>
+  <footer class="wrap footer">
+    <a href="/#top">${esc(profile.name)}</a>
+    <a href="#top">Back to top ${arrow('↑')}</a>
+  </footer>
+</body>
+</html>`;
+}
+
+export function nameVisual(name, visual) {
+  if (visual.type === 'image') {
+    return `<h1 class="hero-name hero-name--image"><img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt="${esc(name)}" fetchpriority="high"></h1>`;
+  }
+
+  const split = Math.max(0, name.length - (visual.accentLetters ?? 0));
+  return `<h1 class="hero-name"><span>${esc(name.slice(0, split))}</span><em>${esc(name.slice(split))}</em></h1>`;
+}
+
+export function marquee(label) {
+  const group = `<span class="marquee-group">${Array.from({ length: 6 }, () =>
+    `<span>${esc(label)}</span><span class="marquee-star"></span>`,
+  ).join('')}</span>`;
+  return `<div class="marquee">
+    <div class="marquee-viewport" aria-hidden="true"><div class="marquee-track">${group}${group}</div></div>
+    <button class="marquee-toggle" type="button" aria-label="Pause scrolling banner" aria-pressed="false" hidden></button>
+  </div>`;
+}
+
+export function filters() {
+  const options = [{ id: 'all', label: 'All' }, ...categories];
+  return `<div class="filter-bar">
+    <fieldset class="filters" hidden>
+      <legend class="sr-only">Filter work by category</legend>
+      ${options.map(({ id, label }) => `<label class="filter">
+        <input class="sr-only" type="radio" name="work-category" value="${esc(id)}"${id === 'all' ? ' checked' : ''}>
+        <span>${esc(label)}</span>
+      </label>`).join('')}
+    </fieldset>
+    <p class="work-count" role="status" aria-live="polite"></p>
+  </div>`;
+}
+
+export function media(item, { priority = false, sizes = '(min-width: 760px) 50vw, 100vw' } = {}) {
+  if (!item) {
+    return `<div class="media-placeholder">
+      <span class="placeholder-corner" aria-hidden="true"></span>
+      <span class="placeholder-label">Preview pending</span>
+    </div>`;
+  }
+  if (item.type === 'video') {
+    return `<video controls playsinline preload="none" width="${esc(item.width)}" height="${esc(item.height)}"
+      ${item.poster ? `poster="${esc(item.poster)}"` : ''} aria-label="${esc(item.alt)}">
+      <source src="${esc(item.src)}"${item.mime ? ` type="${esc(item.mime)}"` : ''}>
+      ${item.captions ? `<track kind="captions" src="${esc(item.captions.src)}" srclang="${esc(item.captions.lang || 'en')}" label="${esc(item.captions.label || 'English')}">` : ''}
+    </video>`;
+  }
+  return `<img src="${esc(item.src)}" width="${esc(item.width)}" height="${esc(item.height)}" alt="${esc(item.alt)}"
+    ${item.srcset ? `srcset="${esc(item.srcset)}" sizes="${esc(sizes)}"` : ''}
+    ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+
+function cardMedia(item, options) {
+  if (item?.type === 'video' && item.poster) {
+    return media({ ...item, type: 'image', src: item.poster, srcset: null }, options);
+  }
+  return media(item, options);
+}
+
+export function card(item, { section = 'work', index = 0 } = {}) {
+  const placeholder = item.status === 'placeholder';
+  const isWork = section === 'work';
+  const href = item.slug && !placeholder
+    ? `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/`
+    : (placeholder ? null : item.demo);
+  const meta = isWork ? categoryText(item.categories) : esc(item.summary);
+  const description = `<div class="card-caption">
+    <div><h3>${esc(item.title)}</h3>${meta ? `<p>${meta}</p>` : ''}</div>
+    ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
+  </div>`;
+  const cover = item.cover?.type === 'video' && !item.cover.poster && href
+    ? `<div class="card-media">${media(item.cover)}</div>`
+    : null;
+  const inside = `${cover ? '' : `<div class="card-media">${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
+
+  return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
+    ${cover || ''}
+    ${href ? `<a class="card-link" href="${esc(href)}"${isWork ? ' data-project-link' : ''}>${inside}</a>` : inside}
+  </article>`;
+}
+
+export function actionLink(href, label, glyph = '↗', attrs = '') {
+  return href ? `<a class="action" href="${esc(href)}"${attrs}>${esc(label)} ${arrow(glyph)}</a>` : '';
+}

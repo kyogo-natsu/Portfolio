@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Silkscreen;
+  src: url('/fonts/silkscreen.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --paper: #faf9f6;
+  --ink: #1b1919;
+  --muted: #58534f;
+  --line: #dcd8d2;
+  --placeholder: #efede9;
+  --plum: #b6075f;
+  --yellow: #f3fa4e;
+  --font-body: Inter, Arial, sans-serif;
+  --font-display: Inter, Arial, sans-serif;
+  --font-accent: Georgia, 'Times New Roman', serif;
+  --font-label: Silkscreen, 'Courier New', monospace;
+  --gutter: clamp(1.125rem, 4vw, 4.25rem);
+  --content-width: 100rem;
+  --space-xs: .5rem;
+  --space-sm: 1rem;
+  --space-md: clamp(1.25rem, 2.4vw, 2.25rem);
+  --space-lg: clamp(2.25rem, 5.4vw, 5.5rem);
+  --header-height: 4.375rem;
+  --motion-fast: 180ms;
+}
