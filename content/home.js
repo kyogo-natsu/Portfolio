@@ -1,4 +1,5 @@
 export const home = {
+  featuredProjectSlugs: ['the-blue-i-could-not-keep'],
   activeNameVisual: 'type',
   nameVisuals: {
     type: { type: 'wordmark', accentLetters: 1 },

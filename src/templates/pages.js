@@ -4,7 +4,7 @@ import { actionLink, arrow, card, categoryText, esc, filters, marquee, media, na
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 
-export function homePage(projects) {
+export function homePage(featured) {
   const variants = Object.entries(home.nameVisuals);
   const visualPicker = variants.length > 1 ? `<label class="visual-picker" hidden>Name artwork
     <select data-name-picker>${variants.map(([id, visual]) => `<option value="${esc(id)}"${id === home.activeNameVisual ? ' selected' : ''}>${esc(visual.label ?? id)}</option>`).join('')}</select>
@@ -24,11 +24,23 @@ export function homePage(projects) {
         <h2 id="work-title" class="sr-only">Selected Work</h2>
         ${marquee('Selected Work')}
         <div class="wrap work-content">
-          ${filters()}
-          <div class="card-grid">${projects.map((project, index) => card(project, { index })).join('')}</div>
-          <p class="empty" data-work-empty${projects.length ? ' hidden' : ''}>No projects in this category yet.</p>
+          ${featured.length ? `<div class="card-grid">${featured.map((project, index) => card(project, { index, featured: true })).join('')}</div>` : ''}
+          <div class="actions">${actionLink('/work/', 'View all work', '→')}</div>
         </div>
       </section>`,
+  });
+}
+
+export function workPage(projects) {
+  return shell({
+    title: 'Work',
+    current: 'work',
+    body: `<section class="wrap inner-page" data-work-list aria-labelledby="work-page-title">
+      <header class="work-heading"><h1 id="work-page-title">Work</h1></header>
+      ${filters()}
+      <div class="card-grid">${projects.map((project, index) => card(project, { index, heading: 'h2' })).join('')}</div>
+      <p class="empty" data-work-empty${projects.length ? ' hidden' : ''}>No projects in this category yet.</p>
+    </section>`,
   });
 }
 
@@ -51,7 +63,7 @@ export function detailPage(item, section = 'work') {
     title: item.title,
     description: item.summary,
     body: `<article class="detail wrap">
-      <a class="back-link" href="${isWork ? '/#work' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} Back to ${isWork ? 'work' : 'Lab'}</a>
+      <a class="back-link" href="${isWork ? '/work/' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} <span>Back to ${isWork ? 'work' : 'Lab'}</span></a>
       <header class="detail-heading">
         ${isWork ? `<p class="eyebrow">${categoryText(item.categories)}</p>` : ''}
         <h1>${esc(item.title)}</h1>

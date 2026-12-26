@@ -10,7 +10,7 @@ export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[gly
 
 export function shell({ title, description, current, body }) {
   const links = [
-    ['Work', current === 'home' ? '#work' : '/#work'],
+    ['Work', '/work/'],
     ['Lab', '/lab/'],
     ['Info', '/info/'],
   ];
@@ -105,15 +105,15 @@ function cardMedia(item, options) {
   return media(item, options);
 }
 
-export function card(item, { section = 'work', index = 0 } = {}) {
+export function card(item, { section = 'work', index = 0, featured = false, heading = 'h3' } = {}) {
   const placeholder = item.status === 'placeholder';
   const isWork = section === 'work';
   const href = item.slug && !placeholder
-    ? `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/`
+    ? `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/${featured ? '?from=home' : ''}`
     : (placeholder ? null : item.demo);
   const meta = isWork ? categoryText(item.categories) : esc(item.summary);
   const description = `<div class="card-caption">
-    <div><h3>${esc(item.title)}</h3>${meta ? `<p>${meta}</p>` : ''}</div>
+    <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
   const cover = item.cover?.type === 'video' && !item.cover.poster && href
@@ -121,7 +121,7 @@ export function card(item, { section = 'work', index = 0 } = {}) {
     : null;
   const inside = `${cover ? '' : `<div class="card-media">${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
 
-  return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
+  return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork && !featured ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}
     ${href ? `<a class="card-link" href="${esc(href)}"${isWork ? ' data-project-link' : ''}>${inside}</a>` : inside}
   </article>`;

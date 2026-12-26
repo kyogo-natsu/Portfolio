@@ -1,13 +1,19 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { home } from '../content/home.js';
 import { experiments, labIntro } from '../content/lab.js';
 import { projects } from '../content/projects.js';
-import { detailPage, homePage, infoPage, labPage, notFoundPage } from '../src/templates/pages.js';
+import { detailPage, homePage, infoPage, labPage, notFoundPage, workPage } from '../src/templates/pages.js';
 
 export async function generatePages() {
+  const projectsBySlug = new Map(projects
+    .filter((project) => project.slug && project.status !== 'placeholder')
+    .map((project) => [project.slug, project]));
+  const featured = home.featuredProjectSlugs.map((slug) => projectsBySlug.get(slug)).filter(Boolean);
   const pages = new Map([
-    ['index.html', homePage(projects)],
+    ['index.html', homePage(featured)],
+    ['work/index.html', workPage(projects)],
     ['info/index.html', infoPage()],
     ['lab/index.html', labPage(experiments, labIntro)],
     ['404.html', notFoundPage()],

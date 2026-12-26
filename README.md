@@ -1,6 +1,6 @@
 # Mingqing portfolio
 
-The homepage contains the name, introduction, and the only work list. Work links to `/#work`. Project details, Lab, and Info each have their own URL.
+The homepage contains the name, introduction, and selected projects. The navigation links to `/work/` for the full, filterable collection. Project details, Lab, and Info each have their own URL.
 
 ## Run locally
 
@@ -22,11 +22,14 @@ npm run preview
 | Project order, category membership, media, detail sections, and live links | `content/projects.js` |
 | Lab experiments | `content/lab.js` |
 | Name artwork and available variants | `content/home.js` |
+| Homepage featured projects and their order | `content/home.js` |
 | Colors, typography, and shared spacing | `src/styles/theme.css` |
 | Home layout, work grid, and motion | `src/styles/site.css` |
 | Reusable markup | `src/templates/` |
 
 Projects appear in array order. Use category IDs in `categories` to include a project in multiple filters. Set `status: 'placeholder'` for a slot awaiting material. A placeholder has no detail link. Remove it when a confirmed project takes its place.
+
+List published project slugs in `home.featuredProjectSlugs` in the order they should appear on the homepage.
 
 A project with a `slug` gets a standalone detail page. Add background, process, design decisions, and outcomes as ordered `blocks` using `type: 'text'`, `heading`, and a `text` array. Add `image` or `video` blocks with `src`, `width`, `height`, `alt`, and an optional `caption`. Videos support `poster` and a captions track. For team projects, set `team: true` and fill `contributions` with the designer’s own role and work. Add `demo` only when an external demo is ready. Lab entries can use the same media and block fields, with a `slug` for a detail page or a `demo` for a direct link.
 

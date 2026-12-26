@@ -130,6 +130,7 @@ img, video { display: block; width: 100%; height: auto; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 .work-content { padding-block: var(--space-md) var(--space-lg); }
+.work-heading { margin-bottom: var(--space-md); }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
 .filters { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
 .filter { cursor: pointer; position: relative; }
@@ -157,7 +158,7 @@ img, video { display: block; width: 100%; height: auto; }
 .card-media img { transition: transform .42s ease; }
 .card-link:hover img { transform: scale(1.025); }
 .card-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs); padding-top: var(--space-sm); }
-.card-caption h3 { font: 650 clamp(1.2rem, 4.3cqw, 1.75rem)/1.15 var(--font-display); letter-spacing: -.042em; }
+.card-title { font: 650 clamp(1.2rem, 4.3cqw, 1.75rem)/1.15 var(--font-display); letter-spacing: -.042em; }
 .card-caption p { margin-top: .38rem; color: var(--muted); font-size: .85rem; }
 .card-caption > .arrow { display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; width: 2.35rem; height: 2.35rem; flex: none; }
 .card-link:hover .card-caption > .arrow { background: var(--yellow); border-color: var(--ink); }

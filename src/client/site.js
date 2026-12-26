@@ -1,4 +1,4 @@
-const work = document.querySelector('#work');
+const work = document.querySelector('[data-work-list]');
 const returnLink = document.querySelector('[data-work-return]');
 const snapshotKey = 'mingqing-work-return';
 
@@ -87,7 +87,13 @@ if (work) {
   });
 }
 
-if (returnLink && new URL(location.href).searchParams.get('from') === 'work') {
+const detailSource = new URL(location.href).searchParams.get('from');
+if (returnLink && detailSource === 'home') {
+  returnLink.href = '/#work';
+  returnLink.querySelector('span:last-child').textContent = 'Back to selected work';
+}
+
+if (returnLink && detailSource === 'work') {
   const state = savedWork();
   if (state) {
     const url = new URL(returnLink.href);
