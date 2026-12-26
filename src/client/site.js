@@ -1,3 +1,4 @@
+import { setupWordmark } from './wordmark.js';
 import { setupHomeStrips } from './home-strips.js';
 
 const work = document.querySelector('[data-work-list]');
@@ -105,16 +106,8 @@ if (returnLink && detailSource === 'work') {
   }
 }
 
-const picker = document.querySelector('[data-name-picker]');
-if (picker) {
-  const artwork = document.querySelector('[data-name-art]');
-  const variants = [...document.querySelectorAll('[data-name-variant]')];
-  picker.closest('label').hidden = false;
-  picker.addEventListener('change', () => {
-    const visual = variants.find((variant) => variant.dataset.nameVariant === picker.value);
-    if (visual) artwork.replaceChildren(visual.content.cloneNode(true));
-  });
-}
+const wordmark = document.querySelector('[data-wordmark]');
+if (wordmark) setupWordmark(wordmark);
 
 const homeStrips = document.querySelector('[data-home-strips]');
 if (homeStrips) setupHomeStrips(homeStrips);

@@ -49,13 +49,16 @@ export function shell({ title, description, current, body }) {
 </html>`;
 }
 
-export function nameVisual(name, visual) {
-  if (visual.type === 'image') {
-    return `<h1 class="hero-name hero-name--image"><img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt="${esc(name)}" fetchpriority="high"></h1>`;
-  }
-
-  const split = Math.max(0, name.length - (visual.accentLetters ?? 0));
-  return `<h1 class="hero-name"><span>${esc(name.slice(0, split))}</span><em>${esc(name.slice(split))}</em></h1>`;
+export function nameVisual(id, visual, active) {
+  return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
+    <span class="wordmark-image">
+      <img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt=""
+        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) 52vw, 84vw"` : ''}
+        ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
+      ${id === 'pixel' ? `<canvas width="${visual.width * 4}" height="${visual.height * 4}" hidden></canvas>` : ''}
+      ${id === 'volume' ? `<span class="wordmark-glint" style="--glint-mask: url('${esc(visual.src)}')"></span>` : ''}
+    </span>
+  </span>`;
 }
 
 export function marquee(label) {

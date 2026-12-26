@@ -18,24 +18,45 @@
   height: 100%;
   padding-block: clamp(1rem, 2.25svh, 1.75rem);
 }
-.hero-name {
-  --shadow-step: clamp(.7px, .1vw, 1.4px);
-  font: 900 min(18.4vw, 31svh, 20rem)/.88 var(--font-project);
-  letter-spacing: -.065em;
-  white-space: nowrap;
-  padding-inline-end: .055em;
-  text-shadow:
-    var(--shadow-step) var(--shadow-step) var(--yellow),
-    calc(2 * var(--shadow-step)) calc(2 * var(--shadow-step)) var(--yellow),
-    calc(3 * var(--shadow-step)) calc(3 * var(--shadow-step)) var(--yellow),
-    calc(4 * var(--shadow-step)) calc(4 * var(--shadow-step)) var(--yellow),
-    calc(5 * var(--shadow-step)) calc(5 * var(--shadow-step)) var(--yellow),
-    calc(6 * var(--shadow-step)) calc(6 * var(--shadow-step)) var(--yellow);
+.hero-art {
+  position: relative;
+  width: min(84vw, 65rem);
+  height: clamp(5rem, 30vw, 12rem);
+  margin: 0;
 }
-.hero-name em { font: inherit; }
-.hero-name:not(.hero-name--image) { padding-block-end: .095em; }
-.hero-name--image { width: 100%; }
-.hero-name--image img { max-height: 36svh; object-fit: contain; }
+.wordmark-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.wordmark-image { position: relative; max-width: 100%; max-height: 100%; }
+.wordmark-image img { width: auto; max-width: 100%; max-height: var(--wordmark-max-height, 12rem); }
+[data-name-variant="pixel"] .wordmark-image { width: 96%; }
+[data-name-variant="pixel"] img,
+[data-name-variant="pixel"] canvas { image-rendering: pixelated; width: 100%; }
+[data-name-variant="pixel"] canvas { position: absolute; inset: 0; height: 100%; }
+[data-name-variant="volume"] .wordmark-image { width: 94%; }
+.wordmark-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(108deg, transparent 36%, rgb(255 243 244 / .25) 50%, transparent 64%) 100% 50% / 260% 100%;
+  mask: var(--glint-mask) center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-name-variant="volume"].is-entering .wordmark-glint { animation: wordmark-glint 850ms ease-out both; }
+[data-name-variant="collage"].is-entering .wordmark-image { animation: collage-settle 260ms ease-out both; }
+@keyframes wordmark-glint {
+  0% { background-position-x: 100%; opacity: 0; }
+  24%, 72% { opacity: 1; }
+  100% { background-position-x: 0%; opacity: 0; }
+}
+@keyframes collage-settle {
+  from { transform: translateY(4px) rotate(-.7deg); }
+  to { transform: translateY(0) rotate(0); }
+}
 .hero p {
   max-width: 54em;
   text-align: center;
@@ -43,12 +64,52 @@
   text-wrap: balance;
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.45;
-  margin-top: clamp(.65rem, 1.7svh, 1.2rem);
+  margin-top: clamp(.55rem, 1.3svh, .95rem);
 }
-.hero-art { max-width: 100%; }
-.hero-art:has(img) { width: 100%; }
-.visual-picker { margin-top: var(--space-sm); font-size: .87rem; }
-.visual-picker select { margin-inline-start: .4rem; }
+.wordmark-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .2rem .7rem;
+  margin-top: .55rem;
+  font: 400 clamp(.68rem, 1vw, .85rem)/1.15 var(--font-label);
+}
+.wordmark-options {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.wordmark-options label { position: relative; cursor: pointer; }
+.wordmark-options span, .wordmark-sweep select {
+  display: inline-grid;
+  align-items: center;
+  padding-inline: .45rem;
+  min-height: 2rem;
+  border: 0;
+  border-radius: 0;
+  color: var(--yellow);
+  background: var(--black);
+}
+.wordmark-options input:checked + span { background: var(--yellow); color: var(--black); }
+.wordmark-options input:focus-visible + span,
+.wordmark-sweep select:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+.wordmark-sweep {
+  display: flex;
+  gap: .3rem;
+  align-items: center;
+  color: var(--black);
+}
+.wordmark-sweep[data-inactive] { display: none; }
+.wordmark-sweep select { font: inherit; cursor: pointer; }
+
+@media (max-width: 400px) {
+  .wordmark-controls { display: grid; justify-items: center; }
+  .wordmark-sweep[data-inactive] { display: flex; visibility: hidden; }
+}
 
 .strip-viewport {
   direction: ltr;
@@ -184,6 +245,7 @@
 .home-page .footer { padding-block-start: clamp(2.75rem, 5.5vw, 5rem); }
 
 @media (max-width: 759px) {
+  .hero-art { --wordmark-max-height: clamp(5rem, 30vw, 12rem); }
   .featured-card { --tile-inset: clamp(.625rem, 3.1vw, .9rem); }
 }
 
@@ -194,8 +256,11 @@
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
   .hero { container-type: size; }
-  .hero-name { font-size: min(18.4vw, 62cqh, 20rem); }
-  .hero-name--image img { max-height: 62cqh; }
+  .hero-art {
+    --wordmark-max-height: min(58cqh, calc(100cqh - 6rem), 17rem);
+    width: min(52vw, 65rem);
+    height: var(--wordmark-max-height);
+  }
   .featured-viewport { container-type: size; }
   .featured-link { --tile-size: 100cqh; }
 }

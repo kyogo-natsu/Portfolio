@@ -8,9 +8,17 @@ export const home = {
     'where-we-live',
   ],
   featuredCoverPlaceholders: true,
-  activeNameVisual: 'type',
+  activeNameVisual: 'collage',
+  pixelSweep: { default: 'diagonal', diagonalDegrees: -16, duration: 6800 },
   nameVisuals: {
-    type: { type: 'wordmark' },
-    // Add image entries with type, src, width, and height for collage, pixel or 3D versions.
+    collage: {
+      label: 'Collage', src: '/media/wordmark/collage.webp', small: '/media/wordmark/collage-720.webp',
+      width: 1440, height: 484,
+    },
+    pixel: { label: 'Pixel', src: '/media/wordmark/pixel.svg', width: 51, height: 10 },
+    volume: {
+      label: '3D', src: '/media/wordmark/volume.webp', small: '/media/wordmark/volume-720.webp',
+      width: 1440, height: 345,
+    },
   },
 };
