@@ -177,9 +177,8 @@ img, video { display: block; width: 100%; height: auto; }
   justify-content: space-between;
   gap: var(--space-xs) var(--space-md);
   padding-block: var(--space-lg) var(--space-md);
-  font: 400 var(--font-size-navigation)/1.25 var(--font-label);
+  font: 400 var(--font-size-control)/1.25 var(--font-label);
 }
-.footer a:first-child { font-weight: 700; }
 .footer a:last-child { margin-inline-start: auto; }
 
 @media (max-width: 759px) {
