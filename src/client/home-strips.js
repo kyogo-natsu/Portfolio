@@ -99,10 +99,11 @@ export function setupHomeStrips(section) {
     }
   }
 
-  section.addEventListener('pointerenter', (event) => {
+  const featured = section.querySelector('.featured-viewport');
+  featured?.addEventListener('pointerenter', (event) => {
     if (event.pointerType === 'mouse') hovered = true;
   });
-  section.addEventListener('pointerleave', () => {
+  featured?.addEventListener('pointerleave', () => {
     hovered = false;
     updateLoop();
   });
