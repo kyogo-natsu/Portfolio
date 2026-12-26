@@ -41,7 +41,7 @@ export function shell({ title, description, current, body }) {
   <main id="main" tabindex="-1">${body}</main>
   <footer class="site-footer">
     <div class="wrap footer">
-      <a href="/#top">${esc(profile.fullName)} / Portfolio</a>
+      <a href="/#top">${esc(profile.fullName)} | Portfolio</a>
       <a href="/info/">About &amp; Contact</a>
     </div>
   </footer>

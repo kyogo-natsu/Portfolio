@@ -80,6 +80,7 @@
 .featured-viewport { min-width: 0; }
 .featured-group { display: flex; flex: none; }
 .featured-card {
+  --tile-inset: clamp(.65rem, 2.6svh, 1.75rem);
   --tile-bg: var(--neon-pink);
   --tile-fg: var(--neon-green);
   --tile-label-stroke: var(--green-shadow);
@@ -126,7 +127,7 @@
 .featured-caption {
   min-width: 0;
   container-type: inline-size;
-  padding: clamp(.48rem, 1.05svh, 1.05rem);
+  padding: var(--tile-inset);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -134,28 +135,30 @@
   text-align: left;
 }
 .featured-caption h3 {
-  font: 900 clamp(.95rem, 14cqw, 3.25rem)/.98 var(--font-project);
+  font: 900 clamp(.95rem, 16.25cqw, 3.75rem)/1.15 var(--font-project);
   letter-spacing: -.048em;
+  text-wrap: balance;
   -webkit-text-stroke: clamp(1.2px, .18vw, 3px) var(--yellow);
   paint-order: stroke fill;
 }
 .featured-tags {
   list-style: none;
   padding: 0;
-  font: 700 min(6.65cqw, .875rem)/1.38 var(--font-label);
+  font: 700 min(7.05cqw, 1rem)/1.65 var(--font-label);
+  letter-spacing: -.035em;
   -webkit-text-stroke: .7px var(--tile-label-stroke);
   paint-order: stroke fill;
 }
 .featured-tags li { white-space: nowrap; }
 .featured-link > .arrow {
   position: absolute;
-  top: .65rem;
-  right: .65rem;
+  top: var(--tile-inset);
+  right: var(--tile-inset);
   width: 1.65em;
   height: 1.65em;
   font-size: 1.1rem;
-  color: var(--neon-pink);
-  background: var(--black);
+  color: var(--tile-fg);
+  background: var(--tile-bg);
 }
 .featured-link:is(:hover, :focus-visible, :active) > .arrow { color: var(--yellow); }
 .featured-actions {
@@ -172,7 +175,11 @@
   font-weight: 900;
 }
 .featured-actions .action:focus-visible { outline-color: var(--yellow); }
-.home-page .footer { padding-block-start: var(--space-md); }
+.home-page .footer { padding-block-start: clamp(2.75rem, 5.5vw, 5rem); }
+
+@media (max-width: 759px) {
+  .featured-card { --tile-inset: clamp(.625rem, 3.1vw, .9rem); }
+}
 
 @media (min-width: 760px) and (min-height: 480px) {
   html:has(.home-page) { --header-height: clamp(3.5rem, 11dvh, 5.375rem); }
