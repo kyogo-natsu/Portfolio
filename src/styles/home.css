@@ -77,7 +77,12 @@
   grid-template-rows: auto minmax(0, 1fr);
   min-height: 0;
 }
-.featured-viewport { min-width: 0; }
+.featured-viewport {
+  min-width: 0;
+  overflow-y: hidden;
+  background: var(--black);
+}
+.featured-viewport > .strip-track { overflow-y: clip; }
 .featured-group { display: flex; flex: none; }
 .featured-card {
   --tile-inset: clamp(.65rem, 2.6svh, 1.75rem);
@@ -96,6 +101,7 @@
   display: grid;
   position: relative;
   grid-template-columns: var(--tile-size) calc(var(--tile-size) * 1.5);
+  grid-template-rows: minmax(0, 1fr);
   height: var(--tile-size);
   text-decoration: none;
   background: var(--tile-bg);
