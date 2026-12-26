@@ -12,6 +12,20 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Silkscreen;
+  src: url('/fonts/silkscreen-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Google Sans Flex';
+  src: url('/fonts/google-sans-flex-black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   --paper: #faf9f6;
   --ink: #1b1919;
@@ -19,10 +33,15 @@
   --line: #dcd8d2;
   --placeholder: #efede9;
   --plum: #b6075f;
-  --yellow: #f3fa4e;
+  --black: #080808;
+  --white: #fff;
+  --neon-pink: #f71992;
+  --neon-green: #21e500;
+  --green-shadow: #124400;
+  --yellow: #f5fc47;
   --font-body: Inter, Arial, sans-serif;
   --font-display: Inter, Arial, sans-serif;
-  --font-accent: Georgia, 'Times New Roman', serif;
+  --font-project: 'Google Sans Flex', Inter, Arial, sans-serif;
   --font-label: Silkscreen, 'Courier New', monospace;
   --gutter: clamp(1.125rem, 4vw, 4.25rem);
   --content-width: 100rem;
@@ -30,6 +49,6 @@
   --space-sm: 1rem;
   --space-md: clamp(1.25rem, 2.4vw, 2.25rem);
   --space-lg: clamp(2.25rem, 5.4vw, 5.5rem);
-  --header-height: 4.375rem;
+  --header-height: 5.375rem;
   --motion-fast: 180ms;
 }

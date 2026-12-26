@@ -5,6 +5,7 @@ const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '
 
 export const esc = (value = '') => String(value).replace(/[&<>"']/g, (char) => entities[char]);
 export const categoryText = (ids = []) => esc(ids.map((id) => categoryLabels[id]).join(' / '));
+export const projectTags = (item) => item.tags ? esc(item.tags.join(' · ')) : categoryText(item.categories);
 const arrowDirections = { '→': 'right', '←': 'left', '↑': 'up', '↓': 'down', '↗': 'diagonal' };
 export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[glyph]}" aria-hidden="true"></span>`;
 
@@ -56,12 +57,34 @@ export function nameVisual(name, visual) {
 }
 
 export function marquee(label) {
-  const group = `<span class="marquee-group">${Array.from({ length: 6 }, () =>
-    `<span>${esc(label)}</span><span class="marquee-star"></span>`,
-  ).join('')}</span>`;
+  const group = `<div class="marquee-group" data-scroll-group>${Array.from({ length: 6 }, () =>
+    `<span>${esc(label)}</span>`,
+  ).join('')}</div>`;
   return `<div class="marquee">
-    <div class="marquee-viewport" aria-hidden="true"><div class="marquee-track">${group}${group}</div></div>
-    <button class="marquee-toggle" type="button" aria-label="Pause scrolling banner" aria-pressed="false" hidden></button>
+    <div class="marquee-viewport strip-viewport" data-scroll-direction="right" aria-hidden="true">
+      <div class="strip-track">${group}</div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-label="Pause scrolling strips" aria-pressed="false" hidden></button>
+  </div>`;
+}
+
+export function featuredStrip(projects) {
+  return `<div class="featured-viewport strip-viewport" data-scroll-direction="left">
+    <div class="strip-track">
+      <div class="featured-group" data-scroll-group>
+        ${projects.map((item) => `<article class="featured-card">
+          <a class="featured-link" href="${projectUrl(item, true, 'home')}">
+            ${item.cover && (item.cover.type !== 'video' || item.cover.poster)
+              ? `<div class="featured-media">${cardMedia(item.cover, { sizes: '(min-width: 760px) 31vw, 58vw' })}</div>` : ''}
+            <div class="featured-caption">
+              ${arrow('↗')}
+              <h3>${esc(item.title)}</h3>
+              <p>${projectTags(item)}</p>
+            </div>
+          </a>
+        </article>`).join('')}
+      </div>
+    </div>
   </div>`;
 }
 
@@ -105,13 +128,17 @@ function cardMedia(item, options) {
   return media(item, options);
 }
 
-export function card(item, { section = 'work', index = 0, featured = false, heading = 'h3' } = {}) {
+function projectUrl(item, isWork, from) {
+  return `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/${from ? `?from=${from}` : ''}`;
+}
+
+export function card(item, { section = 'work', index = 0, heading = 'h3' } = {}) {
   const placeholder = item.status === 'placeholder';
   const isWork = section === 'work';
   const href = item.slug && !placeholder
-    ? `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/${featured ? '?from=home' : ''}`
+    ? projectUrl(item, isWork)
     : (placeholder ? null : item.demo);
-  const meta = isWork ? categoryText(item.categories) : esc(item.summary);
+  const meta = isWork ? projectTags(item) : esc(item.summary);
   const description = `<div class="card-caption">
     <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
@@ -121,7 +148,7 @@ export function card(item, { section = 'work', index = 0, featured = false, head
     : null;
   const inside = `${cover ? '' : `<div class="card-media">${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
 
-  return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork && !featured ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
+  return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}
     ${href ? `<a class="card-link" href="${esc(href)}"${isWork ? ' data-project-link' : ''}>${inside}</a>` : inside}
   </article>`;

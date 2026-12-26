@@ -1,3 +1,5 @@
+import { setupHomeStrips } from './home-strips.js';
+
 const work = document.querySelector('[data-work-list]');
 const returnLink = document.querySelector('[data-work-return]');
 const snapshotKey = 'mingqing-work-return';
@@ -114,24 +116,5 @@ if (picker) {
   });
 }
 
-const marquee = document.querySelector('.marquee');
-if (marquee) {
-  const toggle = marquee.querySelector('.marquee-toggle');
-  let pausedByUser = false;
-  let inView = true;
-  const setPlayState = () => marquee.classList.toggle('is-paused', pausedByUser || !inView);
-  marquee.classList.add('is-enabled');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    pausedByUser = !pausedByUser;
-    toggle.setAttribute('aria-pressed', String(pausedByUser));
-    setPlayState();
-  });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      setPlayState();
-    });
-    observer.observe(marquee);
-  }
-}
+const homeStrips = document.querySelector('[data-home-strips]');
+if (homeStrips) setupHomeStrips(homeStrips);

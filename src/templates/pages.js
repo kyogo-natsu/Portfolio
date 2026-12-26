@@ -1,6 +1,6 @@
 import { home } from '../../content/home.js';
 import { profile } from '../../content/profile.js';
-import { actionLink, arrow, card, categoryText, esc, filters, marquee, media, nameVisual, shell } from './components.js';
+import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 
@@ -12,21 +12,19 @@ export function homePage(featured) {
   return shell({
     current: 'home',
     body: `
-      <section class="hero wrap" aria-label="Introduction">
+      <section class="hero" aria-label="Introduction"><div class="wrap hero-content">
         <div class="hero-art" data-name-art>${nameVisual(profile.name, home.nameVisuals[home.activeNameVisual])}</div>
         <p>${esc(profile.intro)}</p>
         ${visualPicker}
         ${visualPicker ? variants.map(([id, visual]) =>
           `<template data-name-variant="${esc(id)}">${nameVisual(profile.name, visual)}</template>`,
         ).join('') : ''}
-      </section>
-      <section id="work" class="work" aria-labelledby="work-title">
+      </div></section>
+      <section id="work" data-home-strips aria-labelledby="work-title">
         <h2 id="work-title" class="sr-only">Selected Work</h2>
         ${marquee('Selected Work')}
-        <div class="wrap work-content">
-          ${featured.length ? `<div class="card-grid">${featured.map((project, index) => card(project, { index, featured: true })).join('')}</div>` : ''}
-          <div class="actions">${actionLink('/work/', 'View all work', '→')}</div>
-        </div>
+        ${featured.length ? featuredStrip(featured) : ''}
+        <div class="wrap featured-actions">${actionLink('/work/', 'View all work', '→')}</div>
       </section>`,
   });
 }
@@ -65,7 +63,7 @@ export function detailPage(item, section = 'work') {
     body: `<article class="detail wrap">
       <a class="back-link" href="${isWork ? '/work/' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} <span>Back to ${isWork ? 'work' : 'Lab'}</span></a>
       <header class="detail-heading">
-        ${isWork ? `<p class="eyebrow">${categoryText(item.categories)}</p>` : ''}
+        ${isWork ? `<p class="eyebrow">${projectTags(item)}</p>` : ''}
         <h1>${esc(item.title)}</h1>
         ${item.summary ? `<p class="lede">${esc(item.summary)}</p>` : ''}
         <div class="actions">
