@@ -20,11 +20,11 @@ export function homePage(featured) {
           `<template data-name-variant="${esc(id)}">${nameVisual(profile.name, visual)}</template>`,
         ).join('') : ''}
       </div></section>
-      <section id="work" data-home-strips aria-labelledby="work-title">
+      <section id="work" class="featured-section" data-home-strips aria-labelledby="work-title">
         <h2 id="work-title" class="sr-only">Selected Work</h2>
         ${marquee('Selected Work')}
-        ${featured.length ? featuredStrip(featured) : ''}
-        <div class="wrap featured-actions">${actionLink('/work/', 'View all work', '→')}</div>
+        ${featured.length ? featuredStrip(featured, { placeholders: home.featuredCoverPlaceholders }) : ''}
+        <div class="featured-actions"><a class="featured-button" href="/work/">View all work ${arrow('→')}</a></div>
       </section>`,
   });
 }

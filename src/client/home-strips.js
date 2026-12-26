@@ -1,29 +1,26 @@
 const pixelsPerSecond = 52;
 
 export function setupHomeStrips(section) {
-  const toggle = section.querySelector('.marquee-toggle');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const strips = [...section.querySelectorAll('[data-scroll-direction]')].map((viewport) => ({
     viewport,
     group: viewport.querySelector('[data-scroll-group]'),
     direction: viewport.dataset.scrollDirection === 'left' ? 1 : -1,
     visible: false,
-    hovered: false,
     touched: false,
-    focused: false,
     wasMoving: false,
     length: 0,
     position: 0,
     copies: [],
   }));
 
-  let userPaused = false;
+  let hovered = false;
+  let focused = false;
   let frame = null;
   let lastTime = null;
 
   function canMove(strip) {
-    return !motion.matches && !userPaused && strip.visible && strip.length > 0
-      && !strip.hovered && !strip.touched && !strip.focused;
+    return !motion.matches && !hovered && !focused && strip.visible && strip.length > 0 && !strip.touched;
   }
 
   function updateLoop() {
@@ -85,13 +82,6 @@ export function setupHomeStrips(section) {
     sizes.observe(viewport);
     sizes.observe(group);
 
-    viewport.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse') strip.hovered = true;
-    });
-    viewport.addEventListener('pointerleave', () => {
-      strip.hovered = false;
-      updateLoop();
-    });
     viewport.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse') return;
       clearTimeout(touchRelease);
@@ -107,27 +97,28 @@ export function setupHomeStrips(section) {
         }, 1800);
       }, { passive: true });
     }
-    viewport.addEventListener('focusin', () => { strip.focused = true; });
-    viewport.addEventListener('focusout', (event) => {
-      strip.focused = viewport.contains(event.relatedTarget);
-      updateLoop();
-    });
   }
 
+  section.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') hovered = true;
+  });
+  section.addEventListener('pointerleave', () => {
+    hovered = false;
+    updateLoop();
+  });
+  section.addEventListener('focusin', () => { focused = true; });
+  section.addEventListener('focusout', (event) => {
+    focused = section.contains(event.relatedTarget);
+    updateLoop();
+  });
+
   function updateMotion() {
-    toggle.hidden = motion.matches;
     for (const strip of strips) {
       updateCopies(strip);
       if (motion.matches) strip.viewport.scrollLeft = 0;
     }
     updateLoop();
   }
-
-  toggle.addEventListener('click', () => {
-    userPaused = !userPaused;
-    toggle.setAttribute('aria-pressed', String(userPaused));
-    updateLoop();
-  });
 
   motion.addEventListener('change', updateMotion);
   updateMotion();

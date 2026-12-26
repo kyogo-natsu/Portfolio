@@ -28,7 +28,7 @@ export function shell({ title, description, current, body }) {
   <link rel="stylesheet" href="/src/styles/site.css">
   <script type="module" src="/src/client/site.js"></script>
 </head>
-<body id="top">
+<body id="top"${current === 'home' ? ' class="home-page"' : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <nav class="nav wrap" aria-label="Main navigation">
@@ -39,10 +39,10 @@ export function shell({ title, description, current, body }) {
     </nav>
   </header>
   <main id="main" tabindex="-1">${body}</main>
-  <footer class="wrap footer">
+  ${current !== 'home' ? `<footer class="wrap footer">
     <a href="/#top">${esc(profile.name)}</a>
     <a href="#top">Back to top ${arrow('↑')}</a>
-  </footer>
+  </footer>` : ''}
 </body>
 </html>`;
 }
@@ -64,25 +64,29 @@ export function marquee(label) {
     <div class="marquee-viewport strip-viewport" data-scroll-direction="right" aria-hidden="true">
       <div class="strip-track">${group}</div>
     </div>
-    <button class="marquee-toggle button-face" type="button" aria-label="Pause scrolling strips" aria-pressed="false" hidden><span class="marquee-toggle-icon" aria-hidden="true"></span></button>
   </div>`;
 }
 
-export function featuredStrip(projects) {
+export function featuredStrip(projects, { placeholders = false } = {}) {
   return `<div class="featured-viewport strip-viewport" data-scroll-direction="left">
     <div class="strip-track">
       <div class="featured-group" data-scroll-group>
-        ${projects.map((item) => `<article class="featured-card">
+        ${projects.map((item) => {
+          const cover = !placeholders && item.cover && (item.cover.type !== 'video' || item.cover.poster);
+          const tags = item.tags ?? item.categories.map((id) => categoryLabels[id]);
+          return `<article class="featured-card">
           <a class="featured-link" href="${projectUrl(item, true, 'home')}">
             <div class="featured-caption">
               <h3>${esc(item.title)}</h3>
-              <p>${projectTags(item)}</p>
+              <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
-            ${item.cover && (item.cover.type !== 'video' || item.cover.poster)
-              ? `<div class="featured-media">${cardMedia(item.cover, { sizes: '(min-width: 760px) 27vw, 45vw' })}</div>` : ''}
+            <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${cover ? '' : ' aria-hidden="true"'}>
+              ${cover ? cardMedia(item.cover, { sizes: '(min-width: 760px) 75vh, 70vw' }) : ''}
+            </div>
             ${arrow('↗')}
           </a>
-        </article>`).join('')}
+        </article>`;
+        }).join('')}
       </div>
     </div>
   </div>`;

@@ -7,6 +7,7 @@ export const home = {
     'enough-hours-enough-rest',
     'where-we-live',
   ],
+  featuredCoverPlaceholders: true,
   activeNameVisual: 'type',
   nameVisuals: {
     type: { type: 'wordmark' },

@@ -13,6 +13,7 @@ export const projects = [
     categories: ['digital', 'editorial'],
     tags: ['Editorial Design', 'Web Design', 'Creative Coding', 'Photography'],
     summary: 'A physical archive of memories from a trip to Japan, explored through editorial design and an interactive website.',
+    featuredCoverFit: 'contain',
     cover: {
       type: 'image',
       src: '/media/blue/preview.webp',
