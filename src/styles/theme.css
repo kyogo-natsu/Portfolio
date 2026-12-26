@@ -43,6 +43,7 @@
   --font-display: Inter, Arial, sans-serif;
   --font-project: 'Google Sans Flex', Inter, Arial, sans-serif;
   --font-label: Silkscreen, 'Courier New', monospace;
+  --font-size-control: clamp(.9375rem, 1.25vw, 1.125rem);
   --gutter: clamp(1.125rem, 4vw, 4.25rem);
   --content-width: 100rem;
   --space-xs: .5rem;

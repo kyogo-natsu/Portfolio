@@ -64,7 +64,7 @@ export function marquee(label) {
     <div class="marquee-viewport strip-viewport" data-scroll-direction="right" aria-hidden="true">
       <div class="strip-track">${group}</div>
     </div>
-    <button class="marquee-toggle" type="button" aria-label="Pause scrolling strips" aria-pressed="false" hidden></button>
+    <button class="marquee-toggle button-face" type="button" aria-label="Pause scrolling strips" aria-pressed="false" hidden><span class="marquee-toggle-icon" aria-hidden="true"></span></button>
   </div>`;
 }
 
@@ -74,13 +74,13 @@ export function featuredStrip(projects) {
       <div class="featured-group" data-scroll-group>
         ${projects.map((item) => `<article class="featured-card">
           <a class="featured-link" href="${projectUrl(item, true, 'home')}">
-            ${item.cover && (item.cover.type !== 'video' || item.cover.poster)
-              ? `<div class="featured-media">${cardMedia(item.cover, { sizes: '(min-width: 760px) 31vw, 58vw' })}</div>` : ''}
             <div class="featured-caption">
-              ${arrow('↗')}
               <h3>${esc(item.title)}</h3>
               <p>${projectTags(item)}</p>
             </div>
+            ${item.cover && (item.cover.type !== 'video' || item.cover.poster)
+              ? `<div class="featured-media">${cardMedia(item.cover, { sizes: '(min-width: 760px) 27vw, 45vw' })}</div>` : ''}
+            ${arrow('↗')}
           </a>
         </article>`).join('')}
       </div>
@@ -95,7 +95,7 @@ export function filters() {
       <legend class="sr-only">Filter work by category</legend>
       ${options.map(({ id, label }) => `<label class="filter">
         <input class="sr-only" type="radio" name="work-category" value="${esc(id)}"${id === 'all' ? ' checked' : ''}>
-        <span>${esc(label)}</span>
+        <span class="button-face">${esc(label)}</span>
       </label>`).join('')}
     </fieldset>
     <p class="work-count" role="status" aria-live="polite"></p>
@@ -155,5 +155,5 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
 }
 
 export function actionLink(href, label, glyph = '↗', attrs = '') {
-  return href ? `<a class="action" href="${esc(href)}"${attrs}>${esc(label)} ${arrow(glyph)}</a>` : '';
+  return href ? `<a class="action button-face" href="${esc(href)}"${attrs}>${esc(label)} ${arrow(glyph)}</a>` : '';
 }
