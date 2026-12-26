@@ -161,10 +161,18 @@
 .featured-actions {
   display: grid;
   justify-items: start;
-  padding-block: var(--space-md);
+  padding-block-start: var(--space-md);
   padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2));
-  background: var(--neon-pink);
+  background: var(--black);
 }
+.featured-actions .action {
+  gap: .4rem;
+  padding-inline: .75rem;
+  font-family: var(--font-project);
+  font-weight: 900;
+}
+.featured-actions .action:focus-visible { outline-color: var(--yellow); }
+.home-page .footer { padding-block-start: var(--space-md); }
 
 @media (min-width: 760px) and (min-height: 480px) {
   html:has(.home-page) { --header-height: clamp(3.5rem, 11dvh, 5.375rem); }

@@ -27,7 +27,7 @@ export function homePage(featured) {
           ${featured.length ? featuredStrip(featured, { placeholders: home.featuredCoverPlaceholders }) : ''}
         </section>
       </div>
-      <div class="featured-actions">${actionLink('/work/', 'View all work', '→')}</div>`,
+      <div class="featured-actions">${actionLink('/work/', 'View my work', '→')}</div>`,
   });
 }
 
