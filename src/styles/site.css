@@ -3,9 +3,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--header-height) + 1px); }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1rem/1.55 var(--font-body); }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.55 var(--font-body);
+}
 body, main { min-width: 0; }
-main { min-height: 64vh; }
+main { flex: 1; min-height: 64vh; }
 [hidden] { display: none !important; }
 h1, h2, h3, p, ul, figure { margin: 0; }
 h1, h2, h3 { line-height: 1.06; }
@@ -49,40 +57,27 @@ img, video { display: block; width: 100%; height: auto; }
 .arrow--diagonal { --arrow-angle: -45deg; }
 
 .button-face {
-  --button-fill: var(--plum);
-  --button-trim: var(--yellow);
-  --button-cut: .65rem;
-  --button-shape: polygon(0 0, calc(100% - var(--button-cut)) 0, 100% var(--button-cut), 100% calc(100% - var(--button-cut)), calc(100% - var(--button-cut)) 100%, var(--button-cut) 100%, 0 calc(100% - var(--button-cut)));
-  position: relative;
-  isolation: isolate;
+  --button-fill: var(--yellow);
+  --button-text: var(--neon-pink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border: 0;
+  border: 1px solid var(--black);
+  border-radius: 0;
   padding: .7rem 1.05rem;
-  background: none;
-  color: var(--button-trim);
+  background: var(--button-fill);
+  box-shadow: 4px 4px 0 var(--neon-green);
+  color: var(--button-text);
   text-decoration: none;
   text-align: center;
   font: 700 var(--font-size-control)/1.15 var(--font-label);
 }
-.button-face::before, .button-face::after {
-  content: '';
-  position: absolute;
-  clip-path: var(--button-shape);
-  pointer-events: none;
-}
-.button-face::before { z-index: -2; inset: 0; background: var(--button-trim); }
-.button-face::after {
-  z-index: -1;
-  inset: 1px;
-  background: linear-gradient(var(--button-trim) 0 0) top left / .52rem .52rem no-repeat, var(--button-fill);
-}
 .button-face:is(:hover, :active, [aria-pressed="true"]), .filter input:checked + .button-face {
-  --button-fill: var(--yellow);
-  --button-trim: var(--plum);
+  --button-fill: var(--neon-pink);
+  --button-text: var(--yellow);
 }
+.button-face:focus-visible { outline-color: var(--black); outline-offset: 5px; }
 
 .header {
   position: sticky;
@@ -107,9 +102,9 @@ img, video { display: block; width: 100%; height: auto; }
 
 .work-heading { margin-bottom: var(--space-md); }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
-.filters { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+.filters { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
 .filter { cursor: pointer; position: relative; }
-.filter input:focus-visible + .button-face { outline: 2px solid var(--plum); outline-offset: 3px; }
+.filter input:focus-visible + .button-face { outline: 2px solid var(--black); outline-offset: 5px; }
 .work-count { color: var(--muted); font: 400 .75rem/1 var(--font-label); }
 .work-count:empty, .filter-bar:has(.filters[hidden]) { display: none; }
 
@@ -174,7 +169,17 @@ img, video { display: block; width: 100%; height: auto; }
 .detail-media figcaption { margin-top: var(--space-xs); color: var(--muted); font-size: .85rem; }
 .detail-text { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-md); padding-bottom: var(--space-lg); }
 .detail-text p { max-width: 60ch; }
-.footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); border-top: 1px solid var(--line); padding-block: var(--space-md); font: 400 .76rem/1.4 var(--font-label); }
+.site-footer { background: var(--paper); color: var(--ink); }
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  padding-block: var(--space-lg) var(--space-md);
+  font: 400 1rem/1.55 var(--font-body);
+}
+.footer a:last-child { margin-inline-start: auto; }
 
 @media (max-width: 759px) {
 

@@ -1,5 +1,6 @@
 export const profile = {
   name: 'Mingqing',
+  fullName: 'Mingqing Qian',
   intro: 'I’m Mingqing, a graphic designer working across brand identities, editorial design, and digital experiences.',
   about: [
     'I’m a graphic designer working across brand identities, editorial design, and digital experiences.',

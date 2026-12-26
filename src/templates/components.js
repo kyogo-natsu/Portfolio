@@ -39,10 +39,12 @@ export function shell({ title, description, current, body }) {
     </nav>
   </header>
   <main id="main" tabindex="-1">${body}</main>
-  ${current !== 'home' ? `<footer class="wrap footer">
-    <a href="/#top">${esc(profile.name)}</a>
-    <a href="#top">Back to top ${arrow('↑')}</a>
-  </footer>` : ''}
+  <footer class="site-footer">
+    <div class="wrap footer">
+      <a href="/#top">${esc(profile.fullName)} / Portfolio</a>
+      <a href="/info/">About &amp; Contact</a>
+    </div>
+  </footer>
 </body>
 </html>`;
 }

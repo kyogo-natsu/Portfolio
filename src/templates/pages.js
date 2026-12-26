@@ -7,25 +7,27 @@ const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).jo
 export function homePage(featured) {
   const variants = Object.entries(home.nameVisuals);
   const visualPicker = variants.length > 1 ? `<label class="visual-picker" hidden>Name artwork
-    <select data-name-picker>${variants.map(([id, visual]) => `<option value="${esc(id)}"${id === home.activeNameVisual ? ' selected' : ''}>${esc(visual.label ?? id)}</option>`).join('')}</select>
+    <select class="button-face" data-name-picker>${variants.map(([id, visual]) => `<option value="${esc(id)}"${id === home.activeNameVisual ? ' selected' : ''}>${esc(visual.label ?? id)}</option>`).join('')}</select>
   </label>` : '';
   return shell({
     current: 'home',
     body: `
-      <section class="hero" aria-label="Introduction"><div class="wrap hero-content">
-        <div class="hero-art" data-name-art>${nameVisual(profile.name, home.nameVisuals[home.activeNameVisual])}</div>
-        <p>${esc(profile.intro)}</p>
-        ${visualPicker}
-        ${visualPicker ? variants.map(([id, visual]) =>
-          `<template data-name-variant="${esc(id)}">${nameVisual(profile.name, visual)}</template>`,
-        ).join('') : ''}
-      </div></section>
-      <section id="work" class="featured-section" data-home-strips aria-labelledby="work-title">
-        <h2 id="work-title" class="sr-only">Selected Work</h2>
-        ${marquee('Selected Work')}
-        ${featured.length ? featuredStrip(featured, { placeholders: home.featuredCoverPlaceholders }) : ''}
-        <div class="featured-actions"><a class="featured-button" href="/work/">View all work ${arrow('→')}</a></div>
-      </section>`,
+      <div class="home-screen">
+        <section class="hero" aria-label="Introduction"><div class="wrap hero-content">
+          <div class="hero-art" data-name-art>${nameVisual(profile.name, home.nameVisuals[home.activeNameVisual])}</div>
+          <p>${esc(profile.intro)}</p>
+          ${visualPicker}
+          ${visualPicker ? variants.map(([id, visual]) =>
+            `<template data-name-variant="${esc(id)}">${nameVisual(profile.name, visual)}</template>`,
+          ).join('') : ''}
+        </div></section>
+        <section id="work" class="featured-section" data-home-strips aria-labelledby="work-title">
+          <h2 id="work-title" class="sr-only">Selected Work</h2>
+          ${marquee('Selected Work')}
+          ${featured.length ? featuredStrip(featured, { placeholders: home.featuredCoverPlaceholders }) : ''}
+        </section>
+      </div>
+      <div class="featured-actions">${actionLink('/work/', 'View all work', '→')}</div>`,
   });
 }
 
