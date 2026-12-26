@@ -160,8 +160,9 @@
 .featured-link:is(:hover, :focus-visible, :active) > .arrow { color: var(--yellow); }
 .featured-actions {
   display: grid;
-  place-items: center;
-  padding: var(--space-md) var(--gutter);
+  justify-items: start;
+  padding-block: var(--space-md);
+  padding-inline: max(var(--gutter), calc((100% - var(--content-width)) / 2));
   background: var(--neon-pink);
 }
 
