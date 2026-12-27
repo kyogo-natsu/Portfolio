@@ -182,7 +182,17 @@ export function infoPage() {
     current: 'info',
     body: `<section class="wrap inner-page">
       <header class="inner-heading">${pageTitle('About me', { src: '/media/titles/about-me.png', width: 3634, height: 534 })}</header>
-      <div class="info-copy">${paragraphs(profile.about)}</div>
+      <div class="info-intro">
+        ${media({
+          type: 'image',
+          src: '/media/info/portrait.webp',
+          srcset: '/media/info/portrait-mobile.webp 640w, /media/info/portrait.webp 1000w',
+          width: 1000,
+          height: 1250,
+          alt: 'Portrait of Mingqing in fluorescent yellow and pink.',
+        }, { sizes: '(max-width: 759px) min(100vw, 20rem), 25rem', priority: true })}
+        <div class="info-copy">${paragraphs(profile.about)}</div>
+      </div>
       <div class="info-grid">
         <section>
           <h2>Education &amp; design background</h2>
