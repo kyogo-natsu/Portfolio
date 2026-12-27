@@ -68,6 +68,14 @@ function detailBlock(block) {
   </figure>`;
 }
 
+function workDetailHeading(item) {
+  return `<a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
+    <header class="detail-heading">
+      <h1>${esc(item.title)}</h1>
+      <p class="eyebrow">${projectTags(item)}</p>
+    </header>`;
+}
+
 function blueDetailPage(item) {
   const { introduction, archiveText, archiveImages, website, book, reflection } = item.caseStudy;
   const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
@@ -77,17 +85,12 @@ function blueDetailPage(item) {
     description: introduction,
     ...detailTheme,
     body: `<article class="detail wrap blue-project">
-      <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
-      <header class="detail-heading">
-        <p class="eyebrow">${projectTags(item)}</p>
-        <h1>${esc(item.title)}</h1>
-        <p class="lede">${esc(introduction)}</p>
-      </header>
+      ${workDetailHeading(item)}
       <section class="blue-project-section" aria-labelledby="physical-archive">
         ${media(item.featuredCovers.default, { ...fullImage, priority: true })}
         <div class="blue-project-copy">
           <h2 id="physical-archive">Physical archive</h2>
-          <p>${esc(archiveText)}</p>
+          ${paragraphs([introduction, archiveText])}
         </div>
         <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
       </section>
@@ -121,27 +124,29 @@ function blueDetailPage(item) {
 export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
   const isWork = section === 'work';
-  const tags = isWork ? `<p class="eyebrow">${projectTags(item)}</p>` : '';
+  const summary = item.summary && item.showSummary !== false ? `<p class="lede">${esc(item.summary)}</p>` : '';
+  const actions = item.demo || item.source ? `<div class="actions">
+    ${actionLink(item.demo, 'Try It Live')}
+    ${actionLink(item.source, 'Source on GitHub')}
+  </div>` : '';
+  const introduction = summary || actions ? `<div class="detail-introduction">${summary}${actions}</div>` : '';
   return shell({
     current: isWork ? null : 'lab',
     title: item.title,
     description: item.summary,
     ...detailTheme,
     body: `<article class="detail wrap">
-      <a class="back-link" href="${isWork ? '/work/' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} <span>Back to ${isWork ? 'work' : 'Lab'}</span></a>
-      <header class="detail-heading">
-        ${item.compactHeading ? '' : tags}
-        <h1>${esc(item.title)}</h1>
-        ${item.compactHeading ? tags : ''}
-        ${item.summary && !item.compactHeading ? `<p class="lede">${esc(item.summary)}</p>` : ''}
-        <div class="actions">
-          ${actionLink(item.demo, 'Try It Live')}
-          ${actionLink(item.source, 'Source on GitHub')}
-        </div>
-      </header>
+      ${isWork ? workDetailHeading(item) : `
+        <a class="back-link" href="/lab/">${arrow('←')} <span>Back to Lab</span></a>
+        <header class="detail-heading">
+          <h1>${esc(item.title)}</h1>
+          ${summary}
+          ${actions}
+        </header>`}
       ${item.cover
         ? `<div class="detail-media">${media(item.cover, { priority: true, sizes: '(min-width: 1280px) 1152px, 92vw' })}</div>`
         : item.coverPlaceholder ? detailBlock({ type: 'placeholder', label: item.coverPlaceholder }) : ''}
+      ${isWork ? introduction : ''}
       ${item.contributions?.length ? detailBlock({
         type: 'text', heading: 'My role & contributions', text: item.contributions,
       }) : ''}

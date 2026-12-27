@@ -53,6 +53,7 @@ export const projects = [
   {
     slug: 'enough-hours-enough-rest',
     title: 'Enough Hours, Enough Rest?',
+    showSummary: false,
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Editorial Design'],
     summary: 'A foldout publication about how long we sleep and what shapes the quality of our rest.',
@@ -77,7 +78,7 @@ export const projects = [
   {
     slug: 'where-we-live',
     title: 'Where We Live',
-    compactHeading: true,
+    showSummary: false,
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Poster Design'],
     summary: 'Three posters visualizing scale from Earth to the Solar System and the Milky Way.',
