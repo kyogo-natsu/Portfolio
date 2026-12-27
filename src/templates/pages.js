@@ -52,7 +52,57 @@ function detailBlock(block) {
   </figure>`;
 }
 
+function blueDetailPage(item) {
+  const { introduction, archiveText, archiveImages, website, reflection } = item.caseStudy;
+  const [bookNotes, bookSpread] = item.blocks;
+  const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
+  return shell({
+    title: item.title,
+    description: introduction,
+    bodyClass: 'blue-project-page',
+    themeColor: '#080808',
+    body: `<article class="detail wrap blue-project">
+      <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
+      <header class="detail-heading">
+        <p class="eyebrow">${projectTags(item)}</p>
+        <h1>${esc(item.title)}</h1>
+        <p class="lede">${esc(introduction)}</p>
+      </header>
+      <section class="blue-project-section" aria-labelledby="physical-archive">
+        ${media(item.featuredCovers.default, { ...fullImage, priority: true })}
+        <div class="blue-project-copy">
+          <h2 id="physical-archive">Physical archive</h2>
+          <p>${esc(archiveText)}</p>
+        </div>
+        <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
+      </section>
+      <section class="blue-project-section" aria-labelledby="interactive-book">
+        <div class="blue-project-copy">
+          <h2 id="interactive-book">Interactive book</h2>
+          ${paragraphs(bookNotes.text)}
+        </div>
+        ${media(item.cover, fullImage)}
+        ${actionLink(item.demo, 'Explore the interactive book', '↗')}
+        ${detailBlock(bookSpread)}
+      </section>
+      <section class="blue-project-section" aria-labelledby="digital-website">
+        <div class="blue-project-copy">
+          <h2 id="digital-website">Digital website</h2>
+          <p>${esc(website.text)}</p>
+        </div>
+        ${media(website.preview, fullImage)}
+        ${actionLink(website.href, 'Visit the website', '↗')}
+        <p class="blue-project-copy">${esc(reflection)}</p>
+      </section>
+      <div class="blue-project-return">
+        <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
+      </div>
+    </article>`,
+  });
+}
+
 export function detailPage(item, section = 'work') {
+  if (item.caseStudy) return blueDetailPage(item);
   const isWork = section === 'work';
   return shell({
     current: isWork ? null : 'lab',

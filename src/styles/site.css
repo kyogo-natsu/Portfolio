@@ -169,6 +169,48 @@ img, video { display: block; width: 100%; height: auto; }
 .detail-media figcaption { margin-top: var(--space-xs); color: var(--muted); font-size: .85rem; }
 .detail-text { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-md); padding-bottom: var(--space-lg); }
 .detail-text p { max-width: 60ch; }
+
+html:has(.blue-project-page), .blue-project-page { background: var(--black); color: var(--paper); }
+.blue-project-page .skip-link { color: var(--ink); }
+.blue-project { padding-block: clamp(1.25rem, 3vw, 2.75rem) var(--space-md); }
+.blue-project .back-link { color: var(--yellow); }
+.blue-project :focus-visible { outline-color: var(--yellow); }
+.blue-project .back-link:hover { text-decoration: underline; }
+.blue-project .detail-heading { margin-block: var(--space-sm) var(--space-md); }
+.blue-project h1 {
+  font-size: clamp(2.25rem, 5.8vw, 4.75rem);
+  letter-spacing: -.065em;
+  text-wrap: wrap;
+}
+.blue-project .eyebrow { color: var(--neon-pink); }
+.blue-project .lede {
+  color: #dedbd6;
+  margin-top: var(--space-sm);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+.blue-project-section { display: grid; justify-items: start; gap: var(--space-md); }
+.blue-project-section + .blue-project-section {
+  border-top: 1px solid #363332;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+}
+.blue-project-copy { max-width: 65ch; color: #dedbd6; }
+.blue-project-copy h2 {
+  margin-bottom: var(--space-xs);
+  color: var(--paper);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: -.045em;
+}
+.blue-project-copy p + p { margin-top: var(--space-xs); }
+.blue-project-gallery { display: grid; width: 100%; gap: var(--space-sm); }
+.blue-project .detail-media { width: 100%; margin-bottom: 0; }
+.blue-project .detail-media figcaption { color: #dedbd6; }
+.blue-project-return {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: 1px solid #363332;
+}
+
 .site-footer { background: var(--black); color: var(--neon-pink); }
 .footer {
   display: flex;

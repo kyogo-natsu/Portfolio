@@ -2,7 +2,7 @@ import { setupWordmark } from './wordmark.js';
 import { setupHomeStrips } from './home-strips.js';
 
 const work = document.querySelector('[data-work-list]');
-const returnLink = document.querySelector('[data-work-return]');
+const returnLinks = document.querySelectorAll('[data-work-return]');
 const snapshotKey = 'mingqing-work-return';
 
 function savedWork() {
@@ -91,18 +91,22 @@ if (work) {
 }
 
 const detailSource = new URL(location.href).searchParams.get('from');
-if (returnLink && detailSource === 'home') {
-  returnLink.href = '/#work';
-  returnLink.querySelector('span:last-child').textContent = 'Back to selected work';
+if (detailSource === 'home') {
+  for (const link of returnLinks) {
+    link.href = '/#work';
+    link.querySelector('span:last-child').textContent = 'Back to selected work';
+  }
 }
 
-if (returnLink && detailSource === 'work') {
+if (returnLinks.length && detailSource === 'work') {
   const state = savedWork();
   if (state) {
-    const url = new URL(returnLink.href);
-    if (state.category !== 'all') url.searchParams.set('category', state.category);
-    url.searchParams.set('return', 'work');
-    returnLink.href = url.href;
+    for (const link of returnLinks) {
+      const url = new URL(link.href);
+      if (state.category !== 'all') url.searchParams.set('category', state.category);
+      url.searchParams.set('return', 'work');
+      link.href = url.href;
+    }
   }
 }
 

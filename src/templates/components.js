@@ -9,7 +9,7 @@ export const projectTags = (item) => item.tags ? esc(item.tags.join(' · ')) : c
 const arrowDirections = { '→': 'right', '←': 'left', '↑': 'up', '↓': 'down', '↗': 'diagonal' };
 export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[glyph]}" aria-hidden="true"></span>`;
 
-export function shell({ title, description, current, body }) {
+export function shell({ title, description, current, body, bodyClass = current === 'home' ? 'home-page' : '', themeColor = '#faf9f6' }) {
   const links = [
     ['Work', '/work/'],
     ['Lab', '/lab/'],
@@ -22,13 +22,13 @@ export function shell({ title, description, current, body }) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${esc(description || profile.intro)}">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="${esc(themeColor)}">
   <title>${esc(title ? `${title} — ${profile.name}` : `${profile.name} — Design Portfolio`)}</title>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/styles/site.css">
   <script type="module" src="/src/client/site.js"></script>
 </head>
-<body id="top"${current === 'home' ? ' class="home-page"' : ''}>
+<body id="top"${bodyClass ? ` class="${esc(bodyClass)}"` : ''}>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <nav class="nav wrap" aria-label="Main navigation">
@@ -129,16 +129,20 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
     <div class="strip-track">
       <div class="featured-group" data-scroll-group>
         ${projects.map((item) => {
-          const cover = !placeholders && item.cover && (item.cover.type !== 'video' || item.cover.poster);
+          const cover = item.featuredCovers?.default ?? (!placeholders ? item.cover : null);
+          const showCover = cover && (cover.type !== 'video' || cover.poster);
+          const alternate = item.featuredCovers?.alternate;
+          const coverSizes = { sizes: '(min-width: 760px) 75vh, 92vw' };
           const tags = item.tags ?? item.categories.map((id) => categoryLabels[id]);
           return `<article class="featured-card">
-          <a class="featured-link" href="${projectUrl(item, true, 'home')}">
+          <a class="featured-link${alternate ? ' featured-link--alternate' : ''}" href="${projectUrl(item, true, 'home')}">
             <div class="featured-caption">
               <h3>${esc(item.title)}</h3>
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
-            <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${cover ? '' : ' aria-hidden="true"'}>
-              ${cover ? cardMedia(item.cover, { sizes: '(min-width: 760px) 75vh, 92vw' }) : ''}
+            <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${showCover ? '' : ' aria-hidden="true"'}>
+              ${showCover ? cardMedia(cover, coverSizes) : ''}
+              ${alternate ? `<span class="featured-media-alternate" aria-hidden="true">${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
             ${arrow('↗')}
           </a>
