@@ -41,8 +41,8 @@ export function shell({ title, description, current, body }) {
   <main id="main" tabindex="-1">${body}</main>
   <footer class="site-footer">
     <div class="wrap footer">
-      <a href="/#top">${esc(profile.fullName)} | Portfolio</a>
-      <a href="/info/">About &amp; Contact</a>
+      <a href="/#top">${esc(profile.fullName)}<span class="footer-divider"> |</span> <span class="footer-line">Portfolio</span></a>
+      <a href="/info/">About &amp; <span class="footer-line">Contact</span></a>
     </div>
   </footer>
 </body>
@@ -53,7 +53,7 @@ export function nameVisual(id, visual, active) {
   return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
     <span class="wordmark-image">
       <img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt=""
-        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) 52vw, 84vw"` : ''}
+        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) min(82vw, 65rem), 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       ${id === 'pixel' ? `<canvas width="${visual.width * 4}" height="${visual.height * 4}" hidden></canvas>` : ''}
     </span>
