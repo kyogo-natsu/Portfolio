@@ -37,9 +37,6 @@
 .wordmark-image { position: relative; width: 100%; max-height: 100%; }
 .wordmark-image img { width: 100%; height: auto; }
 [data-name-variant="pixel"] img { image-rendering: pixelated; }
-[data-name-variant="volume"] img {
-  filter: drop-shadow(0 clamp(3px, .45vw, 7px) clamp(3px, .4vw, 6px) color-mix(in srgb, var(--ink) 75%, var(--plum)));
-}
 .hero p {
   max-width: 100%;
   text-align: center;

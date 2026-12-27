@@ -18,7 +18,7 @@ export const home = {
     pixel: { label: 'Pixel', src: '/media/wordmark/pixel-original.png', width: 3850, height: 731 },
     volume: {
       label: '3D', src: '/media/wordmark/concrete-original.webp', small: '/media/wordmark/concrete-original-720.webp',
-      width: 1262, height: 287,
+      width: 1272, height: 298,
     },
   },
 };
