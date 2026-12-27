@@ -93,7 +93,7 @@ img, video { display: block; width: 100%; height: auto; }
 .nav a, .footer a { text-decoration: none; }
 .nav a {
   font-size: var(--font-size-navigation);
-  display: inline-flex;
+  display: flex;
   align-items: center;
   min-height: 44px;
 }
