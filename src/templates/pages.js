@@ -42,6 +42,9 @@ export function workPage(projects) {
 }
 
 function detailBlock(block) {
+  if (block.type === 'link') {
+    return `<div class="detail-media">${actionLink(block.href, block.label)}</div>`;
+  }
   if (block.type === 'text') {
     if (!block.text?.length) return `<h2 class="detail-section-title">${esc(block.heading)}</h2>`;
     return `<section class="detail-text">

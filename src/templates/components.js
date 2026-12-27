@@ -208,10 +208,13 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
     <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
+  const artRatio = isWork && item.preserveCoverRatio && item.cover?.width && item.cover?.height
+    ? ` style="--card-ratio: ${esc(item.cover.width)} / ${esc(item.cover.height)}"`
+    : '';
   const cover = item.cover?.type === 'video' && !item.cover.poster && href
     ? `<div class="card-media">${media(item.cover)}</div>`
     : null;
-  const inside = `${cover ? '' : `<div class="card-media">${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
+  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
 
   return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}

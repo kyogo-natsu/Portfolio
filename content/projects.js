@@ -1,5 +1,8 @@
 import { archiveCover, archiveRollover, blueCaseStudy } from './blue.js';
-import { carepathPortfolio, wherePortfolio, weedPortfolio, zodiacPortfolio } from './legacy-projects.js';
+import {
+  carepathPortfolio, marriagePortfolio, miningPortfolio, otherPortfolio,
+  pixelAnimationPortfolio, weedPortfolio, wherePortfolio, zodiacPortfolio,
+} from './legacy-projects.js';
 
 // The array order is the display order in every category.
 export const projects = [
@@ -60,5 +63,37 @@ export const projects = [
     tags: ['Data Visualization', 'Information Design', 'Poster Design'],
     summary: 'Three posters visualizing scale from Earth to the Solar System and the Milky Way.',
     ...wherePortfolio,
+  },
+  {
+    slug: 'pre-made-marriage',
+    title: 'Pre-made Marriage',
+    categories: ['editorial'],
+    tags: ['Graphic Design', 'Installation', 'Editorial Design'],
+    summary: 'A graphic installation that uses the rituals of ordering and serving pre-made meals to examine pressure around marriage.',
+    ...marriagePortfolio,
+  },
+  {
+    slug: 'a-silent-mining-disaster',
+    title: 'A Silent Mining Disaster',
+    categories: ['editorial'],
+    tags: ['Experimental Publication', 'Editorial Design'],
+    summary: 'An experimental publication that makes the progression of black lung disease tangible through material and sequencing.',
+    ...miningPortfolio,
+  },
+  {
+    slug: 'pixel-style-animation-project',
+    title: 'Pixel-style Animation Project',
+    categories: ['digital'],
+    tags: ['Motion Design', 'Pixel Art'],
+    summary: 'Two pixel-style animated advertisements for YayaLe Children’s Toothpaste and Pop Mart.',
+    ...pixelAnimationPortfolio,
+  },
+  {
+    slug: 'other-projects',
+    title: 'Other Projects',
+    categories: ['branding', 'editorial'],
+    tags: ['Brand Design', 'Magazine Design'],
+    summary: 'Selected work from the Echo Bites visual identity and a team magazine design project.',
+    ...otherPortfolio,
   },
 ];

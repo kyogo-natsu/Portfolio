@@ -84,3 +84,81 @@ export const wherePortfolio = {
     text('Reading across scales', 'Designed for curious audiences without a background in astronomy, the series makes complex information more approachable through a consistent visual language and a clear sequence of scales. From the structure of our planet to planetary orbits and our location within the galaxy, familiar reference points help viewers navigate increasingly unfamiliar territory. A brief reference to the Local Group extends the story beyond the Milky Way, turning the abstract vastness of space into a more tangible understanding of where we live.'),
   ],
 };
+
+const marriage = (name, alt, width = 1920, responsive = false) =>
+  photo('pre-made-marriage', name, alt, { width, height: 1080, responsive });
+const mining = (name, alt, width = 1920, responsive = false) =>
+  photo('a-silent-mining-disaster', name, alt, { width, height: 1080, responsive });
+const pixel = (name, alt, responsive = false) =>
+  photo('pixel-style-animation-project', name, alt, { width: 1920, height: 1080, responsive });
+const other = (name, alt, responsive = false) =>
+  photo('other-projects', name, alt, { width: 1920, height: 1080, responsive });
+
+export const marriagePortfolio = {
+  cover: marriage('table-setting', 'A hand holds the green order menu over a table of brightly printed packaging and dishes.', 1920, true),
+  blocks: [
+    text('Concept',
+      'Pre-made Marriage examines the increasing commodification of marriage within contemporary society, where relationships are often shaped by social pressure, economic structures, and transactional expectations. The project investigates how intimacy can become standardized and pre-packaged within modern cultural systems.',
+      'The project visualizes marriage as a manufactured product through a structured graphic system. By combining symbolic imagery, restrained typography, and controlled composition, the work frames emotional relationships within commercial logic. The design language intentionally balances warmth and rigidity, reinforcing the tension between personal choice and systemic expectation.'),
+    marriage('poster-series', 'Eight illustrated Pre-made Marriage posters arranged in two rows.'),
+    marriage('order-menu', 'Printed menu cover next to the yellow and green order form.'),
+    text('Installation',
+      'I presented the processes of ordering dishes, preparing pre-made meals, serving, and consuming them, each symbolizing a stage in Chinese blind date process. These stages include the matchmaker introducing young men and women to each other, mutual selection, and eventually entering into marriage.'),
+    marriage('installation', 'The installation with a dining table and a row of illustrated posters.'),
+    marriage('dining-sequence', 'Four views of the table in use during the dining sequence.'),
+    marriage('menu-in-use', 'A participant holds the illustrated menu at the table.', 1616),
+    marriage('packaging-detail', 'Close-up of a plate with colorful printed Pre-made Marriage packaging.', 1616),
+    marriage('performance', 'A participant stands behind the table and holds a prepared dish.', 1616),
+    text('Reflection',
+      'The project translated the social pressure surrounding arranged dating and accelerated marriage into a symbolic visual language. By visualizing the psychological and structural burden placed on young adults, it encourages viewers to reconsider the normalization of rushed marriage expectations and invites broader discussion about generational pressure and autonomy.'),
+  ],
+};
+
+export const miningPortfolio = {
+  cover: mining('book-overview', 'A hand-bound book surrounded by dark coal-like fragments, with three photographs of its open spreads.', 1920, true),
+  blocks: [
+    text('Experimental publication design',
+      'Pneumoconiosis, or “black lung disease,” remains a severe occupational illness affecting miners, but public awareness of its long-term consequences is limited. This book project seeks to communicate the physical and psychological weight of the disease through material-driven storytelling.',
+      'The book transforms industrial dust into a visual and tactile metaphor. Clay, plaster cloth, and textured paper were integrated to echo the accumulation of coal particles in the lungs. The sequencing gradually increases visual density, mirroring the progression of illness. An immersive exhibition installation incorporating projected dust extended the narrative into space, reinforcing the invisible yet persistent presence of the disease.'),
+    mining('cover-and-spreads', 'Publication cover and selected monochrome spreads.'),
+    mining('page-sequence', 'Nine images showing the publication’s increasingly dense page sequence.'),
+    mining('book-in-hand', 'The physical book photographed closed and held open to several spreads.'),
+    mining('coal-details', 'Detail of the book’s textured pages alongside coal-like fragments.', 1607),
+    mining('mica-spread', 'Hands holding the spread titled Mica.', 1658),
+    text('Reflection',
+      'The project made the invisible progression of pneumoconiosis physically perceptible through material and spatial storytelling. By transforming industrial dust into tactile and visual metaphors, it increases public awareness of occupational health risks and fosters greater empathy toward affected labor communities.'),
+  ],
+};
+
+export const pixelAnimationPortfolio = {
+  preserveCoverRatio: true,
+  cover: pixel('title-art', 'Pixel-style Animation Project title art with a character and two stacked screens.', true),
+  blocks: [
+    { type: 'link', href: 'https://miqian20.myportfolio.com/pixel-style-animation-project', label: 'Watch the animations' },
+    text('YayaLe Children’s Toothpaste',
+      'This first work is a video advertisement designed for Yayale Children\'s Toothpaste. The target audience for the product includes children under 12 years old and their parents. I drew inspiration from the brand\'s strategy guide, specifically the keyword “Wormhole Battle.” I chose a pixel art game style for the design, as it resonates with children\'s curiosity and interests. Moreover, this art style is easier for children to understand. For parents, pixel art evokes a sense of nostalgia, adding an emotional connection to the advertisement.'),
+    pixel('yayale-character', 'Three poses of the YayaLe pixel character.'),
+    pixel('yayale-sprites', 'Pixel sprites for the YayaLe animation.'),
+    text('Pop Mart'),
+    pixel('pop-mart-character', 'Pop Mart character design and sample settings for the pixel animation.'),
+    pixel('pop-mart-interior', 'A pixel character in a dark blue room.'),
+    pixel('pop-mart-forest', 'The same character in a wooded setting.'),
+    pixel('pop-mart-balloon', 'The character in a clearing beside a red balloon.'),
+  ],
+};
+
+export const otherPortfolio = {
+  preserveCoverRatio: true,
+  cover: other('echo-bites-identity', 'The Echo Bites bilingual wordmark in green, yellow, and pink.', true),
+  blocks: [
+    text('Echo Bites'),
+    other('echo-bites-style', 'Echo Bites moodboard, palette, and typography.'),
+    other('echo-bites-packaging', 'Echo Bites packaging and merchandise.'),
+    other('echo-bites-digital', 'Echo Bites layouts shown on a phone and desktop.'),
+    text('Magazine Design (Team Project)'),
+    other('magazine-cover', 'Paper-Based Notes magazine cover.'),
+    other('magazine-brain-spread', 'Monochrome editorial spread featuring a brain illustration.'),
+    other('magazine-editorial-spread', 'Black-and-white magazine spread with a close-up of an eye.'),
+    other('magazine-first-brain', 'Magazine page titled First Brain.'),
+  ],
+};
