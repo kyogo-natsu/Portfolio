@@ -166,6 +166,17 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.detail-preview-placeholder {
+  display: grid;
+  position: relative;
+  place-items: center;
+  min-height: clamp(8rem, 24vw, 15rem);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  background: #111;
+  text-align: center;
+}
+.detail-preview-placeholder .placeholder-label { max-width: 32ch; }
 .detail-media-frame {
   position: relative;
   overflow: hidden;

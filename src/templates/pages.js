@@ -42,6 +42,12 @@ export function workPage(projects) {
 }
 
 function detailBlock(block) {
+  if (block.type === 'placeholder') {
+    return `<div class="detail-media detail-preview-placeholder">
+      <span class="placeholder-corner" aria-hidden="true"></span>
+      <p class="placeholder-label">${esc(block.label)} · Preview pending</p>
+    </div>`;
+  }
   if (block.type === 'link') {
     return `<div class="detail-media">${actionLink(block.href, block.label)}</div>`;
   }
@@ -131,7 +137,9 @@ export function detailPage(item, section = 'work') {
           ${actionLink(item.source, 'Source on GitHub')}
         </div>
       </header>
-      ${item.cover ? `<div class="detail-media">${media(item.cover, { priority: true, sizes: '(min-width: 1280px) 1152px, 92vw' })}</div>` : ''}
+      ${item.cover
+        ? `<div class="detail-media">${media(item.cover, { priority: true, sizes: '(min-width: 1280px) 1152px, 92vw' })}</div>`
+        : item.coverPlaceholder ? detailBlock({ type: 'placeholder', label: item.coverPlaceholder }) : ''}
       ${item.contributions?.length ? detailBlock({
         type: 'text', heading: 'My role & contributions', text: item.contributions,
       }) : ''}

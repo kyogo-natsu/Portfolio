@@ -55,7 +55,24 @@ export const projects = [
     title: 'Enough Hours, Enough Rest?',
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Editorial Design'],
-    summary: 'A data story about sleep duration and quality of rest, presented through a foldout and a handmade book.',
+    summary: 'A foldout publication about how long we sleep and what shapes the quality of our rest.',
+    coverPlaceholder: 'Booklet cover photo',
+    blocks: [
+      {
+        type: 'text',
+        heading: 'About the booklet',
+        text: [
+          'How many hours of sleep did you get last night? Enough Hours, Enough Rest? is a foldout booklet that starts with this familiar question and looks at what shapes the way we sleep. It moves from recommended sleep duration to sleep across different ages, historical periods, and places, then brings the focus back to the social conditions and everyday experiences that influence our own rest.',
+          'The folded format lets readers move through the booklet one panel at a time or open several panels to see them side by side. Charts, maps, and archival collage give each topic a distinct visual form, while deep blue, lilac, and turquoise tie the panels together. The booklet closes with a prompt to consider one’s own sleep, bringing the wider story back to a routine we experience every night.',
+        ],
+      },
+      { type: 'text', heading: 'The physical foldout' },
+      { type: 'placeholder', label: 'Closed cover, first opening, and full foldout' },
+      { type: 'text', heading: 'Selected spreads' },
+      { type: 'placeholder', label: 'Sleep duration, history, and geography' },
+      { type: 'text', heading: 'Interactive foldout' },
+      { type: 'placeholder', label: 'Interactive edition preview' },
+    ],
   },
   {
     slug: 'where-we-live',
