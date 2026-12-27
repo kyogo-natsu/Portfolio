@@ -1,4 +1,4 @@
-const photo = (folder, name, alt, { width = 1600, height = 900, responsive = false, caption } = {}) => ({
+const photo = (folder, name, alt, { width = 1600, height = 900, responsive = false, caption, crop } = {}) => ({
   type: 'image',
   src: `/media/${folder}/${name}.webp`,
   width,
@@ -6,6 +6,7 @@ const photo = (folder, name, alt, { width = 1600, height = 900, responsive = fal
   alt,
   ...(responsive ? { srcset: `/media/${folder}/${name}-mobile.webp 720w, /media/${folder}/${name}.webp ${width}w` } : {}),
   ...(caption ? { caption } : {}),
+  ...(crop ? { crop } : {}),
 });
 
 const text = (heading, ...paragraphs) => ({ type: 'text', heading, text: paragraphs });
@@ -25,7 +26,7 @@ export const carepathPortfolio = {
       'Carepath is a dual-interface app designed to support clearer communication throughout this experience. The patient interface helps people navigate symptoms, treatment, and care decisions, while the staff interface supports communication and coordination along the care journey.'),
     carepath('logo-variants', 'CarePath wordmarks and app icons on cream and indigo.'),
     carepath('palette', 'CarePath color palette with named orange, indigo, yellow, cream, red, and brown swatches.'),
-    carepath('typography-and-icons', 'CarePath visual system showing typography, UI icons, and colors.'),
+    carepath('typography-and-icons', 'CarePath typography and UI icons on the project’s cream-colored board.', { crop: { x: 65, y: 128, width: 1463, height: 554 } }),
     carepath('app-icon', 'CarePath app icon shown on a phone home screen.'),
     text('Patient perspective'),
     carepath('patient-onboarding', 'Patient onboarding screens.'),
@@ -66,7 +67,7 @@ export const weedPortfolio = {
     weed('logo-and-color', 'Weed Museum logo variations and color swatches.'),
     weed('type-system', 'A grid showing the Weed Museum’s custom type system.'),
     weed('icons-and-patterns', 'Plant-inspired icons and modular patterns.'),
-    weed('gallery-guide', 'Museum guide with floor plans and green typographic treatments.'),
+    weed('gallery-guide', 'Museum guide with floor plans and green typographic treatments.', { crop: { x: 4, y: 0, width: 1596, height: 900 } }),
     weed('printed-guide', 'Three photographs of the finished folded museum guide.'),
     weed('exhibition-graphics', 'Museum exhibition graphics and printed pieces shown in context.'),
     weed('museum-applications', 'Museum brand applications on bags, signage, and printed materials.'),
@@ -79,7 +80,13 @@ export const weedPortfolio = {
 
 export const wherePortfolio = {
   cover: where('series-in-context', 'Earth, The Solar System, and The Milky Way posters installed together on an outdoor wall.', { height: 1112, responsive: true }),
-  featuredCovers: { alternate: where('featured-poster-pair', 'The Earth and Milky Way posters side by side.', { width: 1200, height: 800, responsive: true }) },
+  workCover: where('work-cover', 'A view of the Earth and Solar System posters mounted outdoors.', { width: 1600, height: 1200 }),
+  featuredCovers: {
+    alternate: {
+      ...where('earth', 'The Earth poster from the Where We Live series.', { height: 2133 }),
+      fit: 'contain',
+    },
+  },
   blocks: [
     text('Astronomical data visualization series', 'Where We Live begins with a simple question: Where does Earth fit within the universe? Through three connected data visualization posters, the series progressively zooms out from Earth to the Solar System and the Milky Way. Each poster centers on its subject, combining astronomical imagery with diagrams, comparisons, and annotations to explain its characteristics and our place within it.'),
     where('earth', 'Earth poster with land and ocean coverage, the planet’s interior, and its relationship to the Moon.', { height: 2133, caption: 'Earth — The Planet We Call Home' }),
@@ -91,12 +98,12 @@ export const wherePortfolio = {
 
 const marriage = (name, alt, width = 1920, responsive = false) =>
   photo('pre-made-marriage', name, alt, { width, height: 1080, responsive });
-const mining = (name, alt, width = 1920, responsive = false) =>
-  photo('a-silent-mining-disaster', name, alt, { width, height: 1080, responsive });
-const pixel = (name, alt, responsive = false) =>
-  photo('pixel-style-animation-project', name, alt, { width: 1920, height: 1080, responsive });
-const other = (name, alt, responsive = false) =>
-  photo('other-projects', name, alt, { width: 1920, height: 1080, responsive });
+const mining = (name, alt, width = 1920, height = 1080, responsive = false) =>
+  photo('a-silent-mining-disaster', name, alt, { width, height, responsive });
+const pixel = (name, alt, width = 1920, height = 1080, options = {}) =>
+  photo('pixel-style-animation-project', name, alt, { width, height, ...options });
+const other = (name, alt, width = 1920, height = 1080, options = {}) =>
+  photo('other-projects', name, alt, { width, height, ...options });
 
 export const marriagePortfolio = {
   cover: marriage('table-setting', 'A hand holds the green order menu over a table of brightly printed packaging and dishes.', 1920, true),
@@ -119,7 +126,8 @@ export const marriagePortfolio = {
 };
 
 export const miningPortfolio = {
-  cover: mining('book-overview', 'A hand-bound book surrounded by dark coal-like fragments, with three photographs of its open spreads.', 1920, true),
+  cover: mining('book-overview', 'A hand-bound book surrounded by dark coal-like fragments, with three photographs of its open spreads.', 1920, 1080, true),
+  workCover: mining('work-cover', 'Hands holding the Mica spread over dark coal-like fragments.', 1440, 1080),
   blocks: [
     text('Experimental publication design',
       'Pneumoconiosis, or “black lung disease,” remains a severe occupational illness affecting miners, but public awareness of its long-term consequences is limited. This book project seeks to communicate the physical and psychological weight of the disease through material-driven storytelling.',
@@ -136,7 +144,8 @@ export const miningPortfolio = {
 
 export const pixelAnimationPortfolio = {
   preserveCoverRatio: true,
-  cover: pixel('title-art', 'Pixel-style Animation Project title art with a character and two stacked screens.', true),
+  cover: pixel('title-art', 'Pixel-style Animation Project title art with a character and two stacked screens.', 1920, 1080, { responsive: true }),
+  workCover: pixel('work-cover', 'A Pop Mart pixel character in a forest clearing.', 1440, 1080),
   blocks: [
     { type: 'link', href: 'https://miqian20.myportfolio.com/pixel-style-animation-project', label: 'Watch the animations' },
     text('YayaLe Children’s Toothpaste',
@@ -153,16 +162,17 @@ export const pixelAnimationPortfolio = {
 
 export const otherPortfolio = {
   preserveCoverRatio: true,
-  cover: other('echo-bites-identity', 'The Echo Bites bilingual wordmark in green, yellow, and pink.', true),
+  cover: other('echo-bites-identity', 'The Echo Bites bilingual wordmark in green, yellow, and pink.', 1920, 1080, { responsive: true }),
+  workCover: other('work-cover', 'The Paper-Based Notes magazine cover.', 1440, 1080),
   blocks: [
     text('Echo Bites'),
     other('echo-bites-style', 'Echo Bites moodboard, palette, and typography.'),
     other('echo-bites-packaging', 'Echo Bites packaging and merchandise.'),
     other('echo-bites-digital', 'Echo Bites layouts shown on a phone and desktop.'),
     text('Magazine Design (Team Project)'),
-    other('magazine-cover', 'Paper-Based Notes magazine cover.'),
-    other('magazine-brain-spread', 'Monochrome editorial spread featuring a brain illustration.'),
-    other('magazine-editorial-spread', 'Black-and-white magazine spread with a close-up of an eye.'),
-    other('magazine-first-brain', 'Magazine page titled First Brain.'),
+    other('magazine-cover', 'Paper-Based Notes magazine cover.', 1920, 1080, { crop: { x: 568, y: 34, width: 776, height: 1003 } }),
+    other('magazine-brain-spread', 'Monochrome editorial spread featuring a brain illustration.', 1920, 1080, { crop: { x: 160, y: 20, width: 1600, height: 1036 } }),
+    other('magazine-editorial-spread', 'Black-and-white magazine spread with a close-up of an eye.', 1920, 1080, { crop: { x: 177, y: 28, width: 1581, height: 1026 } }),
+    other('magazine-first-brain', 'Magazine page titled First Brain.', 1920, 1080, { crop: { x: 565, y: 26, width: 788, height: 1024 } }),
   ],
 };

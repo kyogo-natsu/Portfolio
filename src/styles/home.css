@@ -280,6 +280,12 @@
   pointer-events: none;
 }
 .featured-media-alternate img { object-position: var(--featured-alternate-position, center); }
+.featured-media-alternate--contain img {
+  box-sizing: border-box;
+  padding-block: 5%;
+  object-fit: contain;
+  background: #000;
+}
 .featured-actions {
   display: grid;
   justify-items: start;

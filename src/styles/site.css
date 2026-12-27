@@ -166,6 +166,17 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.detail-media-frame {
+  position: relative;
+  overflow: hidden;
+}
+.detail-media-frame img {
+  position: absolute;
+  top: var(--art-top);
+  left: var(--art-left);
+  width: var(--art-width);
+  max-width: none;
+}
 .detail-media figcaption { margin-top: var(--space-xs); color: var(--muted); font-size: .85rem; }
 .detail-text { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-md); padding-bottom: var(--space-lg); }
 .detail-text p { max-width: 60ch; }

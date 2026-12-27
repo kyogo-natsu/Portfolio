@@ -51,8 +51,13 @@ function detailBlock(block) {
       <h2>${esc(block.heading)}</h2><div>${paragraphs(block.text)}</div>
     </section>`;
   }
-  return `<figure class="detail-media${block.height > block.width ? ' detail-media--portrait' : ''}">
-    ${media(block, { sizes: '(min-width: 1280px) 1152px, 92vw' })}
+  const image = media(block, { sizes: '(min-width: 1280px) 1152px, 92vw' });
+  const { crop } = block;
+  const artworkWidth = crop?.width ?? block.width;
+  const artworkHeight = crop?.height ?? block.height;
+  const frame = crop ? `<div class="detail-media-frame" style="aspect-ratio: ${esc(artworkWidth)} / ${esc(artworkHeight)}; --art-width: ${esc(100 * block.width / artworkWidth)}%; --art-left: ${esc(-100 * crop.x / artworkWidth)}%; --art-top: ${esc(-100 * crop.y / artworkHeight)}%;">${image}</div>` : image;
+  return `<figure class="detail-media${artworkHeight > artworkWidth ? ' detail-media--portrait' : ''}">
+    ${frame}
     ${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ''}
   </figure>`;
 }

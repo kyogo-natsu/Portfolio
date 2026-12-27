@@ -132,6 +132,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
           const cover = item.featuredCovers?.default ?? (!placeholders ? item.cover : null);
           const showCover = cover && (cover.type !== 'video' || cover.poster);
           const alternate = showCover ? item.featuredCovers?.alternate : null;
+          const alternateFit = alternate?.fit === 'contain' ? ' featured-media-alternate--contain' : '';
           const alternatePosition = alternate?.position
             ? ` style="--featured-alternate-position: ${esc(alternate.position)}"`
             : '';
@@ -145,7 +146,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
             </div>
             <div class="featured-media"${showCover ? '' : ' aria-hidden="true"'}>
               ${showCover ? cardMedia(cover, coverSizes) : ''}
-              ${alternate ? `<span class="featured-media-alternate" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
+              ${alternate ? `<span class="featured-media-alternate${alternateFit}" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
             ${arrow('↗')}
           </a>
@@ -211,13 +212,14 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
     <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
-  const artRatio = isWork && item.preserveCoverRatio && item.cover?.width && item.cover?.height
-    ? ` style="--card-ratio: ${esc(item.cover.width)} / ${esc(item.cover.height)}"`
+  const artwork = isWork ? item.workCover ?? item.cover : item.cover;
+  const artRatio = isWork && item.preserveCoverRatio && artwork?.width && artwork?.height
+    ? ` style="--card-ratio: ${esc(artwork.width)} / ${esc(artwork.height)}"`
     : '';
-  const cover = item.cover?.type === 'video' && !item.cover.poster && href
-    ? `<div class="card-media">${media(item.cover)}</div>`
+  const cover = artwork?.type === 'video' && !artwork.poster && href
+    ? `<div class="card-media">${media(artwork)}</div>`
     : null;
-  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(item.cover, { priority: isWork && index === 0 })}</div>`}${description}`;
+  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(artwork, { priority: isWork && index === 0 })}</div>`}${description}`;
 
   return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}
