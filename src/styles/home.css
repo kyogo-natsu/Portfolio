@@ -141,6 +141,10 @@
   background: var(--black);
 }
 .featured-viewport > .strip-track { overflow-y: clip; }
+@media (any-pointer: fine) {
+  .featured-viewport, .featured-link { cursor: grab; }
+  .featured-viewport[data-dragging], .featured-viewport[data-dragging] .featured-link { cursor: grabbing; }
+}
 .featured-group { display: flex; flex: none; }
 .featured-card {
   --tile-inset: clamp(.65rem, 2.6svh, 1.75rem);

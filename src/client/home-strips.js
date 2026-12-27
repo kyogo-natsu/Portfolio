@@ -1,4 +1,61 @@
 const pixelsPerSecond = 52;
+const dragThreshold = 5;
+
+function enableMouseDrag(strip, onDragChange) {
+  const { viewport } = strip;
+  let pointer;
+  let suppressClick = false;
+
+  viewport.addEventListener('pointerdown', (event) => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointer = {
+      id: event.pointerId,
+      x: event.clientX,
+      left: viewport.scrollLeft,
+      previousFocus: document.activeElement,
+    };
+  });
+
+  viewport.addEventListener('pointermove', (event) => {
+    if (pointer?.id !== event.pointerId) return;
+    const distance = pointer.x - event.clientX;
+    if (!suppressClick) {
+      if (Math.abs(distance) < dragThreshold) return;
+      suppressClick = true;
+      viewport.setPointerCapture(event.pointerId);
+      onDragChange(true);
+      const focused = document.activeElement;
+      if (focused !== pointer.previousFocus && viewport.contains(focused)) focused.blur();
+    }
+
+    const left = pointer.left + distance;
+    viewport.scrollLeft = strip.copies.length
+      ? ((left % strip.length) + strip.length) % strip.length
+      : left;
+  });
+
+  function finishDrag(event) {
+    if (pointer?.id !== event.pointerId) return;
+    pointer = undefined;
+    onDragChange(false);
+  }
+
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
+  viewport.addEventListener('lostpointercapture', finishDrag);
+  for (const type of ['dragstart', 'selectstart']) {
+    viewport.addEventListener(type, (event) => {
+      if (pointer) event.preventDefault();
+    });
+  }
+  viewport.addEventListener('click', (event) => {
+    if (!suppressClick || event.detail === 0) return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, { capture: true });
+}
 
 export function setupHomeStrips(section) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,12 +72,13 @@ export function setupHomeStrips(section) {
   }));
 
   let hovered = false;
+  let dragging = false;
   let focused = false;
   let frame = null;
   let lastTime = null;
 
   function canMove(strip) {
-    return !motion.matches && !hovered && !focused && strip.visible && strip.length > 0 && !strip.touched;
+    return !motion.matches && !hovered && !dragging && !focused && strip.visible && strip.length > 0 && !strip.touched;
   }
 
   function updateLoop() {
@@ -99,14 +157,22 @@ export function setupHomeStrips(section) {
     }
   }
 
-  const featured = section.querySelector('.featured-viewport');
-  featured?.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') hovered = true;
-  });
-  featured?.addEventListener('pointerleave', () => {
-    hovered = false;
-    updateLoop();
-  });
+  const featured = strips.find(({ viewport }) => viewport.classList.contains('featured-viewport'));
+  if (featured) {
+    const { viewport } = featured;
+    enableMouseDrag(featured, (active) => {
+      dragging = active;
+      viewport.toggleAttribute('data-dragging', active);
+      updateLoop();
+    });
+    viewport.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') hovered = true;
+    });
+    viewport.addEventListener('pointerleave', () => {
+      hovered = false;
+      updateLoop();
+    });
+  }
   section.addEventListener('focusin', () => { focused = true; });
   section.addEventListener('focusout', (event) => {
     focused = section.contains(event.relatedTarget);

@@ -31,7 +31,6 @@ export function setupWordmark(hero) {
       if (exitAnimation && motion.matches) {
         exitAnimation.cancel();
         exitAnimation = null;
-        remaining = hold;
       } else if (exitAnimation?.playState === 'running') {
         exitAnimation.pause();
       }
@@ -39,6 +38,10 @@ export function setupWordmark(hero) {
         clearTimeout(timer);
         timer = null;
         remaining = Math.max(0, remaining - (performance.now() - start));
+      }
+      if (motion.matches) {
+        artworks[active].removeAttribute('data-wordmark-entering');
+        remaining = hold;
       }
       return;
     }
@@ -49,9 +52,16 @@ export function setupWordmark(hero) {
       return;
     }
 
-    artworks[active].setAttribute('data-wordmark-entering', '');
     nextImage ??= preload(nextIndex());
     if (timer !== null || waiting) return;
+
+    const artwork = artworks[active];
+    if (!artwork.hasAttribute('data-wordmark-entering')) {
+      artwork.setAttribute('data-wordmark-entering', '');
+      const entranceEndTimes = artwork.getAnimations({ subtree: true })
+        .map((animation) => animation.effect.getComputedTiming().endTime);
+      remaining = Math.max(0, ...entranceEndTimes) + hold;
+    }
     start = performance.now();
     timer = setTimeout(advance, remaining);
   }
@@ -63,6 +73,11 @@ export function setupWordmark(hero) {
     const decoded = await nextImage;
     waiting = false;
     if (!canPlay()) return;
+
+    if (!artworks[active].hasAttribute('data-wordmark-entering')) {
+      syncTimer();
+      return;
+    }
 
     if (!decoded) {
       nextImage = null;

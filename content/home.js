@@ -9,7 +9,7 @@ export const home = {
   ],
   featuredCoverPlaceholders: true,
   activeNameVisual: 'collage',
-  nameVisualHoldMs: 3500,
+  nameVisualHoldMs: 1000,
   nameVisuals: {
     collage: {
       label: 'Collage', src: '/media/wordmark/collage.webp', small: '/media/wordmark/collage-720.webp',
