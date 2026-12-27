@@ -196,8 +196,9 @@
   }
   .hero-art {
     flex: none;
-    translate: 0 -.25rem;
+    translate: 0 -10px;
   }
+  .hero p { translate: 0 -8px; }
   .featured-card { --tile-inset: clamp(.75rem, 3.6vw, 1rem); }
   .featured-link {
     width: 92vw;
