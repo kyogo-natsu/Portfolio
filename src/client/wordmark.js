@@ -22,7 +22,9 @@ export function setupWordmark(hero) {
   }
 
   function syncTimer() {
-    if (!canPlay()) {
+    const playing = canPlay();
+    hero.toggleAttribute('data-wordmark-playing', playing);
+    if (!playing) {
       if (timer !== null) {
         clearTimeout(timer);
         timer = null;
@@ -31,6 +33,7 @@ export function setupWordmark(hero) {
       return;
     }
 
+    artworks[active].setAttribute('data-wordmark-entering', '');
     nextImage ??= preload(nextIndex());
     if (timer !== null || waiting) return;
     start = performance.now();
@@ -50,6 +53,7 @@ export function setupWordmark(hero) {
       const artwork = artworks[next];
       artwork.hidden = false;
       artworks[active].hidden = true;
+      artworks[active].removeAttribute('data-wordmark-entering');
       active = next;
     }
     nextImage = null;

@@ -37,6 +37,72 @@
 .wordmark-image { position: relative; width: 100%; max-height: 100%; }
 .wordmark-image img { width: 100%; height: auto; }
 [data-name-variant="pixel"] img { image-rendering: pixelated; }
+.wordmark-slice { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-layer:not([data-name-variant="pixel"]) { display: none; }
+  [data-name-variant="pixel"][hidden] { display: grid !important; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-wordmark] { --wordmark-play-state: paused; }
+  [data-wordmark-playing] { --wordmark-play-state: running; }
+
+  [data-name-variant="pixel"][data-wordmark-entering] {
+    --pixel-entrance-duration: 500ms;
+  }
+  [data-name-variant="pixel"][data-wordmark-entering] img {
+    animation: wordmark-pixel-original var(--pixel-entrance-duration) step-end;
+    animation-play-state: var(--wordmark-play-state);
+  }
+  [data-name-variant="pixel"][data-wordmark-entering] .wordmark-slice {
+    display: block;
+    position: absolute;
+    inset: 0;
+    clip-path: inset(var(--slice-top, 0px) -8px var(--slice-bottom, 0px) -8px);
+    pointer-events: none;
+  }
+  .wordmark-slice-top { --slice-bottom: 64%; --slice-shift: -4px; }
+  .wordmark-slice-middle { --slice-top: 36%; --slice-bottom: 29%; --slice-shift: 6px; }
+  .wordmark-slice-bottom { --slice-top: 71%; --slice-shift: -2px; }
+  [data-wordmark-entering] .wordmark-slice::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    image-rendering: pixelated;
+    background: var(--wordmark-source) center / 100% 100% no-repeat;
+    animation: wordmark-pixel-cut var(--pixel-entrance-duration) step-end;
+    animation-play-state: var(--wordmark-play-state);
+  }
+  [data-name-variant="volume"][data-wordmark-entering] .wordmark-image {
+    animation: wordmark-concrete-landing 720ms ease-out;
+    animation-play-state: var(--wordmark-play-state);
+  }
+
+  @keyframes wordmark-pixel-original {
+    from { visibility: hidden; }
+    to { visibility: visible; }
+  }
+  @keyframes wordmark-pixel-cut {
+    0%, 52% { visibility: visible; translate: none; }
+    14%, 72% { visibility: visible; translate: var(--slice-shift) 0; }
+    34% { visibility: visible; translate: calc(-1 * var(--slice-shift)) 0; }
+    84% { visibility: visible; translate: none; }
+    100% { visibility: hidden; translate: none; }
+  }
+  @keyframes wordmark-concrete-landing {
+    0% { translate: 0 calc(-1 * clamp(9px, 1.2vw, 16px)); rotate: -.8deg; }
+    20% {
+      translate: 0 calc(-1 * clamp(7px, .9vw, 12px));
+      rotate: -.7deg;
+      animation-timing-function: cubic-bezier(.55, .05, .9, .65);
+    }
+    64% { translate: none; rotate: .3deg; }
+    100% { translate: none; rotate: none; }
+  }
+}
+
 .hero p {
   max-width: 100%;
   text-align: center;
