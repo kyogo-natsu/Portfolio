@@ -9,7 +9,7 @@ export const projectTags = (item) => item.tags ? esc(item.tags.join(' · ')) : c
 const arrowDirections = { '→': 'right', '←': 'left', '↑': 'up', '↓': 'down', '↗': 'diagonal' };
 export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[glyph]}" aria-hidden="true"></span>`;
 
-export function shell({ title, description, current, body, bodyClass = current === 'home' ? 'home-page' : '', themeColor = '#faf9f6' }) {
+export function shell({ title, description, current, body, bodyClass = current === 'home' ? 'home-page' : '', themeColor = '#080808' }) {
   const links = [
     ['Work', '/work/'],
     ['Lab', '/lab/'],

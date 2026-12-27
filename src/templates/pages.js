@@ -3,7 +3,7 @@ import { profile } from '../../content/profile.js';
 import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
-const detailTheme = { bodyClass: 'project-detail-page', themeColor: '#080808' };
+const detailTheme = { bodyClass: 'project-detail-page' };
 
 export function homePage(featured) {
   const variants = Object.entries(home.nameVisuals);

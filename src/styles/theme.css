@@ -29,9 +29,11 @@
 :root {
   --paper: #faf9f6;
   --ink: #1b1919;
-  --muted: #58534f;
-  --line: #dcd8d2;
-  --placeholder: #efede9;
+  --copy: #dedbd6;
+  --muted: #aaa6a3;
+  --line: #363332;
+  --control-border: #625e5b;
+  --placeholder: #111;
   --featured-cover-gray: #cecccd;
   --plum: #b6075f;
   --black: #080808;
@@ -40,6 +42,7 @@
   --neon-green: #21e500;
   --green-shadow: #124400;
   --yellow: #f5fc47;
+  --focus-ring: var(--yellow);
   --font-body: Inter, Arial, sans-serif;
   --font-display: Inter, Arial, sans-serif;
   --font-project: 'Google Sans Flex', Inter, Arial, sans-serif;

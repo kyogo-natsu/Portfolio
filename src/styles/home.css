@@ -1,4 +1,4 @@
-.home-page { background: var(--neon-pink); }
+.home-page { --focus-ring: var(--plum); background: var(--neon-pink); color: var(--ink); }
 .home-page > main { min-height: 0; }
 .home-screen {
   --marquee-height: clamp(2.35rem, 4.8svh, 2.85rem);
