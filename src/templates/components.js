@@ -49,13 +49,36 @@ export function shell({ title, description, current, body }) {
 </html>`;
 }
 
+function pixelRevealMask() {
+  const bayer = [
+    [0, 8, 2, 10],
+    [12, 4, 14, 6],
+    [3, 11, 1, 9],
+    [15, 7, 13, 5],
+  ];
+  const cell = 6;
+  const tile = bayer.length * cell;
+  const squares = bayer.flatMap((row, y) => row.map((rank, x) =>
+    `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" style="--bayer-rank: ${rank}"/>`,
+  )).join('');
+
+  return `<svg class="wordmark-mask" width="0" height="0" aria-hidden="true">
+    <defs>
+      <pattern id="wordmark-pixel-pattern" width="${tile}" height="${tile}" patternUnits="userSpaceOnUse" fill="white">${squares}</pattern>
+      <mask id="wordmark-pixel-mask" x="0" y="0" width="1" height="1" maskContentUnits="userSpaceOnUse">
+        <rect width="100vw" height="100vh" fill="url(#wordmark-pixel-pattern)"/>
+      </mask>
+    </defs>
+  </svg>`;
+}
+
 export function nameVisual(id, visual, active) {
   return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
-    <span class="wordmark-image"${id === 'pixel' ? ` style="--wordmark-source: url('${esc(visual.src)}')"` : ''}>
+    <span class="wordmark-image">
       <img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt=""
         ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} ${esc(visual.width)}w" sizes="(min-width: 760px) min(82vw, 65rem), 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      ${id === 'pixel' ? '<span class="wordmark-slice wordmark-slice-top"></span><span class="wordmark-slice wordmark-slice-middle"></span><span class="wordmark-slice wordmark-slice-bottom"></span>' : ''}
+      ${id === 'pixel' ? pixelRevealMask() : ''}
     </span>
   </span>`;
 }
