@@ -100,13 +100,13 @@ img, video { display: block; width: 100%; height: auto; }
 .footer a:is(:hover, :focus-visible) { color: var(--yellow); }
 .footer a:focus-visible { outline-color: var(--yellow); }
 
-.work-heading { margin-bottom: var(--space-md); }
+.work-heading { margin-bottom: var(--space-md); color: var(--neon-pink); }
 .filter-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-md); }
 .filters { min-inline-size: 0; border: 0; padding: 0; margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
 .filter { cursor: pointer; position: relative; }
 .filter .button-face {
   --button-fill: transparent;
-  --button-text: var(--paper);
+  --button-text: var(--neon-pink);
   --filter-border: var(--control-border);
   box-shadow: inset 0 0 0 1px var(--filter-border);
 }
