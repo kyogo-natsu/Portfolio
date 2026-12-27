@@ -1,11 +1,8 @@
-import { renderPixelWordmark } from './pixel-wordmark.js';
-
 export function setupWordmark(hero) {
   const stage = hero.querySelector('[data-name-art]');
   const artworks = [...stage.querySelectorAll('[data-name-variant]')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const hold = Number(hero.dataset.wordmarkHoldMs);
-  const matrixSize = Number(hero.dataset.bayerSize);
   let active = artworks.findIndex((item) => !item.hidden);
   let inView = false;
   let initialReady = false;
@@ -22,10 +19,6 @@ export function setupWordmark(hero) {
     const image = artworks[index].querySelector('img');
     image.loading = 'eager';
     return image.decode().then(() => true, () => false);
-  }
-
-  function updatePixel(artwork = artworks[active]) {
-    if (artwork.dataset.nameVariant === 'pixel') renderPixelWordmark(artwork, matrixSize);
   }
 
   function syncTimer() {
@@ -56,7 +49,6 @@ export function setupWordmark(hero) {
       const next = nextIndex();
       const artwork = artworks[next];
       artwork.hidden = false;
-      updatePixel(artwork);
       artworks[active].hidden = true;
       active = next;
     }
@@ -70,12 +62,10 @@ export function setupWordmark(hero) {
     syncTimer();
   });
   visibility.observe(stage);
-  new ResizeObserver(() => updatePixel()).observe(stage);
   document.addEventListener('visibilitychange', syncTimer);
   motion.addEventListener('change', syncTimer);
   preload(active).then((decoded) => {
     initialReady = decoded;
-    if (decoded) updatePixel();
     syncTimer();
   });
 }

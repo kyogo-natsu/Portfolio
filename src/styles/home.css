@@ -36,8 +36,7 @@
 }
 .wordmark-image { position: relative; width: 100%; max-height: 100%; }
 .wordmark-image img { width: 100%; height: auto; }
-[data-name-variant="pixel"] .is-mask-source { visibility: hidden; }
-[data-name-variant="pixel"] canvas { position: absolute; image-rendering: pixelated; }
+[data-name-variant="pixel"] img { image-rendering: pixelated; }
 .hero p {
   max-width: 100%;
   text-align: center;

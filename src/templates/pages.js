@@ -10,7 +10,7 @@ export function homePage(featured) {
     current: 'home',
     body: `
       <div class="home-screen">
-        <section class="hero" aria-label="Introduction" data-wordmark data-bayer-size="${esc(home.pixelBayerSize)}" data-wordmark-hold-ms="${esc(home.nameVisualHoldMs)}"><div class="wrap hero-content">
+        <section class="hero" aria-label="Introduction" data-wordmark data-wordmark-hold-ms="${esc(home.nameVisualHoldMs)}"><div class="wrap hero-content">
           <h1 class="hero-art" data-name-art>
             <span class="sr-only">${esc(profile.name)}</span>
             ${variants.map(([id, visual]) => nameVisual(id, visual, id === home.activeNameVisual)).join('')}

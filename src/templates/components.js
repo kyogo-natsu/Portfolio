@@ -53,9 +53,8 @@ export function nameVisual(id, visual, active) {
   return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
     <span class="wordmark-image">
       <img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt=""
-        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) min(82vw, 65rem), 84vw"` : ''}
+        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} ${esc(visual.width)}w" sizes="(min-width: 760px) min(82vw, 65rem), 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      ${id === 'pixel' ? `<canvas width="${visual.width * 4}" height="${visual.height * 4}" hidden></canvas>` : ''}
     </span>
   </span>`;
 }
