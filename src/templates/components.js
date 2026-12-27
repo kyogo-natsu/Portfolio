@@ -49,16 +49,17 @@ export function shell({ title, description, current, body, bodyClass = current =
 </html>`;
 }
 
+const bayerMatrix = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+
 function pixelRevealMask() {
-  const bayer = [
-    [0, 8, 2, 10],
-    [12, 4, 14, 6],
-    [3, 11, 1, 9],
-    [15, 7, 13, 5],
-  ];
   const cell = 6;
-  const tile = bayer.length * cell;
-  const squares = bayer.flatMap((row, y) => row.map((rank, x) =>
+  const tile = bayerMatrix.length * cell;
+  const squares = bayerMatrix.flatMap((row, y) => row.map((rank, x) =>
     `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}" style="--bayer-rank: ${rank}"/>`,
   )).join('');
 
@@ -72,12 +73,36 @@ function pixelRevealMask() {
   </svg>`;
 }
 
+function pageTitleRevealMask({ width, height }) {
+  const rows = 5;
+  const rowHeight = 1 / rows;
+  const tileWidth = rowHeight * height / width;
+  const cellWidth = tileWidth / bayerMatrix.length;
+  const cellHeight = rowHeight / bayerMatrix.length;
+  const patterns = Array.from({ length: rows }, (_, row) => {
+    const cells = bayerMatrix.flatMap((ranks, y) => ranks.map((rank, x) =>
+      `<rect x="${x * cellWidth}" y="${y * cellHeight}" width="${cellWidth}" height="${cellHeight}" style="--piece-delay: ${row * 115 + rank * 15}ms"/>`,
+    )).join('');
+    return `<pattern id="page-title-bayer-${row}" data-bayer-row width="${tileWidth}" height="${rowHeight}" patternUnits="userSpaceOnUse" fill="white">${cells}</pattern>`;
+  }).join('');
+  const bands = Array.from({ length: rows }, (_, row) =>
+    `<rect y="${row * rowHeight}" width="1" height="${rowHeight}" fill="url(#page-title-bayer-${row})"/>`,
+  ).join('');
+
+  return `<svg class="wordmark-mask" width="0" height="0" aria-hidden="true">
+    <defs>
+      ${patterns}
+      <mask id="page-title-pixel-mask" x="0" y="0" width="1" height="1" maskContentUnits="objectBoundingBox">${bands}</mask>
+    </defs>
+  </svg>`;
+}
+
 export function pageTitle(label, artwork, id) {
   const idAttribute = id ? ` id="${esc(id)}"` : '';
   return `<h1${idAttribute} class="page-title-art" data-pixel-page-title>
     <span class="sr-only">${esc(label)}</span>
     <img src="${esc(artwork.src)}" width="${esc(artwork.width)}" height="${esc(artwork.height)}" alt="" fetchpriority="high" decoding="async">
-    ${pixelRevealMask()}
+    ${pageTitleRevealMask(artwork)}
   </h1>`;
 }
 

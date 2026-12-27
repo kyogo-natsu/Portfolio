@@ -107,7 +107,7 @@ img, video { display: block; width: 100%; height: auto; }
 .filter .button-face {
   --button-fill: transparent;
   --button-text: var(--neon-pink);
-  --filter-border: var(--control-border);
+  --filter-border: var(--neon-pink);
   box-shadow: inset 0 0 0 1px var(--filter-border);
 }
 .filter:hover .button-face {
@@ -133,7 +133,7 @@ img, video { display: block; width: 100%; height: auto; }
 .card-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs); padding-top: var(--space-sm); }
 .card-title { font: 900 clamp(1.2rem, 4.3cqw, 1.75rem)/1.15 var(--font-project); letter-spacing: -.042em; }
 .card-caption p { margin-top: .38rem; color: var(--muted); font-size: .85rem; }
-.card-caption > .arrow { display: grid; place-items: center; border-radius: 50%; width: 2.35rem; height: 2.35rem; flex: none; }
+.card-caption > .arrow { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; flex: none; }
 .card-link:is(:hover, :focus-visible) .card-caption > .arrow {
   background: var(--yellow);
   color: var(--black);

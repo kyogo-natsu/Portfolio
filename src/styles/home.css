@@ -56,14 +56,18 @@
     animation: wordmark-mask-piece 1ms step-start var(--piece-delay) both;
     animation-play-state: var(--wordmark-play-state);
   }
-  :is([data-name-variant="pixel"][data-wordmark-entering], [data-title-revealing]) img {
+  [data-name-variant="pixel"][data-wordmark-entering] img {
     animation: wordmark-pixel-reveal 720ms step-end;
-    animation-play-state: var(--wordmark-play-state, running);
+    animation-play-state: var(--wordmark-play-state);
   }
-  :is([data-wordmark-entering], [data-title-revealing]) #wordmark-pixel-pattern > rect {
+  [data-wordmark-entering] #wordmark-pixel-pattern > rect {
     animation: wordmark-mask-piece 1ms step-start both;
     animation-delay: calc(var(--bayer-rank) * 45ms);
-    animation-play-state: var(--wordmark-play-state, running);
+    animation-play-state: var(--wordmark-play-state);
+  }
+  [data-title-revealing] img { animation: page-title-reveal 720ms step-end; }
+  [data-title-revealing] [data-bayer-row] > rect {
+    animation: wordmark-mask-piece 1ms step-start var(--piece-delay) both;
   }
   [data-name-variant="volume"] { container-type: size; }
   [data-name-variant="volume"][data-wordmark-entering] .wordmark-image {
@@ -77,6 +81,10 @@
   }
   @keyframes wordmark-pixel-reveal {
     from { mask-image: url(#wordmark-pixel-mask); }
+    to { mask-image: none; }
+  }
+  @keyframes page-title-reveal {
+    from { mask-image: url(#page-title-pixel-mask); }
     to { mask-image: none; }
   }
   @keyframes wordmark-mask-piece {
