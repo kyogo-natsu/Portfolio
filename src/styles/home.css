@@ -225,10 +225,9 @@
   width: 1.65em;
   height: 1.65em;
   font-size: 1.1rem;
-  color: var(--tile-fg);
+  color: var(--yellow);
   background: var(--tile-bg);
 }
-.featured-link:is(:hover, :focus-visible, :active) > .arrow { color: var(--yellow); }
 .featured-actions {
   display: grid;
   justify-items: start;
