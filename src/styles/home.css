@@ -181,10 +181,20 @@
 .home-page .footer { padding-block-start: clamp(2.75rem, 5.5vw, 5rem); }
 
 @media (max-width: 759px) {
-  /* Keep the hero and marquee positions when taller cards extend below the fold. */
-  .home-screen > .hero {
-    min-height: calc(100dvh - var(--header-height) - var(--marquee-height) - var(--featured-base-size));
+  .home-screen { min-height: calc(100svh - var(--header-height)); }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: .5rem .625rem;
   }
+  /* Use the space left by the complete carousel for the gap above the name. */
+  .hero-content::before {
+    content: '';
+    flex: 1 0 0;
+    max-height: 25svh;
+  }
+  .hero-art { flex: none; }
   .featured-card { --tile-inset: clamp(.75rem, 3.6vw, 1rem); }
   .featured-link {
     width: 92vw;
