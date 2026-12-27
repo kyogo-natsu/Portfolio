@@ -4,23 +4,22 @@ import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, n
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 
-export function homePage(featured) {
-  const variants = Object.entries(home.nameVisuals);
+export function homePage(featured, variants) {
   return shell({
     current: 'home',
     body: `
       <div class="home-screen">
-        <section class="hero" aria-label="Introduction" data-wordmark data-bayer-size="${esc(home.pixelBayerSize)}" data-wordmark-hold-ms="${esc(home.nameVisualHoldMs)}"><div class="wrap hero-content">
-          <h1 class="hero-art" data-name-art>
+        <section class="hero${variants.length ? '' : ' hero--text-only'}" aria-label="Introduction"${variants.length ? ` data-wordmark data-wordmark-hold-ms="${esc(home.nameVisualHoldMs)}"` : ''}><div class="wrap hero-content">
+          <h1 class="${variants.length ? 'hero-art' : 'sr-only'}" data-name-art>
             <span class="sr-only">${esc(profile.name)}</span>
-            ${variants.map(([id, visual]) => nameVisual(id, visual, id === home.activeNameVisual)).join('')}
+            ${variants.map(([id, visual], index) => nameVisual(id, visual, index === 0)).join('')}
           </h1>
           <p>${esc(profile.intro)}</p>
         </div></section>
         <section id="work" class="featured-section" data-home-strips aria-labelledby="work-title">
           <h2 id="work-title" class="sr-only">Selected Work</h2>
           ${marquee('Selected Work')}
-          ${featured.length ? featuredStrip(featured, { placeholders: home.featuredCoverPlaceholders }) : ''}
+          ${featured.length ? featuredStrip(featured) : ''}
         </section>
       </div>
       <div class="featured-actions">${actionLink('/work/', 'View my work', '→')}</div>`,

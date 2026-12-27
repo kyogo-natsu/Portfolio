@@ -1,25 +1,16 @@
 export const home = {
   featuredProjectSlugs: [
+    'the-blue-i-could-not-keep',
     'new-chinese-zodiac',
     'weed-museum',
     'carepath',
-    'the-blue-i-could-not-keep',
     'enough-hours-enough-rest',
     'where-we-live',
   ],
-  featuredCoverPlaceholders: true,
-  activeNameVisual: 'collage',
-  nameVisualHoldMs: 2000,
-  pixelBayerSize: 8,
+  nameVisualHoldMs: 3600,
   nameVisuals: {
-    collage: {
-      label: 'Collage', src: '/media/wordmark/collage.webp', small: '/media/wordmark/collage-720.webp',
-      width: 1440, height: 484,
-    },
-    pixel: { label: 'Pixel', src: '/media/wordmark/pixel.svg', width: 51, height: 10 },
-    volume: {
-      label: '3D', src: '/media/wordmark/volume.webp', small: '/media/wordmark/volume-720.webp',
-      width: 1440, height: 345,
-    },
+    collage: { src: '/media/wordmark/originals/mingqing-collage.png' },
+    pixel: { src: '/media/wordmark/originals/mingqing-pixel.png' },
+    volume: { src: '/media/wordmark/originals/mingqing-concrete.png' },
   },
 };
