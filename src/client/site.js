@@ -103,6 +103,14 @@ if (returnLinks.length && detailSource === 'work') {
   }
 }
 
+const pixelTitle = document.querySelector('[data-pixel-page-title]');
+if (pixelTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  pixelTitle.querySelector('img').decode().then(
+    () => pixelTitle.setAttribute('data-title-revealing', ''),
+    () => {},
+  );
+}
+
 const wordmark = document.querySelector('[data-wordmark]');
 if (wordmark) setupWordmark(wordmark);
 

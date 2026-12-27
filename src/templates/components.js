@@ -72,6 +72,15 @@ function pixelRevealMask() {
   </svg>`;
 }
 
+export function pageTitle(label, artwork, id) {
+  const idAttribute = id ? ` id="${esc(id)}"` : '';
+  return `<h1${idAttribute} class="page-title-art" data-pixel-page-title>
+    <span class="sr-only">${esc(label)}</span>
+    <img src="${esc(artwork.src)}" width="${esc(artwork.width)}" height="${esc(artwork.height)}" alt="" fetchpriority="high" decoding="async">
+    ${pixelRevealMask()}
+  </h1>`;
+}
+
 function collageRevealMask() {
   // Trace the joins in the 720 × 242 artwork, keeping the star in its own region.
   const seams = [

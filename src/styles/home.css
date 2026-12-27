@@ -56,14 +56,14 @@
     animation: wordmark-mask-piece 1ms step-start var(--piece-delay) both;
     animation-play-state: var(--wordmark-play-state);
   }
-  [data-name-variant="pixel"][data-wordmark-entering] img {
+  :is([data-name-variant="pixel"][data-wordmark-entering], [data-title-revealing]) img {
     animation: wordmark-pixel-reveal 720ms step-end;
-    animation-play-state: var(--wordmark-play-state);
+    animation-play-state: var(--wordmark-play-state, running);
   }
-  [data-wordmark-entering] #wordmark-pixel-pattern > rect {
+  :is([data-wordmark-entering], [data-title-revealing]) #wordmark-pixel-pattern > rect {
     animation: wordmark-mask-piece 1ms step-start both;
     animation-delay: calc(var(--bayer-rank) * 45ms);
-    animation-play-state: var(--wordmark-play-state);
+    animation-play-state: var(--wordmark-play-state, running);
   }
   [data-name-variant="volume"] { container-type: size; }
   [data-name-variant="volume"][data-wordmark-entering] .wordmark-image {

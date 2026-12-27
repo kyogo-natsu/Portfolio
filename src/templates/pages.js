@@ -1,6 +1,6 @@
 import { home } from '../../content/home.js';
 import { profile } from '../../content/profile.js';
-import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, projectTags, shell } from './components.js';
+import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, pageTitle, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 const detailTheme = { bodyClass: 'project-detail-page' };
@@ -33,7 +33,7 @@ export function workPage(projects) {
     title: 'Work',
     current: 'work',
     body: `<section class="wrap inner-page" data-work-list aria-labelledby="work-page-title">
-      <header class="work-heading"><h1 id="work-page-title">Work</h1></header>
+      <header class="work-heading">${pageTitle('Work', { src: '/media/titles/work.png', width: 1968, height: 538 }, 'work-page-title')}</header>
       ${filters()}
       <div class="card-grid">${projects.map((project, index) => card(project, { index, heading: 'h2' })).join('')}</div>
       <p class="empty" data-work-empty${projects.length ? ' hidden' : ''}>No projects in this category yet.</p>
@@ -181,7 +181,7 @@ export function infoPage() {
     title: 'Info',
     current: 'info',
     body: `<section class="wrap inner-page">
-      <header class="inner-heading"><h1>About me</h1></header>
+      <header class="inner-heading">${pageTitle('About me', { src: '/media/titles/about-me.png', width: 3634, height: 534 })}</header>
       <div class="info-copy">${paragraphs(profile.about)}</div>
       <div class="info-grid">
         <section>
