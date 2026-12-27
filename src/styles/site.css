@@ -185,6 +185,7 @@ html:has(.project-detail-page), .project-detail-page { background: var(--black);
 .project-detail-page { --muted: #dedbd6; --line: #363332; }
 .project-detail-page .skip-link { color: var(--ink); }
 .project-detail-page .back-link { color: var(--yellow); }
+.project-detail-page [data-work-return] { font-family: var(--font-label); }
 .project-detail-page .detail :focus-visible { outline-color: var(--yellow); }
 .project-detail-page .back-link:hover { text-decoration: underline; }
 .project-detail-page .eyebrow { color: var(--neon-pink); }

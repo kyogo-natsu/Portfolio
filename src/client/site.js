@@ -91,13 +91,6 @@ if (work) {
 }
 
 const detailSource = new URL(location.href).searchParams.get('from');
-if (detailSource === 'home') {
-  for (const link of returnLinks) {
-    link.href = '/#work';
-    link.querySelector('span:last-child').textContent = 'Back to selected work';
-  }
-}
-
 if (returnLinks.length && detailSource === 'work') {
   const state = savedWork();
   if (state) {
