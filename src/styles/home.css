@@ -36,12 +36,11 @@
 [data-name-variant="pixel"] .is-mask-source { visibility: hidden; }
 [data-name-variant="pixel"] canvas { position: absolute; image-rendering: pixelated; }
 .hero p {
-  max-width: 54em;
+  max-width: 100%;
   text-align: center;
-  color: var(--white);
-  text-wrap: balance;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  line-height: 1.45;
+  color: var(--yellow);
+  font-size: 1rem;
+  line-height: 1.4;
   margin-top: clamp(.45rem, 1.1svh, .8rem);
 }
 .strip-viewport {
@@ -178,7 +177,31 @@
 .home-page .footer { padding-block-start: clamp(2.75rem, 5.5vw, 5rem); }
 
 @media (max-width: 759px) {
+  .home-page > main { background: var(--black); }
+  .home-screen { min-height: 0; }
+  .hero-content {
+    height: auto;
+    padding-block: .65rem .875rem;
+  }
+  .hero-art {
+    width: min(92vw, 100%);
+    height: auto;
+    aspect-ratio: 2.975;
+  }
   .featured-card { --tile-inset: clamp(.625rem, 3.1vw, .9rem); }
+}
+
+@media (min-width: 760px) {
+  .hero-content {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: normal;
+    padding-block-end: .875rem;
+  }
+  .hero-art { align-self: center; }
+  .hero p {
+    font-size: clamp(.8125rem, 1.8vw, 1.25rem);
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 760px) and (min-height: 480px) {
