@@ -1,3 +1,5 @@
+const exitDurationMs = 420;
+
 export function setupWordmark(hero) {
   const stage = hero.querySelector('[data-name-art]');
   const artworks = [...stage.querySelectorAll('[data-name-variant]')];
@@ -11,6 +13,7 @@ export function setupWordmark(hero) {
   let timer = null;
   let waiting = false;
   let nextImage;
+  let exitAnimation = null;
 
   const nextIndex = () => (active + 1) % artworks.length;
   const canPlay = () => initialReady && inView && !document.hidden && !motion.matches;
@@ -25,11 +28,24 @@ export function setupWordmark(hero) {
     const playing = canPlay();
     hero.toggleAttribute('data-wordmark-playing', playing);
     if (!playing) {
+      if (exitAnimation && motion.matches) {
+        exitAnimation.cancel();
+        exitAnimation = null;
+        remaining = hold;
+      } else if (exitAnimation?.playState === 'running') {
+        exitAnimation.pause();
+      }
       if (timer !== null) {
         clearTimeout(timer);
         timer = null;
         remaining = Math.max(0, remaining - (performance.now() - start));
       }
+      return;
+    }
+
+    if (exitAnimation) {
+      if (exitAnimation.playState === 'finished') showNext();
+      else if (exitAnimation.playState === 'paused') exitAnimation.play();
       return;
     }
 
@@ -48,14 +64,29 @@ export function setupWordmark(hero) {
     waiting = false;
     if (!canPlay()) return;
 
-    if (decoded) {
-      const next = nextIndex();
-      const artwork = artworks[next];
-      artwork.hidden = false;
-      artworks[active].hidden = true;
-      artworks[active].removeAttribute('data-wordmark-entering');
-      active = next;
+    if (!decoded) {
+      nextImage = null;
+      remaining = hold;
+      syncTimer();
+      return;
     }
+
+    exitAnimation = artworks[active].animate([
+      { filter: 'blur(0px)', opacity: 1 },
+      { filter: 'blur(3px)', opacity: .86, offset: .42 },
+      { filter: 'blur(9px)', opacity: 0 },
+    ], { duration: exitDurationMs, easing: 'ease-in-out', fill: 'forwards' });
+    exitAnimation.finished.then(syncTimer, () => {});
+  }
+
+  function showNext() {
+    const outgoing = artworks[active];
+    outgoing.hidden = true;
+    outgoing.removeAttribute('data-wordmark-entering');
+    exitAnimation.cancel();
+    exitAnimation = null;
+    active = nextIndex();
+    artworks[active].hidden = false;
     nextImage = null;
     remaining = hold;
     syncTimer();
