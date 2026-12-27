@@ -3,6 +3,7 @@ import { profile } from '../../content/profile.js';
 import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
+const detailTheme = { bodyClass: 'project-detail-page', themeColor: '#080808' };
 
 export function homePage(featured) {
   const variants = Object.entries(home.nameVisuals);
@@ -42,25 +43,25 @@ export function workPage(projects) {
 
 function detailBlock(block) {
   if (block.type === 'text') {
+    if (!block.text?.length) return `<h2 class="detail-section-title">${esc(block.heading)}</h2>`;
     return `<section class="detail-text">
       <h2>${esc(block.heading)}</h2><div>${paragraphs(block.text)}</div>
     </section>`;
   }
-  return `<figure class="detail-media">
+  return `<figure class="detail-media${block.height > block.width ? ' detail-media--portrait' : ''}">
     ${media(block, { sizes: '(min-width: 1280px) 1152px, 92vw' })}
     ${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ''}
   </figure>`;
 }
 
 function blueDetailPage(item) {
-  const { introduction, archiveText, archiveImages, website, reflection } = item.caseStudy;
-  const [bookNotes, bookSpread] = item.blocks;
+  const { introduction, archiveText, archiveImages, website, book, reflection } = item.caseStudy;
   const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
+  const bookImage = { sizes: '(min-width: 1280px) 560px, (min-width: 760px) 45vw, 92vw' };
   return shell({
     title: item.title,
     description: introduction,
-    bodyClass: 'blue-project-page',
-    themeColor: '#080808',
+    ...detailTheme,
     body: `<article class="detail wrap blue-project">
       <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
       <header class="detail-heading">
@@ -76,15 +77,6 @@ function blueDetailPage(item) {
         </div>
         <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
       </section>
-      <section class="blue-project-section" aria-labelledby="interactive-book">
-        <div class="blue-project-copy">
-          <h2 id="interactive-book">Interactive book</h2>
-          ${paragraphs(bookNotes.text)}
-        </div>
-        ${media(item.cover, fullImage)}
-        ${actionLink(item.demo, 'Explore the interactive book', '↗')}
-        ${detailBlock(bookSpread)}
-      </section>
       <section class="blue-project-section" aria-labelledby="digital-website">
         <div class="blue-project-copy">
           <h2 id="digital-website">Digital website</h2>
@@ -92,6 +84,17 @@ function blueDetailPage(item) {
         </div>
         ${media(website.preview, fullImage)}
         ${actionLink(website.href, 'Visit the website', '↗')}
+      </section>
+      <section class="blue-project-section" aria-labelledby="interactive-book">
+        <div class="blue-project-copy">
+          <h2 id="interactive-book">Interactive book</h2>
+          ${paragraphs(book.text)}
+        </div>
+        <div class="blue-project-book-media">
+          ${media(book.cover, bookImage)}
+          ${media(book.preview)}
+        </div>
+        ${actionLink(item.demo, 'Explore the interactive book', '↗')}
         <p class="blue-project-copy">${esc(reflection)}</p>
       </section>
       <div class="blue-project-return">
@@ -108,6 +111,7 @@ export function detailPage(item, section = 'work') {
     current: isWork ? null : 'lab',
     title: item.title,
     description: item.summary,
+    ...detailTheme,
     body: `<article class="detail wrap">
       <a class="back-link" href="${isWork ? '/work/' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} <span>Back to ${isWork ? 'work' : 'Lab'}</span></a>
       <header class="detail-heading">

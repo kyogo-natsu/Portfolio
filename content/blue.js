@@ -32,5 +32,17 @@ export const blueCaseStudy = {
     text: 'The digital experience was developed through AI-assisted coding and vibecoding, allowing me to explore interactive storytelling and motion beyond the limitations of a static editorial format.',
     preview: image('website-devices', 'The digital archive shown on a phone and a laptop, with the Satori landing screen and Revelation chapter.', 1600, 900, true),
   },
+  book: {
+    text: [
+      'The web edition brings the ring-bound book into a 3D viewer. Readers can turn the pages, zoom into the artwork, or switch to a reading view.',
+      'The final cover has a cutout that reveals the water image beneath it. Reading view preserves that reveal.',
+    ],
+    cover: image('interactive-book-cover', 'Yellow cover of the interactive ring-bound zine on the viewer’s dark tabletop.', 1120, 630),
+    preview: {
+      type: 'video', src: '/media/blue/interactive-book-flip.mp4', mime: 'video/mp4',
+      poster: '/media/blue/interactive-book-flip-poster.webp', width: 1280, height: 720,
+      alt: 'The interactive ring-bound book opens from its cover and turns through the first spreads.',
+    },
+  },
   reflection: 'The project connects a physical journey with an inner emotional journey, translating personal feelings into a visual narrative that others can explore and interpret. The physical archive preserves traces of the trip, while the digital experience reconnects these fragments through motion and interaction, extending the narrative across tangible and screen-based encounters. Together, they invite viewers to reflect on how places become memories and how those memories shape our understanding of ourselves.',
 };

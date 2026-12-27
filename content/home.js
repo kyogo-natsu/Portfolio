@@ -7,7 +7,7 @@ export const home = {
     'enough-hours-enough-rest',
     'where-we-live',
   ],
-  featuredCoverPlaceholders: true,
+  featuredCoverPlaceholders: false,
   activeNameVisual: 'collage',
   nameVisualHoldMs: 1000,
   nameVisuals: {

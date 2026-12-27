@@ -1,4 +1,5 @@
 import { archiveCover, archiveRollover, blueCaseStudy } from './blue.js';
+import { carepathPortfolio, wherePortfolio, weedPortfolio, zodiacPortfolio } from './legacy-projects.js';
 
 // The array order is the display order in every category.
 export const projects = [
@@ -8,6 +9,7 @@ export const projects = [
     categories: ['branding', 'digital', 'editorial'],
     tags: ['Brand Identity', 'UI/UX Design', 'Information Design'],
     summary: 'Patient-facing information about the emergency department journey, supported by a brand identity and an interface prototype.',
+    ...carepathPortfolio,
   },
   {
     slug: 'the-blue-i-could-not-keep',
@@ -15,7 +17,6 @@ export const projects = [
     categories: ['digital', 'editorial'],
     tags: ['Editorial Design', 'Web Design', 'Creative Coding', 'Photography'],
     summary: 'A physical archive of memories from a trip to Japan, explored through editorial design and an interactive website.',
-    featuredCoverFit: 'contain',
     featuredCovers: { default: archiveCover, alternate: archiveRollover },
     caseStudy: blueCaseStudy,
     cover: {
@@ -28,24 +29,6 @@ export const projects = [
     },
     demo: 'https://kyogo-natsu.github.io/the-blue-i-cant-keep/',
     source: 'https://github.com/kyogo-natsu/the-blue-i-cant-keep',
-    blocks: [
-      {
-        type: 'text',
-        heading: 'Format & interaction',
-        text: [
-          'The web edition brings the ring-bound book into a 3D viewer. Readers can turn the pages, zoom into the artwork, or switch to a reading view.',
-          'The final cover has a cutout that reveals the water image beneath it. Reading view preserves that reveal.',
-        ],
-      },
-      {
-        type: 'image',
-        src: '/media/blue/immersion.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Two open pages from the zine, with a turquoise gradient and large blue lettering about going to see the sea.',
-        caption: 'Immersion spread from the interactive edition',
-      },
-    ],
   },
   {
     slug: 'new-chinese-zodiac',
@@ -53,6 +36,7 @@ export const projects = [
     categories: ['branding', 'editorial'],
     tags: ['Brand Identity', 'Character Design', 'Editorial Design'],
     summary: 'A character and visual system for the twelve Chinese zodiac animals, extended into stamps, a visual dictionary, and a calendar.',
+    ...zodiacPortfolio,
   },
   {
     slug: 'weed-museum',
@@ -60,6 +44,7 @@ export const projects = [
     categories: ['branding', 'editorial'],
     tags: ['Brand Identity', 'Wayfinding', 'Exhibition Graphics'],
     summary: 'A museum identity and wayfinding system that starts from a non-anthropocentric perspective.',
+    ...weedPortfolio,
   },
   {
     slug: 'enough-hours-enough-rest',
@@ -74,5 +59,6 @@ export const projects = [
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Poster Design'],
     summary: 'Three posters visualizing scale from Earth to the Solar System and the Milky Way.',
+    ...wherePortfolio,
   },
 ];

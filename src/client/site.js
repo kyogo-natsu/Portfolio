@@ -115,3 +115,28 @@ if (wordmark) setupWordmark(wordmark);
 
 const homeStrips = document.querySelector('[data-home-strips]');
 if (homeStrips) setupHomeStrips(homeStrips);
+
+const loopingVideos = document.querySelectorAll('[data-looping-video]');
+if (loopingVideos.length) {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  const syncVideos = () => {
+    for (const video of loopingVideos) {
+      if (document.hidden || !visible.has(video)) video.pause();
+      else if (!reducedMotion.matches) video.play().catch(() => {});
+    }
+  };
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    }
+    syncVideos();
+  });
+  for (const video of loopingVideos) observer.observe(video);
+  document.addEventListener('visibilitychange', syncVideos);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) for (const video of loopingVideos) video.pause();
+    else syncVideos();
+  });
+}

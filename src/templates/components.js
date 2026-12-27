@@ -140,7 +140,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
               <h3>${esc(item.title)}</h3>
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
-            <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${showCover ? '' : ' aria-hidden="true"'}>
+            <div class="featured-media"${showCover ? '' : ' aria-hidden="true"'}>
               ${showCover ? cardMedia(cover, coverSizes) : ''}
               ${alternate ? `<span class="featured-media-alternate" aria-hidden="true">${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
@@ -175,7 +175,7 @@ export function media(item, { priority = false, sizes = '(min-width: 760px) 50vw
     </div>`;
   }
   if (item.type === 'video') {
-    return `<video controls playsinline preload="none" width="${esc(item.width)}" height="${esc(item.height)}"
+    return `<video controls muted loop playsinline data-looping-video preload="none" width="${esc(item.width)}" height="${esc(item.height)}"
       ${item.poster ? `poster="${esc(item.poster)}"` : ''} aria-label="${esc(item.alt)}">
       <source src="${esc(item.src)}"${item.mime ? ` type="${esc(item.mime)}"` : ''}>
       ${item.captions ? `<track kind="captions" src="${esc(item.captions.src)}" srclang="${esc(item.captions.lang || 'en')}" label="${esc(item.captions.label || 'English')}">` : ''}

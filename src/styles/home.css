@@ -187,11 +187,8 @@
   position: absolute;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  transition: transform 240ms ease-out;
+  object-fit: cover;
 }
-.featured-media--crop img { object-fit: cover; }
-.featured-link:is(:hover, :focus-visible, :active) .featured-media--crop img { transform: scale(1.04); }
 .featured-caption {
   min-width: 0;
   container-type: inline-size;
@@ -291,6 +288,7 @@
   opacity: var(--featured-highlight, 0);
   pointer-events: none;
 }
+.featured-media-alternate img { object-position: center 75%; }
 .featured-link--alternate > .arrow {
   color: var(--featured-highlight-arrow, var(--yellow));
   background: var(--featured-highlight-arrow-bg, var(--tile-bg));
