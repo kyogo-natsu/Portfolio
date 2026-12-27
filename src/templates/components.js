@@ -56,7 +56,6 @@ export function nameVisual(id, visual, active) {
         ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) 52vw, 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       ${id === 'pixel' ? `<canvas width="${visual.width * 4}" height="${visual.height * 4}" hidden></canvas>` : ''}
-      ${id === 'volume' ? `<span class="wordmark-glint" style="--glint-mask: url('${esc(visual.src)}')"></span>` : ''}
     </span>
   </span>`;
 }

@@ -9,7 +9,8 @@ export const home = {
   ],
   featuredCoverPlaceholders: true,
   activeNameVisual: 'collage',
-  pixelSweep: { default: 'diagonal', diagonalDegrees: -16, duration: 6800 },
+  nameVisualHoldMs: 2000,
+  pixelBayerSize: 8,
   nameVisuals: {
     collage: {
       label: 'Collage', src: '/media/wordmark/collage.webp', small: '/media/wordmark/collage-720.webp',
