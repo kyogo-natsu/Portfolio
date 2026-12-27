@@ -15,7 +15,7 @@ const weed = (name, alt, options) => photo('weed-museum', name, alt, options);
 const where = (name, alt, options) => photo('where-we-live', name, alt, options);
 
 export const carepathPortfolio = {
-  cover: carepath('interface-overview', 'A collection of CarePath patient screens displayed across phone mockups.', { responsive: true }),
+  cover: carepath('two-phone-mockup', 'Two overlapping phones show the CarePath launch screen and patient dashboard.', { width: 1920, height: 1080, responsive: true }),
   featuredCovers: { alternate: carepath('featured-app-icon', 'The CarePath app icon on a phone against an orange backdrop.', { width: 1440, height: 1080, responsive: true }) },
   team: true,
   contributions: ['Carepath is a team project. My contributions included concept development, logo design, and UI design for the patient-facing interface.'],
