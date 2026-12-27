@@ -16,6 +16,7 @@ const where = (name, alt, options) => photo('where-we-live', name, alt, options)
 
 export const carepathPortfolio = {
   cover: carepath('interface-overview', 'A collection of CarePath patient screens displayed across phone mockups.', { responsive: true }),
+  featuredCovers: { alternate: carepath('featured-app-icon', 'The CarePath app icon on a phone against an orange backdrop.', { width: 1440, height: 1080, responsive: true }) },
   team: true,
   contributions: ['Carepath is a team project. My contributions included concept development, logo design, and UI design for the patient-facing interface.'],
   blocks: [
@@ -42,6 +43,7 @@ export const carepathPortfolio = {
 
 export const zodiacPortfolio = {
   cover: zodiac('visual-dictionary', 'A person holding the illustrated ring-bound zodiac visual dictionary.', { responsive: true }),
+  featuredCovers: { alternate: zodiac('printed-details', 'Close-ups of the printed zodiac visual dictionary.') },
   blocks: [
     text('Character design and visual extension',
       'Contemporary young audiences frequently use animals to symbolize personal identity and emotional states. This project reinterprets the traditional zodiac system to reflect modern psychological archetypes rather than inherited mythology.',
@@ -55,6 +57,7 @@ export const zodiacPortfolio = {
 
 export const weedPortfolio = {
   cover: weed('museum-sign', 'Green Weed Museum exhibition sign mounted on a ribbed wall.', { responsive: true }),
+  featuredCovers: { alternate: weed('museum-applications', 'The Weed Museum identity on signage, bags, and printed materials.') },
   blocks: [
     text('Museum concept', 'The Weed Museum is a public museum with a core focus on weed. The museum spans four floors, showcasing themes such as the natural growth patterns of wild grass, the impact of human activities on it, and the relationship between future cities and nature. The aim is to inspire visitors to reflect on anthropocentric thinking. Who defines what constitutes “weed”? Can plants be categorized as good or bad? How should we coexist with nature?'),
     text('Visual identity',
@@ -76,6 +79,7 @@ export const weedPortfolio = {
 
 export const wherePortfolio = {
   cover: where('series-in-context', 'Earth, The Solar System, and The Milky Way posters installed together on an outdoor wall.', { height: 1112, responsive: true }),
+  featuredCovers: { alternate: where('featured-poster-pair', 'The Earth and Milky Way posters side by side.', { width: 1200, height: 800, responsive: true }) },
   blocks: [
     text('Astronomical data visualization series', 'Where We Live begins with a simple question: Where does Earth fit within the universe? Through three connected data visualization posters, the series progressively zooms out from Earth to the Solar System and the Milky Way. Each poster centers on its subject, combining astronomical imagery with diagrams, comparisons, and annotations to explain its characteristics and our place within it.'),
     where('earth', 'Earth poster with land and ocean coverage, the planet’s interior, and its relationship to the Moon.', { height: 2133, caption: 'Earth — The Planet We Call Home' }),

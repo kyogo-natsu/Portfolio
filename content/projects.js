@@ -20,7 +20,7 @@ export const projects = [
     categories: ['digital', 'editorial'],
     tags: ['Editorial Design', 'Web Design', 'Creative Coding', 'Photography'],
     summary: 'A physical archive of memories from a trip to Japan, explored through editorial design and an interactive website.',
-    featuredCovers: { default: archiveCover, alternate: archiveRollover },
+    featuredCovers: { default: archiveCover, alternate: { ...archiveRollover, position: 'center 75%' } },
     caseStudy: blueCaseStudy,
     cover: {
       type: 'image',

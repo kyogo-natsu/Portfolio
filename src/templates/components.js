@@ -131,18 +131,21 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
         ${projects.map((item) => {
           const cover = item.featuredCovers?.default ?? (!placeholders ? item.cover : null);
           const showCover = cover && (cover.type !== 'video' || cover.poster);
-          const alternate = item.featuredCovers?.alternate;
+          const alternate = showCover ? item.featuredCovers?.alternate : null;
+          const alternatePosition = alternate?.position
+            ? ` style="--featured-alternate-position: ${esc(alternate.position)}"`
+            : '';
           const coverSizes = { sizes: '(min-width: 760px) 75vh, 92vw' };
           const tags = item.tags ?? item.categories.map((id) => categoryLabels[id]);
           return `<article class="featured-card">
-          <a class="featured-link${alternate ? ' featured-link--alternate' : ''}" href="${projectUrl(item, true, 'home')}">
+          <a class="featured-link" href="${projectUrl(item, true, 'home')}">
             <div class="featured-caption">
               <h3>${esc(item.title)}</h3>
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
             <div class="featured-media"${showCover ? '' : ' aria-hidden="true"'}>
               ${showCover ? cardMedia(cover, coverSizes) : ''}
-              ${alternate ? `<span class="featured-media-alternate" aria-hidden="true">${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
+              ${alternate ? `<span class="featured-media-alternate" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
             ${arrow('↗')}
           </a>
