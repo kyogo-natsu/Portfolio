@@ -194,13 +194,16 @@
     flex: 1 0 0;
     max-height: 25svh;
   }
-  .hero-art { flex: none; }
+  .hero-art {
+    flex: none;
+    translate: 0 -.25rem;
+  }
   .featured-card { --tile-inset: clamp(.75rem, 3.6vw, 1rem); }
   .featured-link {
     width: 92vw;
-    height: auto;
+    height: 100%;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-rows: auto 1fr;
   }
   .featured-media {
     grid-row: 1;
