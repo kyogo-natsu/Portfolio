@@ -72,6 +72,35 @@ function pixelRevealMask() {
   </svg>`;
 }
 
+function collageRevealMask() {
+  // Trace the joins in the 720 × 242 artwork, keeping the star in its own region.
+  const seams = [
+    [[0, 0], [0, 242]],
+    [[174, 0], [176, 94], [175, 154], [167, 175], [171, 242]],
+    [[210, 0], [214, 76], [224, 94], [250, 100], [250, 138], [245, 169], [249, 242]],
+    [[355, 0], [353, 73], [335, 97], [309, 119], [277, 147], [286, 191], [286, 242]],
+    [[438, 0], [439, 97], [421, 118], [419, 173], [435, 188], [438, 242]],
+    [[458, 0], [461, 109], [469, 121], [473, 174], [468, 188], [475, 242]],
+    [[542, 0], [540, 60], [531, 102], [515, 157], [527, 178], [530, 242]],
+    [[584, 0], [591, 62], [624, 70], [624, 123], [592, 150], [579, 174], [565, 242]],
+    [[720, 0], [720, 242]],
+  ];
+  const delays = [0, 215, 105, 365, 485, 590, 455, 780];
+  const pieces = delays.map((delay, i) => {
+    const points = [...seams[i], ...seams[i + 1].slice().reverse()]
+      .map(([x, y]) => `${(x / 720).toFixed(5)},${(y / 242).toFixed(5)}`).join(' ');
+    return `<polygon points="${points}" style="--piece-delay: ${delay}ms"/>`;
+  }).join('');
+
+  return `<svg class="wordmark-mask" width="0" height="0" aria-hidden="true">
+    <defs>
+      <mask id="wordmark-collage-mask" x="0" y="0" width="1" height="1" maskContentUnits="objectBoundingBox" fill="white">
+        ${pieces}
+      </mask>
+    </defs>
+  </svg>`;
+}
+
 export function nameVisual(id, visual, active) {
   return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
     <span class="wordmark-image">
@@ -79,6 +108,7 @@ export function nameVisual(id, visual, active) {
         ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} ${esc(visual.width)}w" sizes="(min-width: 760px) min(82vw, 65rem), 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       ${id === 'pixel' ? pixelRevealMask() : ''}
+      ${id === 'collage' ? collageRevealMask() : ''}
     </span>
   </span>`;
 }

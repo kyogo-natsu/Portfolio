@@ -48,12 +48,20 @@
   [data-wordmark] { --wordmark-play-state: paused; }
   [data-wordmark-playing] { --wordmark-play-state: running; }
 
+  [data-name-variant="collage"][data-wordmark-entering] img {
+    animation: wordmark-collage-reveal 820ms step-end;
+    animation-play-state: var(--wordmark-play-state);
+  }
+  [data-wordmark-entering] #wordmark-collage-mask > polygon {
+    animation: wordmark-mask-piece 1ms step-start var(--piece-delay) both;
+    animation-play-state: var(--wordmark-play-state);
+  }
   [data-name-variant="pixel"][data-wordmark-entering] img {
     animation: wordmark-pixel-reveal 720ms step-end;
     animation-play-state: var(--wordmark-play-state);
   }
   [data-wordmark-entering] #wordmark-pixel-pattern > rect {
-    animation: wordmark-pixel-cell 1ms step-start both;
+    animation: wordmark-mask-piece 1ms step-start both;
     animation-delay: calc(var(--bayer-rank) * 45ms);
     animation-play-state: var(--wordmark-play-state);
   }
@@ -63,11 +71,15 @@
     animation-play-state: var(--wordmark-play-state);
   }
 
+  @keyframes wordmark-collage-reveal {
+    from { mask-image: url(#wordmark-collage-mask); }
+    to { mask-image: none; }
+  }
   @keyframes wordmark-pixel-reveal {
     from { mask-image: url(#wordmark-pixel-mask); }
     to { mask-image: none; }
   }
-  @keyframes wordmark-pixel-cell {
+  @keyframes wordmark-mask-piece {
     from { visibility: hidden; }
     to { visibility: visible; }
   }
