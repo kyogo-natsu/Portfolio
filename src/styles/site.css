@@ -200,6 +200,7 @@ html:has(.project-detail-page), .project-detail-page { background: var(--black);
 .project-detail-page .detail :focus-visible { outline-color: var(--yellow); }
 .project-detail-page .back-link:hover { text-decoration: underline; }
 .project-detail-page .eyebrow { color: var(--neon-pink); }
+.detail-heading h1 + .eyebrow { margin-block: .7rem 0; }
 .project-detail-page .detail-text p { color: var(--muted); }
 .project-detail-page .detail-heading { margin-block: var(--space-sm) var(--space-md); }
 .project-detail-page .detail h1 { font-size: clamp(2.25rem, 6.4vw, 5.25rem); }

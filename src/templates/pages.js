@@ -121,6 +121,7 @@ function blueDetailPage(item) {
 export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
   const isWork = section === 'work';
+  const tags = isWork ? `<p class="eyebrow">${projectTags(item)}</p>` : '';
   return shell({
     current: isWork ? null : 'lab',
     title: item.title,
@@ -129,9 +130,10 @@ export function detailPage(item, section = 'work') {
     body: `<article class="detail wrap">
       <a class="back-link" href="${isWork ? '/work/' : '/lab/'}"${isWork ? ' data-work-return' : ''}>${arrow('←')} <span>Back to ${isWork ? 'work' : 'Lab'}</span></a>
       <header class="detail-heading">
-        ${isWork ? `<p class="eyebrow">${projectTags(item)}</p>` : ''}
+        ${item.compactHeading ? '' : tags}
         <h1>${esc(item.title)}</h1>
-        ${item.summary ? `<p class="lede">${esc(item.summary)}</p>` : ''}
+        ${item.compactHeading ? tags : ''}
+        ${item.summary && !item.compactHeading ? `<p class="lede">${esc(item.summary)}</p>` : ''}
         <div class="actions">
           ${actionLink(item.demo, 'Try It Live')}
           ${actionLink(item.source, 'Source on GitHub')}

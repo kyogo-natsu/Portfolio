@@ -77,6 +77,7 @@ export const projects = [
   {
     slug: 'where-we-live',
     title: 'Where We Live',
+    compactHeading: true,
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Poster Design'],
     summary: 'Three posters visualizing scale from Earth to the Solar System and the Milky Way.',
