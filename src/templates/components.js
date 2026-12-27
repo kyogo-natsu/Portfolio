@@ -85,7 +85,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
             <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${cover ? '' : ' aria-hidden="true"'}>
-              ${cover ? cardMedia(item.cover, { sizes: '(min-width: 760px) 75vh, 70vw' }) : ''}
+              ${cover ? cardMedia(item.cover, { sizes: '(min-width: 760px) 75vh, 92vw' }) : ''}
             </div>
             ${arrow('↗')}
           </a>
