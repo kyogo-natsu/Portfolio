@@ -57,3 +57,7 @@
   --header-height: 5.375rem;
   --motion-fast: 180ms;
 }
+
+@media (min-width: 760px) and (min-height: 480px) {
+  :root { --header-height: clamp(3.5rem, 11dvh, 5.375rem); }
+}
