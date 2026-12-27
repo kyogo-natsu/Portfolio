@@ -1,5 +1,6 @@
 import { categories, categoryLabels } from '../../content/categories.js';
 import { profile } from '../../content/profile.js';
+import { navLabels } from './nav-labels.js';
 
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
@@ -8,6 +9,13 @@ export const categoryText = (ids = []) => esc(ids.map((id) => categoryLabels[id]
 export const projectTags = (item) => item.tags ? esc(item.tags.join(' · ')) : categoryText(item.categories);
 const arrowDirections = { '→': 'right', '←': 'left', '↑': 'up', '↓': 'down', '↗': 'diagonal' };
 export const arrow = (glyph) => `<span class="arrow arrow--${arrowDirections[glyph]}" aria-hidden="true"></span>`;
+
+function navLabel(label) {
+  const artwork = navLabels[label];
+  return `<svg class="nav-label" width="${artwork.width}" height="1000" viewBox="0 0 ${artwork.width} 1000" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="${artwork.path}"/>
+  </svg>`;
+}
 
 export function shell({ title, description, current, body, bodyClass = current === 'home' ? 'home-page' : '', themeColor = '#080808' }) {
   const links = [
@@ -32,9 +40,9 @@ export function shell({ title, description, current, body, bodyClass = current =
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="nav-brand" href="${current === 'home' ? '#top' : '/#top'}">${esc(profile.name)}</a>
+      <a class="nav-brand" href="${current === 'home' ? '#top' : '/#top'}" aria-label="${esc(profile.name)}">${navLabel('Mingqing')}</a>
       <ul class="nav-links">${links.map(([label, href]) =>
-        `<li><a href="${href}"${current === label.toLowerCase() ? ' aria-current="page"' : ''}>${label}</a></li>`,
+        `<li><a href="${href}" aria-label="${label}"${current === label.toLowerCase() ? ' aria-current="page"' : ''}>${navLabel(label)}</a></li>`,
       ).join('')}</ul>
     </nav>
   </header>
