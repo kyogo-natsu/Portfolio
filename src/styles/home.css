@@ -1,4 +1,4 @@
-.home-page { background: var(--black); }
+.home-page { background: var(--neon-pink); }
 .home-page > main { min-height: 0; }
 .home-screen {
   min-height: calc(100dvh - var(--header-height));
@@ -16,12 +16,12 @@
   justify-items: center;
   align-content: center;
   height: 100%;
-  padding-block: .8rem 1rem;
+  padding-block: clamp(1rem, 2.25svh, 1.75rem);
 }
 .hero-art {
-  --wordmark-height: clamp(5rem, 34vw, 13rem);
   position: relative;
-  width: min(94vw, 100%);
+  width: min(84vw, calc(var(--wordmark-height) * 2.975), 65rem);
+  --wordmark-height: clamp(5rem, 30vw, 12rem);
   height: var(--wordmark-height);
   margin: 0;
 }
@@ -31,84 +31,19 @@
   display: grid;
   place-items: center;
 }
-.wordmark-image { position: relative; width: 100%; }
-.wordmark-image img { width: 100%; max-height: var(--wordmark-height); object-fit: contain; }
-.wordmark-image[data-sized] {
-  width: min(100%, calc(var(--wordmark-height) * var(--art-ratio)));
-  aspect-ratio: var(--art-ratio);
-  overflow: hidden;
-}
-.wordmark-image[data-sized] img {
-  position: absolute;
-  left: var(--image-left);
-  top: var(--image-top);
-  width: var(--image-width);
-  height: var(--image-height);
-  max-height: none;
-  max-width: none;
-  object-fit: contain;
-}
-.wordmark-slices { position: absolute; inset: 0; visibility: hidden; }
-.wordmark-slice {
-  position: absolute;
-  inset: 0;
-  background: var(--image-url) var(--image-bg-x) var(--image-bg-y) / var(--image-width) var(--image-height) no-repeat;
-}
-[data-name-variant="collage"].is-playing .wordmark-image[data-sized] img { animation: reveal-base 740ms steps(1,end) both; }
-[data-name-variant="collage"].is-playing .wordmark-slices { animation: reveal-slices 740ms steps(1,end) both; }
-[data-name-variant="collage"] .wordmark-slice {
-  clip-path: inset(0 calc(80% - var(--slice) * 20%) 0 calc(var(--slice) * 20%));
-}
-[data-name-variant="collage"].is-playing .wordmark-slice {
-  animation: place-collage 260ms calc(var(--slice) * 100ms) ease-out both;
-}
-[data-name-variant="pixel"] img,
-[data-name-variant="pixel"] .wordmark-slice { image-rendering: pixelated; }
-[data-name-variant="pixel"].is-playing .wordmark-image[data-sized] img {
-  animation: pixel-base var(--wordmark-hold) steps(1,end) both;
-}
-[data-name-variant="pixel"].is-playing .wordmark-slices {
-  animation: pixel-slices var(--wordmark-hold) steps(1,end) both;
-}
-[data-name-variant="pixel"] .wordmark-slice {
-  clip-path: inset(calc(var(--slice) * 20%) 0 calc(80% - var(--slice) * 20%) 0);
-}
-[data-name-variant="pixel"].is-playing .wordmark-slice {
-  animation: pixel-jitter var(--wordmark-hold) steps(1,end) both;
-}
-[data-name-variant="pixel"] .wordmark-slice:nth-child(odd) { --jitter-direction: -1; }
-[data-name-variant="volume"].is-playing .wordmark-image { animation: concrete-place 630ms cubic-bezier(.2,.7,.2,1) both; }
-[data-wordmark-paused] .is-playing :is(.wordmark-image, img, .wordmark-slices, .wordmark-slice) { animation-play-state: paused; }
-@keyframes reveal-base { from { visibility: hidden; } to { visibility: visible; } }
-@keyframes reveal-slices { from { visibility: visible; } to { visibility: hidden; } }
-@keyframes place-collage {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pixel-base {
-  0%, 7%, 56% { visibility: hidden; }
-  14%, 60%, 100% { visibility: visible; }
-}
-@keyframes pixel-slices {
-  0%, 7%, 56% { visibility: visible; }
-  14%, 60%, 100% { visibility: hidden; }
-}
-@keyframes pixel-jitter {
-  0%, 56% { transform: translateX(calc((var(--slice) + 1) * var(--jitter-direction, 1) * 1px)); }
-  4%, 10%, 58% { transform: translateX(calc(var(--jitter-direction, 1) * -2px)); }
-  7%, 14%, 60%, 100% { transform: translateX(0); }
-}
-@keyframes concrete-place {
-  from { transform: translateY(-10px) rotate(-.75deg); }
-  to { transform: translateY(0) rotate(0); }
-}
+.wordmark-image { position: relative; width: 100%; max-height: 100%; }
+.wordmark-image img { width: 100%; height: auto; }
+[data-name-variant="pixel"] .is-mask-source { visibility: hidden; }
+[data-name-variant="pixel"] canvas { position: absolute; image-rendering: pixelated; }
 .hero p {
-  color: var(--yellow);
+  max-width: 54em;
   text-align: center;
-  font: 400 clamp(13px, 3.55vw, 15px)/1.4 var(--font-body);
-  margin-top: 12px;
+  color: var(--white);
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.45;
+  margin-top: clamp(.45rem, 1.1svh, .8rem);
 }
-.hero--text-only p { margin-top: 0; }
 .strip-viewport {
   direction: ltr;
   overflow-x: auto;
@@ -243,29 +178,9 @@
 .home-page .footer { padding-block-start: clamp(2.75rem, 5.5vw, 5rem); }
 
 @media (max-width: 759px) {
-  .home-screen { min-height: 0; grid-template-rows: auto auto; }
-  .hero-content { height: auto; padding-block: .65rem .85rem; }
-  .featured-card { --tile-inset: .65rem; }
-  .featured-link {
-    width: 92vw;
-    height: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-  }
-  .featured-media { grid-row: 1; aspect-ratio: 16 / 10; }
-  .featured-caption { grid-row: 2; gap: .5rem; }
-  .featured-caption h3 { font-size: clamp(1.1rem, 5.3vw, 1.5rem); }
-  .featured-tags { display: flex; flex-wrap: wrap; gap: .2rem .6rem; font-size: .62rem; }
+  .featured-card { --tile-inset: clamp(.625rem, 3.1vw, .9rem); }
 }
-@media (min-width: 760px) {
-  .hero p {
-    font-size: clamp(16px, 1.35vw, 20px);
-    white-space: nowrap;
-    margin-top: 18px;
-  }
-  .hero--text-only p { margin-top: 0; }
-  .hero-art { width: 91vw; max-width: none; }
-}
+
 @media (min-width: 760px) and (min-height: 480px) {
   html:has(.home-page) { --header-height: clamp(3.5rem, 11dvh, 5.375rem); }
   .home-screen {
@@ -273,16 +188,10 @@
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
   .hero { container-type: size; }
-  .hero-art { --wordmark-height: max(3rem, calc(100cqh - 4.5rem)); }
+  .hero-art {
+    --wordmark-height: min(58cqh, calc(100cqh - 4.8rem), 17rem);
+    width: min(52vw, calc(var(--wordmark-height) * 2.975), 65rem);
+  }
   .featured-viewport { container-type: size; }
   .featured-link { --tile-size: 100cqh; }
-  .home-screen:has(.hero--text-only) {
-    min-height: 0;
-    height: auto;
-    grid-template-rows: auto auto;
-  }
-  .home-screen:has(.hero--text-only) .hero,
-  .home-screen:has(.hero--text-only) .featured-viewport { container-type: normal; }
-  .hero--text-only .hero-content { height: auto; padding-block: var(--space-md); }
-  .home-screen:has(.hero--text-only) .featured-link { --tile-size: clamp(12rem, 40svh, 25rem); }
 }

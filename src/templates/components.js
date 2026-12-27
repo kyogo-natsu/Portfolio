@@ -50,14 +50,12 @@ export function shell({ title, description, current, body }) {
 }
 
 export function nameVisual(id, visual, active) {
-  const slices = id !== 'volume' ? Array.from({ length: 5 }, (_, index) =>
-    `<span class="wordmark-slice" style="--slice: ${index}"></span>`,
-  ).join('') : '';
   return `<span class="wordmark-layer" data-name-variant="${esc(id)}"${active ? '' : ' hidden'} aria-hidden="true">
     <span class="wordmark-image">
-      <img src="${esc(visual.src)}" alt=""
+      <img src="${esc(visual.src)}" width="${esc(visual.width)}" height="${esc(visual.height)}" alt=""
+        ${visual.small ? `srcset="${esc(visual.small)} 720w, ${esc(visual.src)} 1440w" sizes="(min-width: 760px) 52vw, 84vw"` : ''}
         ${active ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
-      ${slices ? `<span class="wordmark-slices">${slices}</span>` : ''}
+      ${id === 'pixel' ? `<canvas width="${visual.width * 4}" height="${visual.height * 4}" hidden></canvas>` : ''}
     </span>
   </span>`;
 }
@@ -73,12 +71,12 @@ export function marquee(label) {
   </div>`;
 }
 
-export function featuredStrip(projects) {
+export function featuredStrip(projects, { placeholders = false } = {}) {
   return `<div class="featured-viewport strip-viewport" data-scroll-direction="left">
     <div class="strip-track">
       <div class="featured-group" data-scroll-group>
-        ${projects.map((item, index) => {
-          const cover = item.cover && (item.cover.type !== 'video' || item.cover.poster);
+        ${projects.map((item) => {
+          const cover = !placeholders && item.cover && (item.cover.type !== 'video' || item.cover.poster);
           const tags = item.tags ?? item.categories.map((id) => categoryLabels[id]);
           return `<article class="featured-card">
           <a class="featured-link" href="${projectUrl(item, true, 'home')}">
@@ -87,7 +85,7 @@ export function featuredStrip(projects) {
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
             <div class="featured-media${item.featuredCoverFit === 'cover' ? ' featured-media--crop' : ''}"${cover ? '' : ' aria-hidden="true"'}>
-              ${cover ? cardMedia(item.cover, { priority: index === 0, sizes: '(min-width: 760px) 75vh, 92vw' }) : ''}
+              ${cover ? cardMedia(item.cover, { sizes: '(min-width: 760px) 75vh, 70vw' }) : ''}
             </div>
             ${arrow('↗')}
           </a>
