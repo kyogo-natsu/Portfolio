@@ -113,9 +113,11 @@ function blueDetailPage(item) {
       </section>
       <section class="blue-project-section" aria-labelledby="digital-website">
         ${detailText('Digital Experience', website.text, 'digital-website')}
-        ${media(website.preview, fullImage)}
+        <figure class="blue-project-website-preview">
+          ${media(website.preview, fullImage)}
+          <figcaption class="blue-project-development"><strong>Development</strong><br>${esc(website.development)}</figcaption>
+        </figure>
         ${actionLink(website.href, 'Explore the Digital Experience', '↗')}
-        <p class="blue-project-development"><strong>Development</strong><br>${esc(website.development)}</p>
       </section>
       <section class="blue-project-section" aria-labelledby="interactive-book">
         ${detailText('Related Experiment — Interactive Book', [book.text], 'interactive-book')}

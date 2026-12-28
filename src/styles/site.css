@@ -393,8 +393,9 @@ img, video { display: block; width: 100%; height: auto; }
 .detail-media--portrait img { outline: 1px solid var(--line); }
 .blue-project-section { display: grid; justify-items: start; margin-bottom: var(--space-lg); }
 .blue-project-section > .detail-text { width: 100%; }
-.blue-project-section > .action, .blue-project-development { margin-top: var(--space-md); }
-.blue-project-development { max-width: 65ch; color: var(--muted); font-size: .875rem; }
+.blue-project-section > .action { margin-top: var(--space-md); }
+.blue-project-website-preview { width: 100%; }
+.blue-project-development { max-width: 65ch; margin-top: var(--space-xs); color: var(--muted); font-size: .875rem; }
 .blue-project-gallery { display: grid; width: 100%; gap: var(--space-sm); }
 .blue-project-gallery .detail-media { width: 100%; margin-bottom: 0; }
 .blue-project-book-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); width: 100%; }
