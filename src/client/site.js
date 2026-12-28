@@ -105,10 +105,19 @@ if (returnLinks.length && detailSource === 'work') {
 
 const pixelTitle = document.querySelector('[data-pixel-page-title]');
 if (pixelTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  pixelTitle.querySelector('img').decode().then(
-    () => pixelTitle.setAttribute('data-title-revealing', ''),
-    () => {},
-  );
+  const titleReady = pixelTitle.querySelector('img').decode();
+  const aboutIntro = document.querySelector('.info-intro');
+  if (aboutIntro && !location.hash) {
+    Promise.allSettled([titleReady, aboutIntro.querySelector('img').decode()]).then(([title]) => {
+      if (title.status === 'fulfilled') pixelTitle.setAttribute('data-title-revealing', '');
+      aboutIntro.setAttribute('data-about-entering', '');
+    });
+  } else {
+    titleReady.then(
+      () => pixelTitle.setAttribute('data-title-revealing', ''),
+      () => {},
+    );
+  }
 }
 
 const wordmark = document.querySelector('[data-wordmark]');

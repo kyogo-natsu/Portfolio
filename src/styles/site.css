@@ -205,6 +205,25 @@ img, video { display: block; width: 100%; height: auto; }
   color: var(--copy);
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
 }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes about-enter {
+    from { opacity: 0; translate: 0 .65rem; }
+  }
+  .info-intro[data-about-entering] > img {
+    animation: about-enter 420ms ease-out 720ms backwards;
+  }
+  .info-intro[data-about-entering] > .info-copy {
+    animation: about-enter 420ms ease-out 960ms backwards;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  @keyframes about-await-artwork {
+    from, to { opacity: 0; }
+  }
+  :root:not(:has(:target)) .info-intro:not([data-about-entering]) > :is(img, .info-copy) {
+    animation: about-await-artwork 2s;
+  }
+}
 .info-copy p + p, .detail-text p + p { margin-top: var(--space-sm); }
 .info-opening {
   color: var(--paper);
