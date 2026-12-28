@@ -124,6 +124,7 @@ function blueDetailPage(item) {
 export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
   const isWork = section === 'work';
+  const cover = item.detailCover ?? item.cover;
   const summary = item.summary && item.showSummary !== false ? `<p class="lede">${esc(item.summary)}</p>` : '';
   const actions = item.demo || item.source ? `<div class="actions">
     ${actionLink(item.demo, 'Try It Live')}
@@ -143,10 +144,11 @@ export function detailPage(item, section = 'work') {
           ${summary}
           ${actions}
         </header>`}
-      ${item.cover
-        ? `<div class="detail-media">${media(item.cover, { priority: true, sizes: '(min-width: 1280px) 1152px, 92vw' })}</div>`
+      ${cover
+        ? `<div class="detail-media${cover.entrance ? ' detail-media--entrance' : ''}">${media(cover, { priority: true, sizes: cover.sizes ?? '(min-width: 1280px) 1152px, 92vw' })}</div>`
         : item.coverPlaceholder ? detailBlock({ type: 'placeholder', label: item.coverPlaceholder }) : ''}
       ${isWork ? introduction : ''}
+      ${(item.introBlocks ?? []).map(detailBlock).join('')}
       ${item.contributions?.length ? detailBlock({
         type: 'text', heading: 'My role & contributions', text: item.contributions,
       }) : ''}

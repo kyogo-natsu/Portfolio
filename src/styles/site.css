@@ -296,6 +296,13 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.detail-media--entrance { max-width: 60rem; margin-inline: auto; background: var(--black); }
+@media (prefers-reduced-motion: no-preference) {
+  .detail-media--entrance img { animation: detail-cover-enter 620ms ease-out both; }
+  @keyframes detail-cover-enter {
+    from { opacity: 0; translate: 0 1.25rem; }
+  }
+}
 .detail-introduction { margin-bottom: var(--space-lg); }
 .detail-introduction > .lede { margin-top: 0; }
 .detail-introduction > .actions:first-child { margin-top: 0; }

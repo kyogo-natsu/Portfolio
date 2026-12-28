@@ -242,9 +242,11 @@ export function media(item, { priority = false, sizes = '(min-width: 760px) 50vw
       ${item.captions ? `<track kind="captions" src="${esc(item.captions.src)}" srclang="${esc(item.captions.lang || 'en')}" label="${esc(item.captions.label || 'English')}">` : ''}
     </video>`;
   }
-  return `<img src="${esc(item.src)}" width="${esc(item.width)}" height="${esc(item.height)}" alt="${esc(item.alt)}"
+  const image = `<img src="${esc(item.src)}" width="${esc(item.width)}" height="${esc(item.height)}" alt="${esc(item.alt)}"
     ${item.srcset ? `srcset="${esc(item.srcset)}" sizes="${esc(sizes)}"` : ''}
     ${priority ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  if (!item.still) return image;
+  return `<picture><source media="(prefers-reduced-motion: reduce)" srcset="${esc(item.still)}">${image}</picture>`;
 }
 
 function cardMedia(item, options) {
