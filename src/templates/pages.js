@@ -199,15 +199,15 @@ export function infoPage() {
           <h2>Design Approach</h2>
           <ul class="info-list" role="list">${profile.approach.map((approach) => `<li>${esc(approach)}</li>`).join('')}</ul>
         </section>
+        <section class="info-section">
+          <h2>Selected Awards</h2>
+          <ul class="award-list" role="list">${profile.awards.map(({ name, distinction, year }) => `<li>
+            <h3>${esc(name)}</h3>
+            <p class="award-year">${esc(year)}</p>
+            <p class="award-distinction">${esc(distinction)}</p>
+          </li>`).join('')}</ul>
+        </section>
       </div>
-      <section class="info-section info-awards">
-        <h2>Selected Awards</h2>
-        <ul class="award-list" role="list">${profile.awards.map(({ name, distinction, year }) => `<li>
-          <h3>${esc(name)}</h3>
-          <p class="award-year">${esc(year)}</p>
-          <p class="award-distinction">${esc(distinction)}</p>
-        </li>`).join('')}</ul>
-      </section>
       <section class="info-section info-contact" id="contact">
         <h2>Resume &amp; Contact</h2>
         ${contactList()}
