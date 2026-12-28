@@ -301,6 +301,15 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.detail-image-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+.detail-media--native { background: #000; }
+.detail-media--native img { width: auto; max-width: 100%; margin-inline: auto; }
 .icon-cycle {
   display: grid;
   max-width: 48rem;
@@ -427,6 +436,7 @@ img, video { display: block; width: 100%; height: auto; }
 .footer-about { margin-inline-start: auto; }
 
 @media (max-width: 759px) {
+  .detail-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ui-demo-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
   .ui-demo-screens > li:first-child {
     grid-column: 1 / -1;

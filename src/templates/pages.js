@@ -63,6 +63,11 @@ function detailBlock(block) {
       ${block.items.map((item) => media({ ...item, alt: '' })).join('')}
     </figure>`;
   }
+  if (block.type === 'image-grid') {
+    return `<ul class="detail-media detail-image-grid" aria-label="${esc(block.label)}" role="list">
+      ${block.items.map((item) => `<li>${media(item, { sizes: '(min-width: 760px) 24vw, 46vw' })}</li>`).join('')}
+    </ul>`;
+  }
   if (block.type === 'ui-demo') {
     return `<figure class="detail-media ui-demo" data-ui-demo>
       <ol class="ui-demo-screens" role="list" style="--screen-count: ${block.items.length}">
@@ -81,7 +86,7 @@ function detailBlock(block) {
   const artworkWidth = crop?.width ?? block.width;
   const artworkHeight = crop?.height ?? block.height;
   const frame = crop ? `<div class="detail-media-frame" style="aspect-ratio: ${esc(artworkWidth)} / ${esc(artworkHeight)}; --art-width: ${esc(100 * block.width / artworkWidth)}%; --art-left: ${esc(-100 * crop.x / artworkWidth)}%; --art-top: ${esc(-100 * crop.y / artworkHeight)}%;">${image}</div>` : image;
-  return `<figure class="detail-media${artworkHeight > artworkWidth ? ' detail-media--portrait' : ''}">
+  return `<figure class="detail-media${artworkHeight > artworkWidth ? ' detail-media--portrait' : ''}${block.nativeSize ? ' detail-media--native' : ''}">
     ${frame}
     ${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ''}
   </figure>`;
