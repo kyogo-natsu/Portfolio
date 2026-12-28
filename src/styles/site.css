@@ -202,6 +202,7 @@ img, video { display: block; width: 100%; height: auto; }
 .info-intro { align-items: end; }
 .info-intro > img { max-width: 25rem; }
 .info-copy {
+  grid-column: span 2;
   color: var(--copy);
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
 }
@@ -391,6 +392,7 @@ img, video { display: block; width: 100%; height: auto; }
 
   .card-grid, .info-grid, .info-intro, .detail-text { grid-template-columns: 1fr; }
   .info-intro > img { max-width: 20rem; }
+  .info-copy { grid-column: auto; }
   .blue-project-book-media { grid-template-columns: 1fr; }
   .filter-bar { row-gap: .75rem; }
   .work-count { width: 100%; }
