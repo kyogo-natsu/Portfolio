@@ -41,8 +41,8 @@ export const carepathPortfolio = {
       'CarePath is designed to support clearer communication between patients and care teams throughout an emergency room visit.'),
     carepath('brand-lockups', 'CarePath wordmarks on cream and indigo backgrounds.', { width: 1920, height: 1080 }),
     {
-      type: 'scroll-reveal',
-      label: 'CarePath app icon colorways',
+      type: 'icon-cycle',
+      label: 'CarePath app icon in cream and indigo',
       items: [
         carepath('app-icon-colors-black-still', 'CarePath app icon on a cream tile.', { width: 960, height: 540 }),
         carepath('app-icon-indigo-black', 'CarePath app icon on an indigo tile.', { width: 960, height: 540 }),

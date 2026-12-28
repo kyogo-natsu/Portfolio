@@ -296,26 +296,26 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
-.reveal-cards {
+.icon-cycle {
   display: grid;
-  gap: var(--space-sm);
   max-width: 48rem;
   margin-inline: auto;
-  padding: 0;
-  list-style: none;
+  background: var(--black);
 }
-.reveal-cards > li { border: 1px solid var(--line); }
+.icon-cycle > img { grid-area: 1 / 1; }
+.icon-cycle > img + img { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal-cards[data-reveal-ready] > li {
-    opacity: 0;
-    translate: 0 1rem;
+  .icon-cycle[data-icon-playing] > img {
+    animation: icon-cycle-fade 4.4s ease-in-out infinite both;
   }
-  .reveal-cards[data-reveal-ready] > li[data-revealed] {
-    opacity: 1;
-    translate: none;
-    transition: opacity 420ms ease-out, translate 420ms ease-out;
+  .icon-cycle[data-icon-playing] > img + img {
+    visibility: visible;
+    animation-delay: 2.2s;
   }
-  .reveal-cards[data-reveal-ready] > li + li[data-revealed] { transition-delay: 140ms; }
+  @keyframes icon-cycle-fade {
+    0%, 48%, 100% { opacity: 0; }
+    12%, 35% { opacity: 1; }
+  }
 }
 .detail-media--entrance { max-width: 60rem; margin-inline: auto; background: var(--black); }
 @media (prefers-reduced-motion: no-preference) {
