@@ -126,6 +126,19 @@ if (wordmark) setupWordmark(wordmark);
 const homeStrips = document.querySelector('[data-home-strips]');
 if (homeStrips) setupHomeStrips(homeStrips);
 
+const revealCards = document.querySelector('[data-scroll-reveal]');
+if (revealCards && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.setAttribute('data-revealed', '');
+      observer.unobserve(entry.target);
+    }
+  }, { threshold: .15 });
+  revealCards.setAttribute('data-reveal-ready', '');
+  for (const card of revealCards.children) observer.observe(card);
+}
+
 const loopingVideos = document.querySelectorAll('[data-looping-video]');
 if (loopingVideos.length) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

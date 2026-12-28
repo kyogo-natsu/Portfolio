@@ -296,6 +296,27 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.reveal-cards {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+.reveal-cards > li { border: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-cards[data-reveal-ready] > li {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  .reveal-cards[data-reveal-ready] > li[data-revealed] {
+    opacity: 1;
+    translate: none;
+    transition: opacity 420ms ease-out, translate 420ms ease-out;
+  }
+  .reveal-cards[data-reveal-ready] > li + li[data-revealed] { transition-delay: 140ms; }
+}
 .detail-media--entrance { max-width: 60rem; margin-inline: auto; background: var(--black); }
 @media (prefers-reduced-motion: no-preference) {
   .detail-media--entrance img { animation: detail-cover-enter 620ms ease-out both; }

@@ -51,6 +51,11 @@ function detailBlock(block) {
   if (block.type === 'link') {
     return `<div class="detail-media">${actionLink(block.href, block.label)}</div>`;
   }
+  if (block.type === 'scroll-reveal') {
+    return `<ul class="detail-media reveal-cards" aria-label="${esc(block.label)}" role="list" data-scroll-reveal>
+      ${block.items.map((item) => `<li>${media(item)}</li>`).join('')}
+    </ul>`;
+  }
   if (block.type === 'text') {
     if (!block.text?.length) return `<h2 class="detail-section-title">${esc(block.heading)}</h2>`;
     return `<section class="detail-text">
