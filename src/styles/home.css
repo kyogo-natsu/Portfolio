@@ -127,7 +127,7 @@
 
 .marquee {
   background: var(--yellow);
-  color: var(--featured-blue);
+  color: var(--neon-pink);
   display: flex;
   min-height: var(--marquee-height);
 }

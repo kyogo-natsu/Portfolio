@@ -131,8 +131,8 @@ export const zodiacPortfolio = {
       src: '/media/new-chinese-zodiac/malou-motion.gif',
       still: '/media/new-chinese-zodiac/malou-motion-still.webp',
       nativeSize: true,
-      width: 576,
-      height: 576,
+      width: 660,
+      height: 660,
       alt: 'Malou character animation featuring two monkeys and a ringing phone.',
     },
     zodiac('identity-applications-hd', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080 }),
@@ -154,21 +154,21 @@ export const zodiacPortfolio = {
 };
 
 export const weedPortfolio = {
-  cover: weed('museum-sign', 'Green Weed Museum exhibition sign mounted on a ribbed wall.', { responsive: true }),
-  featuredCovers: { alternate: weed('museum-applications', 'The Weed Museum identity on signage, bags, and printed materials.') },
+  cover: weed('museum-sign', 'Green Weed Museum exhibition sign mounted on a ribbed wall.', { width: 1920, height: 1080, responsive: true }),
+  featuredCovers: { alternate: weed('museum-applications', 'The Weed Museum identity on signage, bags, and printed materials.', { width: 1920, height: 1080 }) },
   blocks: [
     text('Museum concept', 'The Weed Museum is a public museum with a core focus on weed. The museum spans four floors, showcasing themes such as the natural growth patterns of wild grass, the impact of human activities on it, and the relationship between future cities and nature. The aim is to inspire visitors to reflect on anthropocentric thinking. Who defines what constitutes “weed”? Can plants be categorized as good or bad? How should we coexist with nature?'),
     text('Visual identity',
       'The project institutionalizes weeds within a museum framework to shift their cultural status from marginal to central.',
       'Visually, the identity system derives from formal observation of weed morphology. The curved contours of leaves and the linear structures of stems were abstracted to construct a custom typeface. Simplified flower forms were reduced into fan-like geometric elements to enrich typographic rhythm and modularity.'),
-    weed('logo-and-color', 'Weed Museum logo variations and color swatches.'),
-    weed('type-system', 'A grid showing the Weed Museum’s custom type system.'),
-    weed('icons-and-patterns', 'Plant-inspired icons and modular patterns.'),
-    weed('gallery-guide', 'Museum guide with floor plans and green typographic treatments.', { crop: { x: 4, y: 0, width: 1596, height: 900 } }),
-    weed('printed-guide', 'Three photographs of the finished folded museum guide.'),
-    weed('exhibition-graphics', 'Museum exhibition graphics and printed pieces shown in context.'),
-    weed('museum-applications', 'Museum brand applications on bags, signage, and printed materials.'),
-    weed('digital-guide', 'Mobile screens and printed elements for the museum guide.'),
+    weed('logo-and-color', 'Weed Museum logo variations and color swatches.', { width: 1920, height: 1080 }),
+    weed('type-system', 'A grid showing the Weed Museum’s custom type system.', { width: 1920, height: 1080 }),
+    weed('icons-and-patterns', 'Plant-inspired icons and modular patterns.', { width: 1920, height: 1080 }),
+    weed('gallery-guide', 'Museum guide with floor plans and green typographic treatments.', { width: 1918, height: 1080 }),
+    weed('printed-guide', 'Three photographs of the finished folded museum guide.', { width: 1920, height: 1080 }),
+    weed('exhibition-graphics', 'Museum exhibition graphics and printed pieces shown in context.', { width: 1920, height: 1080 }),
+    weed('museum-applications', 'Museum brand applications on bags, signage, and printed materials.', { width: 1920, height: 1080 }),
+    weed('digital-guide', 'Mobile screens and printed elements for the museum guide.', { width: 1920, height: 1080 }),
     text('Conclusion',
       'By placing weeds within a formal museum structure, the project challenges anthropocentric classification systems that determine value based on human utility.',
       'It reframes weeds as agents of resilience and ecological intelligence rather than urban intrusions. Through visual institutionalization, the project invites audiences to reconsider how cities might coexist with spontaneous natural systems rather than suppress them.'),
@@ -193,8 +193,8 @@ export const wherePortfolio = {
   ],
 };
 
-const marriage = (name, alt, width = 1920, responsive = false) =>
-  photo('pre-made-marriage', name, alt, { width, height: 1080, responsive });
+const marriage = (name, alt, options) =>
+  photo('pre-made-marriage', name, alt, { width: 1920, height: 1080, ...options });
 const mining = (name, alt, width = 1920, height = 1080, responsive = false) =>
   photo('a-silent-mining-disaster', name, alt, { width, height, responsive });
 const pixel = (name, alt, width = 1920, height = 1080, options = {}) =>
@@ -203,20 +203,20 @@ const other = (name, alt, width = 1920, height = 1080, options = {}) =>
   photo('other-projects', name, alt, { width, height, ...options });
 
 export const marriagePortfolio = {
-  cover: marriage('table-setting', 'A hand holds the green order menu over a table of brightly printed packaging and dishes.', 1920, true),
+  cover: marriage('table-setting', 'A hand holds the green order menu over a table of brightly printed packaging and dishes.', { responsive: true }),
   blocks: [
     text('Concept',
       'Pre-made Marriage examines the increasing commodification of marriage within contemporary society, where relationships are often shaped by social pressure, economic structures, and transactional expectations. The project investigates how intimacy can become standardized and pre-packaged within modern cultural systems.',
       'The project visualizes marriage as a manufactured product through a structured graphic system. By combining symbolic imagery, restrained typography, and controlled composition, the work frames emotional relationships within commercial logic. The design language intentionally balances warmth and rigidity, reinforcing the tension between personal choice and systemic expectation.'),
-    marriage('poster-series', 'Eight illustrated Pre-made Marriage posters arranged in two rows.'),
-    marriage('order-menu', 'Printed menu cover next to the yellow and green order form.'),
+    marriage('poster-series', 'Eight illustrated Pre-made Marriage posters arranged in two rows.', { width: 1919 }),
+    marriage('order-menu', 'Printed menu cover next to the yellow and green order form.', { width: 1918, height: 1079 }),
     text('Installation',
       'I presented the processes of ordering dishes, preparing pre-made meals, serving, and consuming them, each symbolizing a stage in Chinese blind date process. These stages include the matchmaker introducing young men and women to each other, mutual selection, and eventually entering into marriage.'),
-    marriage('installation', 'The installation with a dining table and a row of illustrated posters.'),
+    marriage('installation', 'The installation with a dining table and a row of illustrated posters.', { width: 1919 }),
     marriage('dining-sequence', 'Four views of the table in use during the dining sequence.'),
-    marriage('menu-in-use', 'A participant holds the illustrated menu at the table.', 1616),
-    marriage('packaging-detail', 'Close-up of a plate with colorful printed Pre-made Marriage packaging.', 1616),
-    marriage('performance', 'A participant stands behind the table and holds a prepared dish.', 1616),
+    marriage('menu-in-use', 'A participant holds the illustrated menu at the table.', { width: 1616, height: 1079 }),
+    marriage('packaging-detail', 'Close-up of a plate with colorful printed Pre-made Marriage packaging.', { width: 1616, height: 1074 }),
+    marriage('performance', 'A participant stands behind the table and holds a prepared dish.', { width: 1616 }),
     text('Conclusion',
       'The project translated the social pressure surrounding arranged dating and accelerated marriage into a symbolic visual language. By visualizing the psychological and structural burden placed on young adults, it encourages viewers to reconsider the normalization of rushed marriage expectations and invites broader discussion about generational pressure and autonomy.'),
   ],
@@ -232,7 +232,7 @@ export const miningPortfolio = {
     mining('cover-and-spreads', 'Publication cover and selected monochrome spreads.'),
     mining('page-sequence', 'Nine images showing the publication’s increasingly dense page sequence.'),
     mining('book-in-hand', 'The physical book photographed closed and held open to several spreads.'),
-    mining('coal-details', 'Detail of the book’s textured pages alongside coal-like fragments.', 1607),
+    mining('coal-details', 'Detail of the book’s textured pages alongside coal-like fragments.', 1607, 1078),
     mining('mica-spread', 'Hands holding the spread titled Mica.', 1658),
     text('Conclusion',
       'The project made the invisible progression of pneumoconiosis physically perceptible through material and spatial storytelling. By transforming industrial dust into tactile and visual metaphors, it increases public awareness of occupational health risks and fosters greater empathy toward affected labor communities.'),
