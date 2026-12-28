@@ -148,7 +148,7 @@ function blueDetailPage(item) {
 }
 
 function interactionStudyPage(item) {
-  const { subtitle, introduction, context, demonstration, research, inputs, notes, studies, reflection, credits } = item.interactionStudy;
+  const { subtitle, introduction, context, demonstration, research, inputs, notes, walkthrough, reflection, credits } = item.interactionStudy;
   return shell({
     current: 'lab',
     title: item.title,
@@ -164,7 +164,7 @@ function interactionStudyPage(item) {
       <section aria-labelledby="interaction-demo">
         <h2 id="interaction-demo">${esc(demonstration.title)}</h2>
         <figure class="interaction-demo detail-media">
-          ${demonstration.media ? media(demonstration.media) : `<div class="interaction-media-slot">${esc(demonstration.label)} · Video pending</div>`}
+          ${media(demonstration.media)}
           <figcaption>${esc(demonstration.caption)}</figcaption>
         </figure>
       </section>
@@ -172,7 +172,7 @@ function interactionStudyPage(item) {
         <h2 id="interaction-research">Research → Experiment</h2>
         <div>
           <h3>From Machine Reading to Responsive Text</h3>
-          ${paragraphs([research])}
+          ${paragraphs(research)}
           <dl class="interaction-inputs" aria-label="Three inputs for responsive reading">
             ${inputs.map(({ name, role, detail }) => `<div><dt>${esc(name)}</dt><dd><strong>${esc(role)}</strong> ${esc(detail)}</dd></div>`).join('')}
           </dl>
@@ -182,12 +182,12 @@ function interactionStudyPage(item) {
           </details>
         </div>
       </section>
-      <section class="detail-text" aria-labelledby="interaction-studies">
-        <h2 id="interaction-studies">Interaction Studies</h2>
+      <section class="interaction-walkthrough" aria-labelledby="interaction-walkthrough">
+        <h2 id="interaction-walkthrough">How It Works</h2>
         <div class="interaction-clips">
-          ${studies.map((study) => `<figure class="detail-media">
-            ${study.media ? media(study.media) : `<div class="interaction-media-slot">${esc(study.label)}</div>`}
-            <figcaption><strong>${esc(study.title)}</strong><br>${esc(study.caption)}</figcaption>
+          ${walkthrough.map((step) => `<figure class="detail-media">
+            ${media(step.media)}
+            <figcaption><h3>${esc(step.title)}</h3><p>${esc(step.caption)}</p></figcaption>
           </figure>`).join('')}
         </div>
       </section>

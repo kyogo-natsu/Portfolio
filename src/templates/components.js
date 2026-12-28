@@ -237,7 +237,7 @@ export function media(item, { priority = false, sizes = '(min-width: 760px) 50vw
     </div>`;
   }
   if (item.type === 'video') {
-    return `<video controls muted loop playsinline data-looping-video preload="none" width="${esc(item.width)}" height="${esc(item.height)}"
+    return `<video controls muted playsinline${item.loop === false ? '' : ' loop data-looping-video'} preload="none" width="${esc(item.width)}" height="${esc(item.height)}"
       ${item.poster ? `poster="${esc(item.poster)}"` : ''} aria-label="${esc(item.alt)}">
       <source src="${esc(item.src)}"${item.mime ? ` type="${esc(item.mime)}"` : ''}>
       ${item.captions ? `<track kind="captions" src="${esc(item.captions.src)}" srclang="${esc(item.captions.lang || 'en')}" label="${esc(item.captions.label || 'English')}">` : ''}

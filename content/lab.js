@@ -2,6 +2,17 @@ import { blueCaseStudy } from './blue.js';
 
 const { book } = blueCaseStudy;
 
+const readingVideo = (name, alt, width = 1280, height = 720) => ({
+  type: 'video',
+  src: `/media/beyond-the-page/${name}.mp4`,
+  poster: `/media/beyond-the-page/${name}.webp`,
+  mime: 'video/mp4',
+  loop: false,
+  width,
+  height,
+  alt,
+});
+
 export const experiments = [
   {
     slug: 'beyond-the-page',
@@ -21,10 +32,13 @@ export const experiments = [
       ],
       demonstration: {
         title: 'Prototype demonstration',
-        label: 'Full demo · 45–60 sec',
-        caption: 'Retrieve text → Navigate the text → Select a command → Release the text',
+        media: readingVideo('cold-flame-study', 'Full Cold Flame recording showing a cool-toned glow on a passage of text.'),
+        caption: 'Cold Flame · Full recording of a preset text effect. A cool glow emphasizes part of the passage while the surrounding lines remain readable.',
       },
-      research: 'This experiment grew from a collaborative investigation into machine reading and typographic hierarchy. I shifted my focus from how machines recognize text to how text might respond to a reader’s intent, movement, and attention.',
+      research: [
+        'I began with a preliminary investigation into how machine learning is used to read text. In a collaborative study of OCR and typographic hierarchy, I compared text in HTML, PDFs, and images. Text recognition could extract the words, while cues such as emphasis and reading order remained a separate design question.',
+        'That inquiry led me to look at how people read with computers. In the interfaces I examined, readers mostly navigated and selected text using a familiar set of controls. I wanted to broaden that interaction, so I designed a TouchDesigner prototype in which symbols and gestures let readers act on a passage and the typography makes the response visible.',
+      ],
       inputs: [
         { name: 'Symbols', role: 'Communicate intent', detail: 'Left-hand keyboard with Delete, Emotion, Save, and Restore.' },
         { name: 'Gestures', role: 'Support manipulation', detail: 'Right-hand pinch and drag gestures reveal text and control navigation.' },
@@ -34,10 +48,17 @@ export const experiments = [
         { title: 'Machine reading', text: 'I compared how machines access text in HTML, PDFs, and images before focusing on words available only as pixels. The literature review and collaborative studies explored the difference between recognizing words and recovering their visual hierarchy.' },
         { title: 'Pictographic studies', text: 'Early studies of pictographic forms, including oracle-bone script, led me to ask how a graphic communicates an action. Save and Restore depend on convention and context. I used familiar interface references, labels, and feedback to build the command vocabulary.' },
       ],
-      studies: [
-        { title: 'Particles to text', label: 'Retrieve text', caption: 'A right-hand pinch gathers particles into readable words.' },
-        { title: 'Gesture navigation', label: 'Navigate the text', caption: 'Pinch and move vertically to scroll. Release the gesture to return the words to particles.' },
-        { title: 'Symbol commands & feedback', label: 'Select a command', caption: 'A fingertip activates a symbol on the left-hand keyboard. The visual response makes the selection visible.' },
+      walkthrough: [
+        {
+          title: '01 · Find the active word',
+          media: readingVideo('word-focus-study', 'The full prototype interface, with a passage above a set of command symbols and focus moving across individual words.'),
+          caption: 'The passage stays in view above the symbol controls. As the focus point moves across the passage, individual words brighten. This recording uses the mouse to simulate the focus input.',
+        },
+        {
+          title: '02 · See the feedback up close',
+          media: readingVideo('word-focus-detail', 'Cropped view of the passage, showing the color and glow changing as focus moves from word to word.', 900, 270),
+          caption: 'The close-up shows the glow shifting from word to word. The other lines stay visible as the active word changes, so readers can keep their place.',
+        },
       ],
       reflection: [
         'The prototype brings command selection, gesture-based navigation, and expressive text effects into a shared reading environment. The effects that make an interaction visible may also compete with the text itself.',
