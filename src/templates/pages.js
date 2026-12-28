@@ -101,7 +101,7 @@ function workDetailHeading(item) {
 }
 
 function blueDetailPage(item) {
-  const { overview, archiveText, archiveImages, website, book } = item.caseStudy;
+  const { overview, research, archiveText, archiveImages, website, book } = item.caseStudy;
   const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
   const bookImage = { sizes: '(min-width: 1280px) 560px, (min-width: 760px) 45vw, 92vw' };
   return shell({
@@ -112,6 +112,11 @@ function blueDetailPage(item) {
       ${workDetailHeading(item)}
       <div class="detail-media">${media(item.featuredCovers.default, { ...fullImage, priority: true })}</div>
       ${detailText('Overview', overview, 'blue-overview')}
+      <section class="blue-project-section" aria-labelledby="blue-research">
+        ${detailText('Research', [research.text], 'blue-research')}
+        <iframe class="blue-project-research" src="${esc(research.embed)}" title="SATORI — Threads of Memory"
+          loading="lazy" sandbox="allow-scripts"></iframe>
+      </section>
       <section class="blue-project-section" aria-labelledby="physical-archive">
         ${detailText('Physical Archive', archiveText, 'physical-archive')}
         <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
@@ -140,8 +145,67 @@ function blueDetailPage(item) {
   });
 }
 
+function interactionStudyPage(item) {
+  const { subtitle, introduction, context, demonstration, research, inputs, notes, studies, reflection, credits } = item.interactionStudy;
+  return shell({
+    current: 'lab',
+    title: item.title,
+    description: item.summary,
+    ...detailTheme,
+    body: `<article class="detail wrap interaction-study">
+      <a class="back-link" href="/lab/">${arrow('←')} <span>Back to Lab</span></a>
+      <header class="detail-heading">
+        <h1>${esc(item.title)}</h1>
+        <p class="interaction-subtitle">${esc(subtitle)}</p>
+        <p class="lede">${esc(introduction)}</p>
+      </header>
+      <section aria-labelledby="interaction-demo">
+        <h2 id="interaction-demo">${esc(demonstration.title)}</h2>
+        <figure class="interaction-demo detail-media">
+          ${demonstration.media ? media(demonstration.media) : `<div class="interaction-media-slot">${esc(demonstration.label)} · Video pending</div>`}
+          <figcaption>${esc(demonstration.caption)}</figcaption>
+        </figure>
+      </section>
+      <section class="detail-text" aria-labelledby="interaction-research">
+        <h2 id="interaction-research">Research → Experiment</h2>
+        <div>
+          <h3>From Machine Reading to Responsive Text</h3>
+          ${paragraphs([research])}
+          <dl class="interaction-inputs" aria-label="Three inputs for responsive reading">
+            ${inputs.map(({ name, role, detail }) => `<div><dt>${esc(name)}</dt><dd><strong>${esc(role)}</strong> ${esc(detail)}</dd></div>`).join('')}
+          </dl>
+          <details class="interaction-notes">
+            <summary>Research Notes</summary>
+            ${notes.map(({ title, text }) => `<h3>${esc(title)}</h3>${paragraphs([text])}`).join('')}
+          </details>
+        </div>
+      </section>
+      <section class="detail-text" aria-labelledby="interaction-studies">
+        <h2 id="interaction-studies">Interaction Studies</h2>
+        <div class="interaction-clips">
+          ${studies.map((study) => `<figure class="detail-media">
+            ${study.media ? media(study.media) : `<div class="interaction-media-slot">${esc(study.label)}</div>`}
+            <figcaption><strong>${esc(study.title)}</strong><br>${esc(study.caption)}</figcaption>
+          </figure>`).join('')}
+        </div>
+      </section>
+      ${detailText('Reflection', reflection)}
+      <section class="detail-text" aria-labelledby="interaction-credits">
+        <h2 id="interaction-credits">Credits</h2>
+        <div>
+          ${paragraphs(credits)}
+          <dl class="interaction-inputs interaction-context">
+            ${context.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}
+          </dl>
+        </div>
+      </section>
+    </article>`,
+  });
+}
+
 export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
+  if (item.interactionStudy) return interactionStudyPage(item);
   const isWork = section === 'work';
   const cover = item.detailCover ?? item.cover;
   const summary = item.summary && item.showSummary !== false ? detailText('Overview', [item.summary]) : '';

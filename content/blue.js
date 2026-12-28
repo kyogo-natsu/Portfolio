@@ -16,6 +16,10 @@ export const blueCaseStudy = {
     'From this writing, I extracted recurring places, emotional states, and symbols, translating them into a visual language through typography, imagery, and composition. I wanted to bring together concrete memories of the journey and the more abstract feelings attached to them—to express how memory fragments, overlaps, and slips out of sequence.',
     'This exploration took shape as a physical archive and an interactive digital archive. Across print and screen, the narrative becomes something readers can handle, navigate, and piece together. Through reading and interaction, I invite them to experience the shifting relationship between place, memory, and emotion.',
   ],
+  research: {
+    text: 'Threads of Memory traces how passages from SATORI became a visual language. Select a memory to see how places, emotions, and symbols connect the writing to the imagery.',
+    embed: '/media/blue/satori-blue-threads.html',
+  },
   archiveText: [
     'The physical archive brings photographs, maps, tickets, literary fragments, and a printed zine into a collection of related objects. Different formats preserve the character of each fragment while allowing them to be read together.',
     'Editorial sequencing, typography, and the contrast between blue and yellow connect the materials across the collection. The ring-bound format allows readers to pause, move between pages, and return to individual moments.',

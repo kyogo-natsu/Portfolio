@@ -45,6 +45,28 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-page, .home-page .hero {
+    animation: home-intro-background 420ms ease-out 680ms both;
+  }
+  .home-page .hero-art {
+    animation: home-section-enter 420ms ease-out 150ms both;
+  }
+  .home-page > .header, .home-page .hero-content > p {
+    animation: home-section-enter 450ms ease-out 680ms both;
+  }
+  .home-page .featured-section {
+    animation: home-section-enter 480ms ease-out 1150ms both;
+  }
+
+  @keyframes home-intro-background {
+    from { background-color: #000; }
+    to { background-color: var(--neon-pink); }
+  }
+  @keyframes home-section-enter {
+    from { opacity: 0; transform: translateY(.65rem); }
+    to { opacity: 1; transform: none; }
+  }
+
   [data-wordmark] { --wordmark-play-state: paused; }
   [data-wordmark-playing] { --wordmark-play-state: running; }
 

@@ -269,7 +269,10 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
     : (placeholder ? null : item.demo);
   const meta = isWork || item.tags ? projectTags(item) : esc(item.summary);
   const description = `<div class="card-caption">
-    <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
+    <div><${heading} class="card-title">${esc(item.title)}</${heading}>
+      ${item.showCardSummary ? `<p class="card-summary">${esc(item.summary)}</p>` : ''}
+      ${meta ? `<p>${meta}</p>` : ''}
+    </div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
   const artwork = isWork ? item.workCover ?? item.cover : item.cover;
@@ -279,7 +282,7 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
   const cover = artwork?.type === 'video' && !artwork.poster && href
     ? `<div class="card-media">${media(artwork)}</div>`
     : null;
-  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(artwork, { priority: isWork && index === 0 })}</div>`}${description}`;
+  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(artwork, { priority: isWork && index === 0 }) || (item.previewLabel ? `<div class="interaction-media-slot">${esc(item.previewLabel)}</div>` : '')}</div>`}${description}`;
 
   return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}
