@@ -224,15 +224,25 @@ img, video { display: block; width: 100%; height: auto; }
   .info-intro[data-about-entering] > .info-copy {
     animation: about-enter 420ms ease-out 960ms backwards;
   }
+  [data-index-entering] :is(.filter-bar, .inner-heading > .lede, .card-media, .card-caption) {
+    animation: about-enter 420ms ease-out var(--index-enter-delay) backwards;
+  }
+  [data-index-entering] :is(.filter-bar, .inner-heading > .lede) { --index-enter-delay: 720ms; }
+  [data-index-entering] .card:nth-child(even) { --index-card-stagger: 80ms; }
+  [data-index-entering] .card-media { --index-enter-delay: calc(960ms + var(--index-card-stagger, 0ms)); }
+  [data-index-entering] .card-caption { --index-enter-delay: calc(1220ms + var(--index-card-stagger, 0ms)); }
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   @keyframes about-await-artwork {
     from, to { opacity: 0; }
   }
-  :root:not(:has(:target)) .info-intro:not([data-about-entering]) > :is(img, .info-copy) {
+  :root:not(:has(:target)) .info-intro:not([data-about-entering]) > :is(img, .info-copy),
+  [data-index-entrance]:not([data-index-entering]) :is(.filter-bar, .inner-heading > .lede, .card-media, .card-caption) {
     animation: about-await-artwork 2s;
   }
 }
+[data-index-entrance] .filter-bar:focus-within,
+[data-index-entrance] .card:focus-within :is(.card-media, .card-caption) { animation: none; }
 .info-copy p + p, .detail-text p + p { margin-top: var(--space-sm); }
 .info-opening {
   color: var(--paper);

@@ -32,7 +32,7 @@ export function workPage(projects) {
   return shell({
     title: 'Work',
     current: 'work',
-    body: `<section class="wrap inner-page" data-work-list aria-labelledby="work-page-title">
+    body: `<section class="wrap inner-page" data-work-list data-index-entrance aria-labelledby="work-page-title">
       <header class="work-heading">${pageTitle('Work', { src: '/media/titles/work.png', width: 1968, height: 538 }, 'work-page-title')}</header>
       ${filters()}
       <div class="card-grid">${projects.map((project, index) => card(project, { index, heading: 'h2' })).join('')}</div>
@@ -244,7 +244,7 @@ export function labPage(experiments, intro) {
     title: 'Lab',
     current: 'lab',
     description: intro,
-    body: `<section class="wrap inner-page lab-index">
+    body: `<section class="wrap inner-page lab-index" data-index-entrance>
       <header class="inner-heading">${pageTitle('Lab', { src: '/media/titles/lab.png', width: 1345, height: 534 })}<p class="lede">${esc(intro)}</p></header>
       ${experiments.length
         ? `<div class="card-grid">${experiments.map((item) => card(item, { section: 'lab', heading: 'h2' })).join('')}</div>`

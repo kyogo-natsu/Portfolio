@@ -47,6 +47,7 @@ if (work) {
 
   const restore = url.searchParams.get('return') === 'work' ? savedWork() : null;
   const isHistoryReturn = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (restore || isHistoryReturn) work.removeAttribute('data-index-entrance');
   showCategory(restore?.category ?? url.searchParams.get('category'));
   filters.hidden = false;
 
@@ -107,10 +108,22 @@ const pixelTitle = document.querySelector('[data-pixel-page-title]');
 if (pixelTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const titleReady = pixelTitle.querySelector('img').decode();
   const aboutIntro = document.querySelector('.info-intro');
+  const indexIntro = pixelTitle.closest('[data-index-entrance]');
   if (aboutIntro && !location.hash) {
     Promise.allSettled([titleReady, aboutIntro.querySelector('img').decode()]).then(([title]) => {
       if (title.status === 'fulfilled') pixelTitle.setAttribute('data-title-revealing', '');
       aboutIntro.setAttribute('data-about-entering', '');
+    });
+  } else if (indexIntro) {
+    Promise.allSettled([titleReady]).then(([title]) => {
+      if (title.status === 'fulfilled') pixelTitle.setAttribute('data-title-revealing', '');
+      indexIntro.setAttribute('data-index-entering', '');
+      const contentAnimations = indexIntro.getAnimations({ subtree: true })
+        .filter((animation) => animation.animationName === 'about-enter');
+      Promise.allSettled(contentAnimations.map((animation) => animation.finished)).then(() => {
+        indexIntro.removeAttribute('data-index-entrance');
+        indexIntro.removeAttribute('data-index-entering');
+      });
     });
   } else {
     titleReady.then(
