@@ -41,6 +41,13 @@ export function workPage(projects) {
   });
 }
 
+function detailText(heading, text, id) {
+  const title = `<h2${id ? ` id="${esc(id)}"` : ''}>${esc(heading)}</h2>`;
+  return `<section class="detail-text">
+    ${title}${text?.length ? `<div>${paragraphs(text)}</div>` : ''}
+  </section>`;
+}
+
 function detailBlock(block) {
   if (block.type === 'placeholder') {
     return `<div class="detail-media detail-preview-placeholder">
@@ -67,10 +74,7 @@ function detailBlock(block) {
     </figure>`;
   }
   if (block.type === 'text') {
-    if (!block.text?.length) return `<h2 class="detail-section-title">${esc(block.heading)}</h2>`;
-    return `<section class="detail-text">
-      <h2>${esc(block.heading)}</h2><div>${paragraphs(block.text)}</div>
-    </section>`;
+    return detailText(block.heading, block.text);
   }
   const image = media(block, { sizes: '(min-width: 1280px) 1152px, 92vw' });
   const { crop } = block;
@@ -101,34 +105,20 @@ function blueDetailPage(item) {
     ...detailTheme,
     body: `<article class="detail wrap blue-project">
       ${workDetailHeading(item)}
-      <section class="blue-project-section" aria-labelledby="blue-overview">
-        ${media(item.featuredCovers.default, { ...fullImage, priority: true })}
-        <div class="blue-project-copy">
-          <h2 id="blue-overview">Overview</h2>
-          ${paragraphs(overview)}
-        </div>
-      </section>
+      <div class="detail-media">${media(item.featuredCovers.default, { ...fullImage, priority: true })}</div>
+      ${detailText('Overview', overview, 'blue-overview')}
       <section class="blue-project-section" aria-labelledby="physical-archive">
-        <div class="blue-project-copy">
-          <h2 id="physical-archive">Physical Archive</h2>
-          ${paragraphs(archiveText)}
-        </div>
+        ${detailText('Physical Archive', archiveText, 'physical-archive')}
         <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
       </section>
       <section class="blue-project-section" aria-labelledby="digital-website">
-        <div class="blue-project-copy">
-          <h2 id="digital-website">Digital Experience</h2>
-          ${paragraphs(website.text)}
-        </div>
+        ${detailText('Digital Experience', website.text, 'digital-website')}
         ${media(website.preview, fullImage)}
         ${actionLink(website.href, 'Explore the Digital Experience', '↗')}
         <p class="blue-project-development"><strong>Development</strong><br>${esc(website.development)}</p>
       </section>
       <section class="blue-project-section" aria-labelledby="interactive-book">
-        <div class="blue-project-copy">
-          <h2 id="interactive-book">Related Experiment — Interactive Book</h2>
-          <p>${esc(book.text)}</p>
-        </div>
+        ${detailText('Related Experiment — Interactive Book', [book.text], 'interactive-book')}
         <div class="blue-project-book-media">
           ${media(book.cover, bookImage)}
           ${media(book.preview)}
@@ -146,12 +136,11 @@ export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
   const isWork = section === 'work';
   const cover = item.detailCover ?? item.cover;
-  const summary = item.summary && item.showSummary !== false ? `<p class="lede">${esc(item.summary)}</p>` : '';
+  const summary = item.summary && item.showSummary !== false ? detailText('Overview', [item.summary]) : '';
   const actions = item.demo || item.source ? `<div class="actions">
     ${actionLink(item.demo, 'Try It Live')}
     ${actionLink(item.source, 'Source on GitHub')}
   </div>` : '';
-  const introduction = summary || actions ? `<div class="detail-introduction">${summary}${actions}</div>` : '';
   return shell({
     current: isWork ? null : 'lab',
     title: item.title,
@@ -162,13 +151,12 @@ export function detailPage(item, section = 'work') {
         <a class="back-link" href="/lab/">${arrow('←')} <span>Back to Lab</span></a>
         <header class="detail-heading">
           <h1>${esc(item.title)}</h1>
-          ${summary}
-          ${actions}
         </header>`}
       ${cover
         ? `<div class="detail-media${cover.entrance ? ' detail-media--entrance' : ''}">${media(cover, { priority: true, sizes: cover.sizes ?? '(min-width: 1280px) 1152px, 92vw' })}</div>`
         : item.coverPlaceholder ? detailBlock({ type: 'placeholder', label: item.coverPlaceholder }) : ''}
-      ${isWork ? introduction : ''}
+      ${summary}
+      ${actions ? `<div class="detail-introduction">${actions}</div>` : ''}
       ${item.contributions?.length ? detailBlock({
         type: 'text', heading: 'My role & contributions', text: item.contributions,
       }) : ''}
