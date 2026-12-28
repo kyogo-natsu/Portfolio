@@ -205,8 +205,6 @@
   font: 900 clamp(.95rem, 16.25cqw, 3.75rem)/1.15 var(--font-project);
   letter-spacing: -.048em;
   text-wrap: balance;
-  -webkit-text-stroke: clamp(1.2px, .18vw, 3px) var(--yellow);
-  paint-order: stroke fill;
 }
 .featured-tags {
   list-style: none;
@@ -274,13 +272,8 @@
   transform-origin: left;
   transition: transform var(--featured-highlight-time) ease-out;
 }
-.featured-link .featured-caption h3 {
-  -webkit-text-stroke-color: var(--featured-highlight-stroke, var(--yellow));
-}
 .featured-link .featured-tags {
   -webkit-text-stroke-color: var(--featured-highlight-stroke, var(--tile-label-stroke));
-}
-.featured-link :is(.featured-caption h3, .featured-tags) {
   transition: -webkit-text-stroke-color var(--featured-highlight-time) ease-out;
 }
 .featured-media-alternate {
