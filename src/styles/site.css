@@ -305,16 +305,18 @@ img, video { display: block; width: 100%; height: auto; }
 .icon-cycle > img { grid-area: 1 / 1; }
 .icon-cycle > img + img { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .icon-cycle[data-icon-playing] > img {
-    animation: icon-cycle-fade 4.4s ease-in-out infinite both;
-  }
   .icon-cycle[data-icon-playing] > img + img {
     visibility: visible;
-    animation-delay: 2.2s;
+    /* Sweep a soft band upward. Both edges pass in the same direction. */
+    mask-image: linear-gradient(to bottom, transparent 25%, #000 30% 70%, transparent 75%);
+    mask-size: 100% 400%;
+    mask-repeat: no-repeat;
+    animation: icon-cycle-color 6s ease-in-out infinite;
   }
-  @keyframes icon-cycle-fade {
-    0%, 48%, 100% { opacity: 0; }
-    12%, 35% { opacity: 1; }
+  @keyframes icon-cycle-color {
+    0%, 14% { mask-position: center top; }
+    43%, 57% { mask-position: center; }
+    86%, 100% { mask-position: center bottom; }
   }
 }
 .detail-media--entrance { max-width: 60rem; margin-inline: auto; background: var(--black); }

@@ -48,7 +48,7 @@ export const carepathPortfolio = {
         carepath('app-icon-indigo-black', 'CarePath app icon on an indigo tile.', { width: 960, height: 540 }),
       ],
     },
-    carepath('brand-palette', 'CarePath’s updated palette with six named brand colors and the Gradual Health gradient.', { width: 1920, height: 1080 }),
+    carepath('brand-palette-trimmed', 'CarePath’s updated palette with six named brand colors and the Gradual Health gradient.', { width: 1920, height: 1078 }),
     carepath('brand-type', 'The CarePath typography specimen shows Poppins in three weights.', { width: 1920, height: 1080 }),
     carepath('brand-icons-black', 'CarePath interface icons for navigation, symptoms, treatment, and care.', { width: 1920, height: 1080 }),
     text('Two interfaces',
