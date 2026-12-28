@@ -190,6 +190,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
           const showCover = cover && (cover.type !== 'video' || cover.poster);
           const alternate = showCover ? item.featuredCovers?.alternate : null;
           const alternateFit = alternate?.fit === 'contain' ? ' featured-media-alternate--contain' : '';
+          const alternateBackdrop = alternate?.backdrop === 'dark' ? ' featured-media-alternate--dark' : '';
           const alternatePosition = alternate?.position
             ? ` style="--featured-alternate-position: ${esc(alternate.position)}"`
             : '';
@@ -203,7 +204,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
             </div>
             <div class="featured-media"${showCover ? '' : ' aria-hidden="true"'}>
               ${showCover ? cardMedia(cover, coverSizes) : ''}
-              ${alternate ? `<span class="featured-media-alternate${alternateFit}" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
+              ${alternate ? `<span class="featured-media-alternate${alternateFit}${alternateBackdrop}" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
             ${arrow('↗')}
           </a>

@@ -64,7 +64,7 @@ function detailBlock(block) {
     </figure>`;
   }
   if (block.type === 'image-grid') {
-    return `<ul class="detail-media detail-image-grid" aria-label="${esc(block.label)}" role="list">
+    return `<ul class="detail-media detail-image-grid${block.layout === 'spreads' ? ' detail-image-grid--spreads' : ''}" aria-label="${esc(block.label)}" role="list">
       ${block.items.map((item) => `<li>${media(item, { sizes: '(min-width: 760px) 24vw, 46vw' })}</li>`).join('')}
     </ul>`;
   }

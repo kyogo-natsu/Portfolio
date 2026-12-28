@@ -112,10 +112,11 @@ const zodiacStamps = [
   'Happy Dog', 'Panda', 'Capybara', 'Cattle Horse',
   'Dragon Tiger', 'Bear', 'Malou', 'Lazy Pig',
 ];
+const dictionaryCover = zodiac('dictionary-cover', 'Two overlapping blue New Chinese Zodiac dictionaries with turquoise binding rings.', { width: 645, height: 590 });
 
 export const zodiacPortfolio = {
   cover: zodiac('visual-dictionary-hd', 'A person holding the illustrated ring-bound zodiac visual dictionary.', { width: 2560, height: 1440, responsive: true }),
-  featuredCovers: { alternate: zodiac('printed-details-hd', 'Close-ups of the printed zodiac visual dictionary.', { width: 1920, height: 1080 }) },
+  featuredCovers: { alternate: { ...dictionaryCover, fit: 'contain', backdrop: 'dark' } },
   blocks: [
     text('Character design and visual extension',
       'Contemporary young audiences frequently use animals to symbolize personal identity and emotional states. This project reinterprets the traditional zodiac system to reflect modern psychological archetypes rather than inherited mythology.',
@@ -135,7 +136,19 @@ export const zodiacPortfolio = {
       alt: 'Malou character animation featuring two monkeys and a ringing phone.',
     },
     zodiac('identity-applications-hd', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080 }),
-    zodiac('printed-details-hd', 'Close-up views of the illustrated ring-bound visual dictionary.', { width: 1920, height: 1080 }),
+    { ...dictionaryCover, nativeSize: true },
+    {
+      type: 'image-grid',
+      layout: 'spreads',
+      label: 'Printed zodiac dictionary spreads',
+      items: [
+        zodiac('dictionary-cyber-police', 'Cyber Police spread on pink pages.', { width: 440, height: 267 }),
+        zodiac('dictionary-bear', 'Bear spread open to navy pages.', { width: 439, height: 267 }),
+        zodiac('dictionary-dragon-tiger', 'Dragon Tiger spread on bright blue pages.', { width: 440, height: 264 }),
+        zodiac('dictionary-pig', 'Pig spread with the dictionary pages fanned open.', { width: 532, height: 499 }),
+        zodiac('dictionary-cat', 'Cat spread showing the character’s design details.', { width: 533, height: 285 }),
+      ],
+    },
     text('Conclusion', 'The project translates the shared pressures and emotional experiences of contemporary Chinese youth into a recognizable visual language. By reframing animal memes within the traditional zodiac, it offers a playful way to express difficult feelings, recognize shared experiences, and reflect on the social conditions behind them. It also connects an inherited cultural form with contemporary self-expression, inviting viewers to consider how traditions can evolve to reflect the lives of new generations.'),
   ],
 };
