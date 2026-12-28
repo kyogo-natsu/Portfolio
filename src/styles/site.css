@@ -231,24 +231,21 @@ img, video { display: block; width: 100%; height: auto; }
   color: var(--neon-pink);
   font: 700 clamp(.9rem, 1.25vw, 1.1rem)/1.25 var(--font-label);
 }
-.tool-list, .award-list, .contact-list { list-style: none; padding: 0; }
-.tool-list {
+.info-list, .award-list, .contact-list { list-style: none; padding: 0; }
+.info-list {
   display: grid;
   gap: .55rem;
-  font-size: clamp(1.125rem, 1.9vw, 1.55rem);
   line-height: 1.35;
 }
-.approach-list { display: grid; gap: var(--space-sm); margin: 0; }
-.approach-list dt, .award-list h3 { font-size: clamp(1.0625rem, 1.55vw, 1.25rem); font-weight: 650; }
-.approach-list dd { margin: .2rem 0 0; color: var(--copy); }
-.approach-list a, .contact-link {
+.info-list, .award-list h3 { font-size: clamp(1.0625rem, 1.55vw, 1.25rem); font-weight: 650; }
+.contact-link {
   color: var(--yellow);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .2em;
   transition: color var(--motion-fast) ease-out;
 }
-.approach-list a:is(:hover, :focus-visible), .contact-link:is(:hover, :focus-visible) { color: var(--paper); }
+.contact-link:is(:hover, :focus-visible) { color: var(--paper); }
 .award-list { display: grid; gap: var(--space-md); max-width: 65rem; }
 .award-list > li {
   display: grid;

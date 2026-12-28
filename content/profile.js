@@ -16,30 +16,10 @@ export const profile = {
     'TouchDesigner',
   ],
   approach: [
-    {
-      label: 'Research-led Design',
-      project: 'Weed Museum',
-      slug: 'weed-museum',
-      example: 'Observation of leaves and stems informed the museum’s type and graphics.',
-    },
-    {
-      label: 'Concept Development',
-      project: 'Pre-made Marriage',
-      slug: 'pre-made-marriage',
-      example: 'The language of ready-made meals became a way to examine marriage as a product.',
-    },
-    {
-      label: 'Visual Systems',
-      project: 'New Chinese Zodiac',
-      slug: 'new-chinese-zodiac',
-      example: 'A set of animal symbols carries across stamps, a visual dictionary, and a calendar.',
-    },
-    {
-      label: 'Visual Storytelling',
-      project: 'The Blue I Can’t Keep',
-      slug: 'the-blue-i-could-not-keep',
-      example: 'Travel fragments connect a physical archive with an interactive reading experience.',
-    },
+    'Research-led Design',
+    'Concept Development',
+    'Visual Systems',
+    'Visual Storytelling',
   ],
   awards: [
     { name: 'AD Campus', distinction: 'Excellence Award', year: '2023 & 2024' },

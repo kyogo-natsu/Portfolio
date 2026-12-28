@@ -193,14 +193,11 @@ export function infoPage() {
       <div class="info-grid">
         <section class="info-section">
           <h2>Tools</h2>
-          <ul class="tool-list" role="list">${profile.tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>
+          <ul class="info-list" role="list">${profile.tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>
         </section>
         <section class="info-section">
           <h2>Design Approach</h2>
-          <dl class="approach-list">${profile.approach.map(({ label, project, slug, example }) => `<div>
-            <dt>${esc(label)}</dt>
-            <dd><a href="/projects/${encodeURIComponent(slug)}/">${esc(project)}</a><p>${esc(example)}</p></dd>
-          </div>`).join('')}</dl>
+          <ul class="info-list" role="list">${profile.approach.map((approach) => `<li>${esc(approach)}</li>`).join('')}</ul>
         </section>
       </div>
       <section class="info-section info-awards">
