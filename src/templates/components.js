@@ -17,6 +17,21 @@ function navLabel(label) {
   </svg>`;
 }
 
+export function contactList() {
+  const { email, linkedin, resume } = profile.contact;
+  const contacts = [
+    ['Email', email && `mailto:${email}`],
+    ['LinkedIn', linkedin],
+    ['Resume', resume],
+  ];
+
+  return `<ul class="contact-list" role="list">${contacts.map(([label, href]) =>
+    href
+      ? `<li><a class="contact-link" href="${esc(href)}">${label} ${arrow('↗')}</a></li>`
+      : `<li>${label} <span class="contact-status">Pending</span></li>`,
+  ).join('')}</ul>`;
+}
+
 export function shell({ title, description, current, body, bodyClass = current === 'home' ? 'home-page' : '', themeColor = '#080808' }) {
   const links = [
     ['Work', '/work/'],
@@ -50,7 +65,8 @@ export function shell({ title, description, current, body, bodyClass = current =
   <footer class="site-footer">
     <div class="wrap footer">
       <a href="/#top">${esc(profile.fullName)}<span class="footer-divider"> |</span> <span class="footer-line">Portfolio</span></a>
-      <a href="/info/">About &amp; <span class="footer-line">Contact</span></a>
+      <a class="footer-about" href="/info/#contact">About &amp; <span class="footer-line">Contact</span></a>
+      ${contactList()}
     </div>
   </footer>
 </body>

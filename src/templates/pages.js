@@ -1,6 +1,6 @@
 import { home } from '../../content/home.js';
 import { profile } from '../../content/profile.js';
-import { actionLink, arrow, card, esc, featuredStrip, filters, marquee, media, nameVisual, pageTitle, projectTags, shell } from './components.js';
+import { actionLink, arrow, card, contactList, esc, featuredStrip, filters, marquee, media, nameVisual, pageTitle, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 const detailTheme = { bodyClass: 'project-detail-page' };
@@ -170,13 +170,7 @@ export function labPage(experiments, intro) {
 }
 
 export function infoPage() {
-  const { email, linkedin, instagram, resume } = profile.contact;
-  const contactActions = [
-    actionLink(email && `mailto:${email}`, 'Email'),
-    actionLink(linkedin, 'LinkedIn'),
-    actionLink(instagram, 'Instagram'),
-    actionLink(resume, 'Download résumé', '↓', ' download'),
-  ].filter(Boolean);
+  const [opening, ...about] = profile.about;
   return shell({
     title: 'Info',
     current: 'info',
@@ -191,20 +185,36 @@ export function infoPage() {
           height: 1250,
           alt: 'Portrait of Mingqing in fluorescent yellow and pink.',
         }, { sizes: '(max-width: 759px) min(100vw, 20rem), 25rem', priority: true })}
-        <div class="info-copy">${paragraphs(profile.about)}</div>
+        <div class="info-copy">
+          <p class="info-opening">${esc(opening)}</p>
+          ${paragraphs(about)}
+        </div>
       </div>
       <div class="info-grid">
-        <section>
-          <h2>Education &amp; design background</h2>
-          ${profile.education.length
-            ? `<ul class="education">${profile.education.map((entry) => `<li>${esc(entry)}</li>`).join('')}</ul>`
-            : '<p>Education details are pending.</p>'}
+        <section class="info-section">
+          <h2>Tools</h2>
+          <ul class="tool-list" role="list">${profile.tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>
         </section>
-        <section>
-          <h2>Contact &amp; résumé</h2>
-          ${contactActions.length ? `<div class="actions">${contactActions.join('')}</div>` : '<p>Contact details and résumé are pending.</p>'}
+        <section class="info-section">
+          <h2>Design Approach</h2>
+          <dl class="approach-list">${profile.approach.map(({ label, project, slug, example }) => `<div>
+            <dt>${esc(label)}</dt>
+            <dd><a href="/projects/${encodeURIComponent(slug)}/">${esc(project)}</a><p>${esc(example)}</p></dd>
+          </div>`).join('')}</dl>
         </section>
       </div>
+      <section class="info-section info-awards">
+        <h2>Selected Awards</h2>
+        <ul class="award-list" role="list">${profile.awards.map(({ name, distinction, year }) => `<li>
+          <h3>${esc(name)}</h3>
+          <p class="award-year">${esc(year)}</p>
+          <p class="award-distinction">${esc(distinction)}</p>
+        </li>`).join('')}</ul>
+      </section>
+      <section class="info-section info-contact" id="contact">
+        <h2>Resume &amp; Contact</h2>
+        ${contactList()}
+      </section>
     </section>`,
   });
 }
