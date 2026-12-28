@@ -156,24 +156,34 @@ if (uiDemos.length && 'IntersectionObserver' in window && !matchMedia('(prefers-
   }
 }
 
-const loopingVideos = document.querySelectorAll('[data-looping-video]');
+const loopingVideos = document.querySelectorAll('[data-looping-video], [data-viewport-autoplay]');
 if (loopingVideos.length) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
-  const syncVideos = () => {
-    for (const video of loopingVideos) {
-      if (document.hidden || !visible.has(video)) video.pause();
-      else if (!reducedMotion.matches) video.play().catch(() => {});
-    }
+  const userPaused = new WeakSet();
+  const syncVideo = (video) => {
+    if (document.hidden || !visible.has(video)) video.pause();
+    else if (video.paused && !reducedMotion.matches && !userPaused.has(video)) video.play().catch(() => {});
   };
+  const syncVideos = () => loopingVideos.forEach(syncVideo);
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) visible.add(entry.target);
-      else visible.delete(entry.target);
+      const video = entry.target;
+      const threshold = video.hasAttribute('data-viewport-autoplay') ? 0.2 : 0;
+      if (entry.isIntersecting && entry.intersectionRatio >= threshold) visible.add(video);
+      else visible.delete(video);
+      syncVideo(video);
     }
-    syncVideos();
-  });
-  for (const video of loopingVideos) observer.observe(video);
+  }, { threshold: [0, 0.2] });
+  for (const video of loopingVideos) {
+    if (video.hasAttribute('data-viewport-autoplay')) {
+      video.addEventListener('pause', () => {
+        if (visible.has(video) && !document.hidden && !reducedMotion.matches) userPaused.add(video);
+      });
+      video.addEventListener('play', () => userPaused.delete(video));
+    }
+    observer.observe(video);
+  }
   document.addEventListener('visibilitychange', syncVideos);
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) for (const video of loopingVideos) video.pause();

@@ -7,7 +7,7 @@ const readingVideo = (name, alt, width = 1280, height = 720) => ({
   src: `/media/beyond-the-page/${name}.mp4`,
   poster: `/media/beyond-the-page/${name}.webp`,
   mime: 'video/mp4',
-  loop: false,
+  autoplay: true,
   width,
   height,
   alt,
@@ -58,6 +58,36 @@ export const experiments = [
           title: '02 · See the feedback up close',
           media: readingVideo('word-focus-detail', 'Cropped view of the passage, showing the color and glow changing as focus moves from word to word.', 900, 270),
           caption: 'The close-up shows the glow shifting from word to word. The other lines stay visible as the active word changes, so readers can keep their place.',
+        },
+        {
+          title: '03 · Follow the soft-ink effect in the interface',
+          media: readingVideo('gaze-mouse-demo', 'The full reading interface and command symbols during the soft-ink demonstration.'),
+          caption: 'This recording shows the soft-ink effect alongside the command symbols. A mouse simulates the reader’s gaze.',
+        },
+        {
+          title: '04 · See soft ink at word scale',
+          media: readingVideo('soft-ink-detail', 'Close-up of the soft-ink text effect.', 838, 168),
+          caption: 'The close-up shows how the softer emphasis sits within a line of text.',
+        },
+        {
+          title: '05 · Connect words',
+          media: readingVideo('connected-words-detail', 'Close-up of the Connected Words preset in a passage.', 848, 218),
+          caption: 'This preset explores how visual feedback can relate words across a passage.',
+        },
+        {
+          title: '06 · Trace the fire transition',
+          media: readingVideo('fire-transition-detail', 'Close-up of the fire transition moving through part of a passage.', 848, 218),
+          caption: 'The fire transition is a preset study in how the emphasis around words can change over time.',
+        },
+        {
+          title: '07 · Watch particles rise',
+          media: readingVideo('dust-up-study', 'Text and interface in the upward dust particle study.'),
+          caption: 'The upward Dust variant uses particles that drift above the text. The focus input is simulated with a mouse.',
+        },
+        {
+          title: '08 · Watch particles fall',
+          media: readingVideo('dust-down-study', 'Text and interface in the downward dust particle study.'),
+          caption: 'The downward Dust variant reverses the direction of the particle motion. This recording also uses mouse-simulated focus.',
         },
       ],
       reflection: [
