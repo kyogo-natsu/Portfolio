@@ -127,7 +127,7 @@
 
 .marquee {
   background: var(--yellow);
-  color: var(--neon-pink);
+  color: var(--featured-blue);
   display: flex;
   min-height: var(--marquee-height);
 }
@@ -138,6 +138,8 @@
   font: 400 clamp(1.55rem, 2.3vw, 2rem)/1 var(--font-label);
 }
 .featured-section {
+  --featured-blue: #2515ef;
+  --featured-blue-shadow: #160a78;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -156,15 +158,15 @@
 .featured-group { display: flex; flex: none; }
 .featured-card {
   --tile-inset: clamp(.65rem, 2.6svh, 1.75rem);
-  --tile-bg: var(--neon-pink);
+  --tile-bg: var(--featured-blue);
   --tile-fg: var(--neon-green);
   --tile-label-stroke: var(--green-shadow);
   flex: none;
 }
 .featured-card:nth-child(even) {
   --tile-bg: var(--neon-green);
-  --tile-fg: var(--neon-pink);
-  --tile-label-stroke: var(--plum);
+  --tile-fg: var(--featured-blue);
+  --tile-label-stroke: var(--featured-blue-shadow);
 }
 .featured-link {
   --tile-size: var(--featured-base-size);
