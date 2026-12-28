@@ -20,7 +20,8 @@ const where = (name, alt, options) => photo('where-we-live', name, alt, options)
 export const carepathPortfolio = {
   cover: carepath('two-phone-mockup', 'Two overlapping phones show the CarePath launch screen and patient dashboard.', { width: 1920, height: 1080, responsive: true }),
   detailCover: {
-    ...carepath('handheld-phone', 'A person holds up a phone displaying the CarePath launch screen.', { width: 1920, height: 1080, responsive: true }),
+    ...carepath('handheld-phone', 'A person holds up a phone displaying the CarePath launch screen.', { width: 1920, height: 1080 }),
+    srcset: '/media/carepath/handheld-phone-960.webp 960w, /media/carepath/handheld-phone.webp 1920w',
     entrance: true,
     sizes: '(min-width: 1044px) 960px, 92vw',
   },
