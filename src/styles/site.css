@@ -383,7 +383,6 @@ img, video { display: block; width: 100%; height: auto; }
   font: 400 var(--font-size-control)/1.25 var(--font-label);
 }
 .footer-about { margin-inline-start: auto; }
-.footer .contact-list { flex-basis: 100%; font-size: .75rem; }
 
 @media (max-width: 759px) {
   .footer { align-items: flex-start; column-gap: var(--space-xs); }

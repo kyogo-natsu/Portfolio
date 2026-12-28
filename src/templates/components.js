@@ -66,7 +66,6 @@ export function shell({ title, description, current, body, bodyClass = current =
     <div class="wrap footer">
       <a href="/#top">${esc(profile.fullName)}<span class="footer-divider"> |</span> <span class="footer-line">Portfolio</span></a>
       <a class="footer-about" href="/info/#contact">About &amp; <span class="footer-line">Contact</span></a>
-      ${contactList()}
     </div>
   </footer>
 </body>
