@@ -6,6 +6,7 @@ export const experiments = [
   {
     slug: book.slug,
     title: 'The Blue I Can’t Keep — Interactive Book',
+    tags: ['Creative Coding', '3D Interaction', 'Editorial Design'],
     summary: book.text,
     cover: book.preview,
     demo: book.href,

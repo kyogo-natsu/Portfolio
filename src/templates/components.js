@@ -266,7 +266,7 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
   const href = item.slug && !placeholder
     ? projectUrl(item, isWork)
     : (placeholder ? null : item.demo);
-  const meta = isWork ? projectTags(item) : esc(item.summary);
+  const meta = isWork || item.tags ? projectTags(item) : esc(item.summary);
   const description = `<div class="card-caption">
     <div><${heading} class="card-title">${esc(item.title)}</${heading}>${meta ? `<p>${meta}</p>` : ''}</div>
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}

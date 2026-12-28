@@ -150,8 +150,7 @@ img, video { display: block; width: 100%; height: auto; }
 }
 .card-caption { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-xs); padding-top: var(--space-sm); }
 .card-title { font: 900 clamp(1.2rem, 4.3cqw, 1.75rem)/1.15 var(--font-project); letter-spacing: -.042em; }
-.card-caption p { margin-top: .38rem; color: var(--muted); font-size: .85rem; }
-[data-work-list] .card-caption p { font-family: var(--font-label); }
+.card-caption p { margin-top: .38rem; color: var(--muted); font: .85rem/1.55 var(--font-label); }
 .card-caption > .arrow { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; flex: none; }
 .card-link:is(:hover, :focus-visible) .card-caption > .arrow {
   background: var(--yellow);
@@ -190,8 +189,6 @@ img, video { display: block; width: 100%; height: auto; }
   font: 400 clamp(.95rem, 1.6vw, 1.25rem)/1.55 var(--font-label);
   max-width: 52ch;
 }
-.lab-index .card-title { font: 700 clamp(1rem, 2.8cqw, 1.35rem)/1.3 var(--font-label); letter-spacing: normal; }
-.lab-index .card-media { --card-ratio: 16 / 9; }
 .inner-page h1, .detail h1 { font: 770 clamp(3.1rem, 8.4vw, 8.25rem)/.97 var(--font-display); letter-spacing: -.085em; text-wrap: balance; }
 .inner-page h1 { text-wrap: initial; }
 .page-title-art { position: relative; }
