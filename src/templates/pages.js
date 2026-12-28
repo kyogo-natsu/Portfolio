@@ -64,8 +64,10 @@ function detailBlock(block) {
     </figure>`;
   }
   if (block.type === 'image-grid') {
-    return `<ul class="detail-media detail-image-grid${block.layout === 'spreads' ? ' detail-image-grid--spreads' : ''}" aria-label="${esc(block.label)}" role="list">
-      ${block.items.map((item) => `<li>${media(item, { sizes: '(min-width: 760px) 24vw, 46vw' })}</li>`).join('')}
+    const layout = block.layout === 'spreads' || block.layout === 'pair' ? ` detail-image-grid--${block.layout}` : '';
+    const sizes = block.layout === 'pair' ? '(min-width: 1280px) 560px, (min-width: 760px) 45vw, 92vw' : '(min-width: 760px) 24vw, 46vw';
+    return `<ul class="detail-media detail-image-grid${layout}" aria-label="${esc(block.label)}" role="list">
+      ${block.items.map((item) => `<li>${media(item, { sizes })}</li>`).join('')}
     </ul>`;
   }
   if (block.type === 'ui-demo') {

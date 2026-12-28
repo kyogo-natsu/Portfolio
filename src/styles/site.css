@@ -311,6 +311,7 @@ img, video { display: block; width: 100%; height: auto; }
 }
 .detail-image-grid--spreads { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .detail-image-grid--spreads img { aspect-ratio: 4 / 3; object-fit: contain; }
+.detail-image-grid--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .detail-media--native { background: #000; }
 .detail-media--native img { width: auto; max-width: 100%; margin-inline: auto; }
 .icon-cycle {
@@ -484,6 +485,7 @@ img, video { display: block; width: 100%; height: auto; }
 
 @media (max-width: 759px) {
   .detail-image-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .detail-image-grid--pair { grid-template-columns: 1fr; }
   .ui-demo-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
   .ui-demo-screens > li:first-child {
     grid-column: 1 / -1;

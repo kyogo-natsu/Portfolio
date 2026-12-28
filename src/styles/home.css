@@ -45,17 +45,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-page > .header {
+    animation: home-section-enter 280ms ease-out 120ms both;
+  }
   .home-page, .home-page .hero {
-    animation: home-intro-background 420ms ease-out 680ms both;
+    animation: home-intro-background 320ms ease-out 420ms both;
   }
   .home-page .hero-art {
-    animation: home-section-enter 420ms ease-out 150ms both;
+    animation: home-section-enter 360ms ease-out 760ms both;
   }
-  .home-page > .header, .home-page .hero-content > p {
-    animation: home-section-enter 450ms ease-out 680ms both;
+  .home-page .hero-content > p {
+    animation: home-section-enter 350ms ease-out 1140ms both;
   }
   .home-page .featured-section {
-    animation: home-section-enter 480ms ease-out 1150ms both;
+    animation: home-section-enter 460ms ease-out 1510ms both;
   }
 
   @keyframes home-intro-background {

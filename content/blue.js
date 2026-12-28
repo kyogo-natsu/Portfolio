@@ -26,9 +26,20 @@ export const blueCaseStudy = {
   ],
   archiveImages: [
     image('archive-open', 'The yellow ring-bound book and loose travel fragments arranged across a pale surface.', 1600, 900, true),
-    image('book-and-tickets', 'The yellow book cover beside close-up photographs of a ticket and blue pages.', 1440, 810),
+    {
+      type: 'image-grid',
+      layout: 'pair',
+      label: 'The printed book cover and travel tickets',
+      items: [
+        image('studio-book-cover', 'A hand holds the yellow ring-bound book against a softly lit neutral backdrop.', 1440, 1800),
+        image('studio-travel-tickets', 'A hand fans out three blue printed travel tickets.', 1440, 1800),
+      ],
+    },
     image('book-spread', 'An open ring-bound spread with blue typography and a photograph of water.', 1360, 1020),
     image('moon-spread', 'A yellow printed book spread showing the phases of the moon.', 1440, 810),
+    image('studio-immersion-spread', 'The open Immersion spread with layered blue typography.', 2080, 1300),
+    image('studio-revelation-spread', 'A close-up of the Revelation spread with its binding rings and photograph of sunlight on water.', 2080, 1300),
+    image('studio-cutout-spread', 'An open blue and white spread with a square cutout.', 2080, 1300),
     image('book-spreads', 'Two views of blue and yellow editorial spreads on a dark wooden surface.', 1440, 810),
     image('book-details', 'Two blue spreads with photography and large lettering, shown on a wooden surface.', 1440, 810),
     {
