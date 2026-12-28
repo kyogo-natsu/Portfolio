@@ -5,9 +5,11 @@ export function setupWordmark(hero) {
   const artworks = [...stage.querySelectorAll('[data-name-variant]')];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const hold = Number(hero.dataset.wordmarkHoldMs);
+  const entrance = stage.getAnimations().find((animation) => animation.animationName === 'home-section-enter');
   let active = artworks.findIndex((item) => !item.hidden);
   let inView = false;
   let initialReady = false;
+  let entranceStarted = !entrance || entrance.currentTime >= entrance.effect.getTiming().delay;
   let remaining = hold;
   let start = 0;
   let timer = null;
@@ -16,7 +18,7 @@ export function setupWordmark(hero) {
   let exitAnimation = null;
 
   const nextIndex = () => (active + 1) % artworks.length;
-  const canPlay = () => initialReady && inView && !document.hidden && !motion.matches;
+  const canPlay = () => entranceStarted && initialReady && inView && !document.hidden && !motion.matches;
 
   function preload(index) {
     const image = artworks[index].querySelector('img');
@@ -114,6 +116,12 @@ export function setupWordmark(hero) {
   visibility.observe(stage);
   document.addEventListener('visibilitychange', syncTimer);
   motion.addEventListener('change', syncTimer);
+  if (!entranceStarted) {
+    stage.addEventListener('animationstart', () => {
+      entranceStarted = true;
+      syncTimer();
+    }, { once: true });
+  }
   preload(active).then((decoded) => {
     initialReady = decoded;
     syncTimer();
