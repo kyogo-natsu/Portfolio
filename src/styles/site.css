@@ -266,10 +266,20 @@ img, video { display: block; width: 100%; height: auto; }
 }
 .contact-link:is(:hover, :focus-visible) { color: var(--paper); }
 .award-list { display: grid; gap: var(--space-md); }
-.award-list > li { display: grid; gap: .35rem; }
-.award-list h3 { line-height: 1.3; }
-.award-year { color: var(--neon-pink); font: 400 .85rem/1.25 var(--font-label); }
-.award-distinction { color: var(--copy); }
+.award-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .35rem .75rem;
+}
+.award-list h3 { line-height: 1.3; overflow-wrap: anywhere; }
+.award-year {
+  color: var(--neon-pink);
+  font: 400 .85rem/1.25 var(--font-label);
+  text-align: end;
+  white-space: nowrap;
+}
+.award-distinction { grid-column: 1 / -1; color: var(--copy); }
 .contact-list { display: flex; flex-wrap: wrap; gap: .7rem var(--space-md); }
 .contact-list li { line-height: 1.4; }
 .contact-status { margin-inline-start: .35rem; color: var(--muted); }
