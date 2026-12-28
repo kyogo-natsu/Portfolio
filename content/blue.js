@@ -42,8 +42,15 @@ export const blueCaseStudy = {
     ],
     development: 'Designed and developed through AI-assisted coding, with iterative refinement of layout, motion, and interaction.',
     preview: image('website-devices', 'The digital archive shown on a phone and a laptop, with the Satori landing screen and Revelation chapter.', 1600, 900, true),
+    walkthrough: {
+      ...image('website-walkthrough', 'SATORI walkthrough: selecting Begin opens the map, then the first marker opens a preview of the Constriction chapter.', 900, 584),
+      still: '/media/blue/website-walkthrough-still.webp',
+    },
   },
   book: {
+    slug: 'interactive-book',
+    href: 'https://kyogo-natsu.github.io/the-blue-i-cant-keep/',
+    source: 'https://github.com/kyogo-natsu/the-blue-i-cant-keep',
     text: 'A 3D reading experiment based on the printed archive, exploring page movement, materiality, and on-screen reading.',
     cover: image('interactive-book-cover', 'Yellow cover of the interactive ring-bound zine on the viewer’s dark tabletop.', 1120, 630),
     preview: {

@@ -31,8 +31,6 @@ export const projects = [
       height: 630,
       alt: 'A ring-bound zine opened to a yellow page and a blue collage of a building, waves, and moon phases.',
     },
-    demo: 'https://kyogo-natsu.github.io/the-blue-i-cant-keep/',
-    source: 'https://github.com/kyogo-natsu/the-blue-i-cant-keep',
   },
   {
     slug: 'new-chinese-zodiac',

@@ -98,7 +98,6 @@ function workDetailHeading(item) {
 function blueDetailPage(item) {
   const { overview, archiveText, archiveImages, website, book } = item.caseStudy;
   const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
-  const bookImage = { sizes: '(min-width: 1280px) 560px, (min-width: 760px) 45vw, 92vw' };
   return shell({
     title: item.title,
     description: overview[0],
@@ -115,17 +114,17 @@ function blueDetailPage(item) {
         ${detailText('Digital Experience', website.text, 'digital-website')}
         <figure class="blue-project-website-preview">
           ${media(website.preview, fullImage)}
+          ${media(website.walkthrough, { sizes: '(min-width: 980px) 900px, 92vw' })}
           <figcaption class="blue-project-development"><strong>Development</strong><br>${esc(website.development)}</figcaption>
         </figure>
         ${actionLink(website.href, 'Explore the Digital Experience', '↗')}
       </section>
       <section class="blue-project-section" aria-labelledby="interactive-book">
         ${detailText('Related Experiment — Interactive Book', [book.text], 'interactive-book')}
-        <div class="blue-project-book-media">
-          ${media(book.cover, bookImage)}
-          ${media(book.preview)}
+        <div class="blue-project-book-preview">
+          ${media(book.cover)}
         </div>
-        ${actionLink(item.demo, 'View the Interactive Book', '↗')}
+        ${actionLink(`/lab/${book.slug}/`, 'View the Experiment in Lab', '↗')}
       </section>
       <div class="blue-project-return">
         <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>
