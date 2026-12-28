@@ -92,42 +92,48 @@ function workDetailHeading(item) {
 }
 
 function blueDetailPage(item) {
-  const { introduction, archiveText, archiveImages, website, book, reflection } = item.caseStudy;
+  const { overview, archiveText, archiveImages, website, book } = item.caseStudy;
   const fullImage = { sizes: '(min-width: 1280px) 1152px, 92vw' };
   const bookImage = { sizes: '(min-width: 1280px) 560px, (min-width: 760px) 45vw, 92vw' };
   return shell({
     title: item.title,
-    description: introduction,
+    description: overview[0],
     ...detailTheme,
     body: `<article class="detail wrap blue-project">
       ${workDetailHeading(item)}
-      <section class="blue-project-section" aria-labelledby="physical-archive">
+      <section class="blue-project-section" aria-labelledby="blue-overview">
         ${media(item.featuredCovers.default, { ...fullImage, priority: true })}
         <div class="blue-project-copy">
-          <h2 id="physical-archive">Physical archive</h2>
-          ${paragraphs([introduction, archiveText])}
+          <h2 id="blue-overview">Overview</h2>
+          ${paragraphs(overview)}
+        </div>
+      </section>
+      <section class="blue-project-section" aria-labelledby="physical-archive">
+        <div class="blue-project-copy">
+          <h2 id="physical-archive">Physical Archive</h2>
+          ${paragraphs(archiveText)}
         </div>
         <div class="blue-project-gallery">${archiveImages.map(detailBlock).join('')}</div>
       </section>
       <section class="blue-project-section" aria-labelledby="digital-website">
         <div class="blue-project-copy">
-          <h2 id="digital-website">Digital website</h2>
-          <p>${esc(website.text)}</p>
+          <h2 id="digital-website">Digital Experience</h2>
+          ${paragraphs(website.text)}
         </div>
         ${media(website.preview, fullImage)}
-        ${actionLink(website.href, 'Visit the website', '↗')}
+        ${actionLink(website.href, 'Explore the Digital Experience', '↗')}
+        <p class="blue-project-development"><strong>Development</strong><br>${esc(website.development)}</p>
       </section>
       <section class="blue-project-section" aria-labelledby="interactive-book">
         <div class="blue-project-copy">
-          <h2 id="interactive-book">Interactive book</h2>
-          ${paragraphs(book.text)}
+          <h2 id="interactive-book">Related Experiment — Interactive Book</h2>
+          <p>${esc(book.text)}</p>
         </div>
         <div class="blue-project-book-media">
           ${media(book.cover, bookImage)}
           ${media(book.preview)}
         </div>
-        ${actionLink(item.demo, 'Explore the interactive book', '↗')}
-        <p class="blue-project-copy">${esc(reflection)}</p>
+        ${actionLink(item.demo, 'View the Interactive Book', '↗')}
       </section>
       <div class="blue-project-return">
         <a class="back-link" href="/work/" data-work-return>${arrow('←')} <span>Back to work</span></a>

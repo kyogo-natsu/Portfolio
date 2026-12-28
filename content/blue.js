@@ -11,8 +11,15 @@ export const archiveCover = image('archive', 'The complete travel archive in a c
 export const archiveRollover = image('archive-rollover', 'The yellow ring-bound book laid out with photo cards, tickets, and translucent blue pockets.', 1448, 1086, true);
 
 export const blueCaseStudy = {
-  introduction: 'The Blue I Can’t Keep transforms a solo journey through Japan into a visual narrative built from fragments of place, memory, and emotion.',
-  archiveText: 'The project combines a physical archive of maps, tickets, photographs, a zine, and literary fragments with an interactive digital experience. Across both formats, typography, imagery, color, motion, and interaction create a visual language around the idea of “blue” as a symbol of distance, longing, memory, and change.',
+  overview: [
+    'The Blue I Can’t Keep began with SATORI, a personal narrative I wrote about a solo journey through Japan and the emotional shifts I experienced along the way.',
+    'From this writing, I extracted recurring places, emotional states, and symbols, translating them into a visual language through typography, imagery, and composition. I wanted to bring together concrete memories of the journey and the more abstract feelings attached to them—to express how memory fragments, overlaps, and slips out of sequence.',
+    'This exploration took shape as a physical archive and an interactive digital archive. Across print and screen, the narrative becomes something readers can handle, navigate, and piece together. Through reading and interaction, I invite them to experience the shifting relationship between place, memory, and emotion.',
+  ],
+  archiveText: [
+    'The physical archive brings photographs, maps, tickets, literary fragments, and a printed zine into a collection of related objects. Different formats preserve the character of each fragment while allowing them to be read together.',
+    'Editorial sequencing, typography, and the contrast between blue and yellow connect the materials across the collection. The ring-bound format allows readers to pause, move between pages, and return to individual moments.',
+  ],
   archiveImages: [
     image('archive-open', 'The yellow ring-bound book and loose travel fragments arranged across a pale surface.', 1600, 900, true),
     image('book-and-tickets', 'The yellow book cover beside close-up photographs of a ticket and blue pages.', 1440, 810),
@@ -29,14 +36,15 @@ export const blueCaseStudy = {
   ],
   website: {
     href: 'https://nit-plasma-40024783.figma.site/',
-    text: 'The digital experience was developed through AI-assisted coding and vibecoding, allowing me to explore interactive storytelling and motion beyond the limitations of a static editorial format.',
+    text: [
+      'The website extends the archive into an interactive narrative. Photographs, text, and visual fragments unfold through movement and interaction, giving the memories a different rhythm from the printed collection.',
+      'A shared visual language connects the physical and digital experiences, while the screen offers another way to encounter the material through pacing, transitions, and exploration.',
+    ],
+    development: 'Designed and developed through AI-assisted coding, with iterative refinement of layout, motion, and interaction.',
     preview: image('website-devices', 'The digital archive shown on a phone and a laptop, with the Satori landing screen and Revelation chapter.', 1600, 900, true),
   },
   book: {
-    text: [
-      'The web edition brings the ring-bound book into a 3D viewer. Readers can turn the pages, zoom into the artwork, or switch to a reading view.',
-      'The final cover has a cutout that reveals the water image beneath it. Reading view preserves that reveal.',
-    ],
+    text: 'A 3D reading experiment based on the printed archive, exploring page movement, materiality, and on-screen reading.',
     cover: image('interactive-book-cover', 'Yellow cover of the interactive ring-bound zine on the viewer’s dark tabletop.', 1120, 630),
     preview: {
       type: 'video', src: '/media/blue/interactive-book-flip.mp4', mime: 'video/mp4',
@@ -44,5 +52,4 @@ export const blueCaseStudy = {
       alt: 'The interactive ring-bound book opens from its cover and turns through the first spreads.',
     },
   },
-  reflection: 'The project connects a physical journey with an inner emotional journey, translating personal feelings into a visual narrative that others can explore and interpret. The physical archive preserves traces of the trip, while the digital experience reconnects these fragments through motion and interaction, extending the narrative across tangible and screen-based encounters. Together, they invite viewers to reflect on how places become memories and how those memories shape our understanding of ourselves.',
 };

@@ -410,6 +410,7 @@ img, video { display: block; width: 100%; height: auto; }
   padding-top: var(--space-md);
 }
 .blue-project-copy { max-width: 65ch; color: var(--copy); }
+.blue-project-development { max-width: 65ch; color: var(--muted); font-size: .875rem; }
 .blue-project-copy h2 {
   margin-bottom: var(--space-xs);
   color: var(--paper);
