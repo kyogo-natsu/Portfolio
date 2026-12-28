@@ -185,7 +185,7 @@ export function infoPage() {
   return shell({
     title: 'Info',
     current: 'info',
-    body: `<section class="wrap inner-page">
+    body: `<section class="wrap inner-page about-page">
       <header class="inner-heading">${pageTitle('About me', { src: '/media/titles/about-me.png', width: 3634, height: 534 })}</header>
       <div class="info-intro">
         ${media({
