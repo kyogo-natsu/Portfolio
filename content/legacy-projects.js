@@ -18,7 +18,7 @@ const where = (name, alt, options) => photo('where-we-live', name, alt, options)
 export const carepathPortfolio = {
   cover: carepath('two-phone-mockup', 'Two overlapping phones show the CarePath launch screen and patient dashboard.', { width: 1920, height: 1080, responsive: true }),
   detailCover: {
-    ...carepath('two-phone-transparent', 'Two overlapping phones show the CarePath launch screen and patient dashboard.', { width: 1920, height: 1190, responsive: true }),
+    ...carepath('handheld-phone', 'A person holds up a phone displaying the CarePath launch screen.', { width: 1920, height: 1080, responsive: true }),
     entrance: true,
     sizes: '(min-width: 1044px) 960px, 92vw',
   },
@@ -26,7 +26,7 @@ export const carepathPortfolio = {
   team: true,
   contributions: ['CarePath is a team project. My contributions included concept development, logo design, and UI design for the patient-facing interface.'],
   showSummary: false,
-  introBlocks: [
+  blocks: [
     text('Context',
       'During our research into emergency room visits, we identified two sources of stress for patients: uncertain wait times and limited information about what would happen next. These communication gaps can heighten anxiety and contribute to tension between patients and healthcare staff.'),
     {
@@ -38,21 +38,22 @@ export const carepathPortfolio = {
       alt: 'The CarePath symbol spins before the CarePath wordmark appears.',
     },
     text('The app',
-      'CarePath is a dual-interface app designed to support clearer communication throughout an emergency room visit. The patient interface helps people navigate symptoms, treatment, and care decisions, while the staff interface supports communication and coordination throughout the visit.'),
+      'CarePath is designed to support clearer communication between patients and care teams throughout an emergency room visit.'),
     carepath('brand-lockups', 'CarePath wordmarks on cream and indigo backgrounds.', { width: 1920, height: 1080 }),
     {
       type: 'image',
-      src: '/media/carepath/app-icon-colors.gif',
-      still: '/media/carepath/app-icon-colors-still.webp',
+      src: '/media/carepath/app-icon-colors-black.gif',
+      still: '/media/carepath/app-icon-colors-black-still.webp',
       width: 960,
       height: 540,
       alt: 'The CarePath app icon alternates between cream and indigo versions.',
     },
     carepath('brand-palette', 'CarePath’s updated palette with six named brand colors and the Gradual Health gradient.', { width: 1920, height: 1080 }),
     carepath('brand-type', 'The CarePath typography specimen shows Poppins in three weights.', { width: 1920, height: 1080 }),
-    carepath('brand-icons', 'CarePath interface icons for navigation, symptoms, treatment, and care.', { width: 1920, height: 1080 }),
-  ],
-  blocks: [
+    carepath('brand-icons-black', 'CarePath interface icons for navigation, symptoms, treatment, and care.', { width: 1920, height: 1080 }),
+    text('Two interfaces',
+      'CarePath has two components: a patient interface and a staff interface. Patients can navigate symptoms, treatment, and care decisions. Staff can use their interface to coordinate care and share updates throughout the visit.'),
+    carepath('two-phone-transparent', 'Two overlapping phones show the CarePath launch screen and patient dashboard.', { width: 1920, height: 1190, responsive: true }),
     text('Patient perspective'),
     carepath('patient-onboarding', 'Patient onboarding screens.'),
     carepath('patient-home', 'Patient home and symptom navigation screens.'),

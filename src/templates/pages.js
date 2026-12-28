@@ -148,7 +148,6 @@ export function detailPage(item, section = 'work') {
         ? `<div class="detail-media${cover.entrance ? ' detail-media--entrance' : ''}">${media(cover, { priority: true, sizes: cover.sizes ?? '(min-width: 1280px) 1152px, 92vw' })}</div>`
         : item.coverPlaceholder ? detailBlock({ type: 'placeholder', label: item.coverPlaceholder }) : ''}
       ${isWork ? introduction : ''}
-      ${(item.introBlocks ?? []).map(detailBlock).join('')}
       ${item.contributions?.length ? detailBlock({
         type: 'text', heading: 'My role & contributions', text: item.contributions,
       }) : ''}
