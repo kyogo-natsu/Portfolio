@@ -184,6 +184,12 @@ img, video { display: block; width: 100%; height: auto; }
 
 .inner-page, .detail { padding-block: var(--space-lg); }
 .inner-heading { margin-bottom: var(--space-lg); }
+.lab-index .lede {
+  font: 400 clamp(.95rem, 1.6vw, 1.25rem)/1.55 var(--font-label);
+  max-width: 52ch;
+}
+.lab-index .card-title { font: 700 clamp(1rem, 2.8cqw, 1.35rem)/1.3 var(--font-label); letter-spacing: normal; }
+.lab-index .card-media { --card-ratio: 16 / 9; }
 .inner-page h1, .detail h1 { font: 770 clamp(3.1rem, 8.4vw, 8.25rem)/.97 var(--font-display); letter-spacing: -.085em; text-wrap: balance; }
 .inner-page h1 { text-wrap: initial; }
 .page-title-art { position: relative; }

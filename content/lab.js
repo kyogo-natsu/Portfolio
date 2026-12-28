@@ -7,7 +7,7 @@ export const experiments = [
     slug: book.slug,
     title: 'The Blue I Can’t Keep — Interactive Book',
     summary: book.text,
-    cover: book.cover,
+    cover: book.preview,
     demo: book.href,
     source: book.source,
     blocks: [
@@ -19,7 +19,6 @@ export const experiments = [
           'The final cover has a cutout that reveals the water image beneath it. Reading view preserves that reveal.',
         ],
       },
-      { ...book.preview, caption: 'Opening the cover and turning through the first spreads' },
       { type: 'link', href: '/projects/the-blue-i-could-not-keep/', label: 'View the original project' },
     ],
   },

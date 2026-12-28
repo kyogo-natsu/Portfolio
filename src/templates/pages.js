@@ -171,7 +171,7 @@ export function labPage(experiments, intro) {
     title: 'Lab',
     current: 'lab',
     description: intro,
-    body: `<section class="wrap inner-page">
+    body: `<section class="wrap inner-page lab-index">
       <header class="inner-heading">${pageTitle('Lab', { src: '/media/titles/lab.png', width: 1345, height: 534 })}<p class="lede">${esc(intro)}</p></header>
       ${experiments.length
         ? `<div class="card-grid">${experiments.map((item) => card(item, { section: 'lab' })).join('')}</div>`

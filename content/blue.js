@@ -54,8 +54,8 @@ export const blueCaseStudy = {
     text: 'A 3D reading experiment based on the printed archive, exploring page movement, materiality, and on-screen reading.',
     cover: image('interactive-book-cover', 'Yellow cover of the interactive ring-bound zine on the viewer’s dark tabletop.', 1120, 630),
     preview: {
-      type: 'video', src: '/media/blue/interactive-book-flip.mp4', mime: 'video/mp4',
-      poster: '/media/blue/interactive-book-flip-poster.webp', width: 1280, height: 720,
+      type: 'image', src: '/media/blue/interactive-book-flip.gif',
+      still: '/media/blue/interactive-book-cover.webp', width: 1280, height: 720,
       alt: 'The interactive ring-bound book opens from its cover and turns through the first spreads.',
     },
   },
