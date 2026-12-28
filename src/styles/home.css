@@ -222,7 +222,7 @@
   width: 1.65em;
   height: 1.65em;
   font-size: 1.1rem;
-  color: var(--featured-highlight-arrow, var(--yellow));
+  color: var(--featured-highlight-text, var(--tile-fg));
   background: var(--featured-highlight-arrow-bg, var(--tile-bg));
   translate: var(--featured-highlight-offset, none);
   transition: color var(--featured-highlight-time) ease-out,
@@ -234,8 +234,7 @@
   --featured-highlight: 1;
   --featured-highlight-text: var(--yellow);
   --featured-highlight-stroke: transparent;
-  --featured-highlight-arrow: var(--black);
-  --featured-highlight-arrow-bg: var(--yellow);
+  --featured-highlight-arrow-bg: var(--black);
   --featured-highlight-offset: 3px -3px;
 }
 @media (hover: none) {
@@ -244,7 +243,6 @@
     --featured-highlight: initial;
     --featured-highlight-text: initial;
     --featured-highlight-stroke: initial;
-    --featured-highlight-arrow: initial;
     --featured-highlight-arrow-bg: initial;
     --featured-highlight-offset: initial;
   }
