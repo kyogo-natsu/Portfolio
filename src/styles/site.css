@@ -203,8 +203,10 @@ img, video { display: block; width: 100%; height: auto; }
 .info-intro > img { max-width: 25rem; }
 .info-copy {
   grid-column: span 2;
+  margin-inline-end: clamp(.75rem, 2vw, 2rem);
   color: var(--copy);
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  text-wrap: pretty;
 }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes about-enter {
@@ -232,7 +234,6 @@ img, video { display: block; width: 100%; height: auto; }
   font-weight: 670;
   line-height: 1.2;
   letter-spacing: -.04em;
-  text-wrap: pretty;
 }
 .info-opening + p { margin-top: var(--space-md); }
 .info-grid, .info-contact { margin-top: var(--space-lg); }
@@ -392,7 +393,7 @@ img, video { display: block; width: 100%; height: auto; }
 
   .card-grid, .info-grid, .info-intro, .detail-text { grid-template-columns: 1fr; }
   .info-intro > img { max-width: 20rem; }
-  .info-copy { grid-column: auto; }
+  .info-copy { grid-column: auto; margin-inline-end: 0; }
   .blue-project-book-media { grid-template-columns: 1fr; }
   .filter-bar { row-gap: .75rem; }
   .work-count { width: 100%; }
