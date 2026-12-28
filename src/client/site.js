@@ -134,6 +134,28 @@ if (iconCycle && 'IntersectionObserver' in window) {
   observer.observe(iconCycle);
 }
 
+const uiDemos = document.querySelectorAll('[data-ui-demo]');
+if (uiDemos.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < .15) continue;
+      observer.unobserve(entry.target);
+      const screens = [...entry.target.querySelectorAll('img')];
+      for (const screen of screens) screen.loading = 'eager';
+      Promise.allSettled(screens.map((screen) => screen.decode())).then(() => {
+        entry.target.setAttribute('data-ui-revealed', '');
+      });
+    }
+  }, { threshold: .15 });
+
+  for (const demo of uiDemos) {
+    // For restored scroll positions, leave artwork already above the viewport visible.
+    if (demo.getBoundingClientRect().bottom <= 0) continue;
+    demo.setAttribute('data-ui-ready', '');
+    observer.observe(demo);
+  }
+}
+
 const loopingVideos = document.querySelectorAll('[data-looping-video]');
 if (loopingVideos.length) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');

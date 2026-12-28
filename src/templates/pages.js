@@ -56,6 +56,16 @@ function detailBlock(block) {
       ${block.items.map((item) => media({ ...item, alt: '' })).join('')}
     </figure>`;
   }
+  if (block.type === 'ui-demo') {
+    return `<figure class="detail-media ui-demo" data-ui-demo>
+      <ol class="ui-demo-screens" role="list" style="--screen-count: ${block.items.length}">
+        ${block.items.map((item, index) => `<li style="--screen-delay: ${index === 0 ? 0 : 280 + (index - 1) * 140}ms">
+          ${media(item)}
+        </li>`).join('')}
+      </ol>
+      <figcaption>${esc(block.caption)}</figcaption>
+    </figure>`;
+  }
   if (block.type === 'text') {
     if (!block.text?.length) return `<h2 class="detail-section-title">${esc(block.heading)}</h2>`;
     return `<section class="detail-text">
