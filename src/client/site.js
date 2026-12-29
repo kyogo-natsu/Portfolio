@@ -173,18 +173,30 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
   let turning = false;
   let touchStart;
 
+  function preloadNext() {
+    const image = sheets[page + 1]?.querySelector('img');
+    if (image) image.loading = 'eager';
+  }
+
+  if (!viewer) {
+    const first = sheets[0].querySelector('img');
+    if (first.complete) preloadNext();
+    else first.addEventListener('load', preloadNext, { once: true });
+  }
+
   async function turn(delta) {
     const next = page + delta;
     if (turning || next < 0 || next >= sheets.length) return;
     turning = true;
     await sheets[next].querySelector('img').decode().catch(() => {});
-    if (!viewer.open) {
+    if (viewer && !viewer.open) {
       turning = false;
       return;
     }
     const outgoing = sheets[page];
     page = next;
     sheets[page].hidden = false;
+    if (!viewer) preloadNext();
     position.textContent = `${page + 1} / ${sheets.length}`;
     previous.setAttribute('aria-disabled', String(page === 0));
     nextButton.setAttribute('aria-disabled', String(page === sheets.length - 1));
@@ -200,7 +212,7 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
     const flip = outgoing.animate([
       { transform: 'perspective(1250px) rotateY(0deg)', transformOrigin: origin, opacity: 1 },
       { transform: `perspective(1250px) rotateY(${delta * -82}deg)`, transformOrigin: origin, opacity: 0 },
-    ], { duration: 340, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+    ], { duration: viewer ? 340 : 420, easing: 'cubic-bezier(.4, 0, .2, 1)' });
     const finish = () => {
       outgoing.hidden = true;
       outgoing.removeAttribute('data-book-turning');
@@ -212,7 +224,7 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
 
   previous.addEventListener('click', () => turn(-1));
   nextButton.addEventListener('click', () => turn(1));
-  viewer.addEventListener('keydown', (event) => {
+  (viewer ?? book).addEventListener('keydown', (event) => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();

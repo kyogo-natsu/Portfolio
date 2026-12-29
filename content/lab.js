@@ -31,9 +31,9 @@ export const experiments = [
         ['Status', 'Exploratory prototype'],
       ],
       demonstration: {
-        title: 'Prototype demonstration',
-        media: readingVideo('cold-flame-study', 'Full Cold Flame recording showing a cool-toned glow on a passage of text.'),
-        caption: 'Cold Flame · Full recording of a preset text effect. A cool glow emphasizes part of the passage while the surrounding lines remain readable.',
+        title: 'Full prototype walkthrough',
+        media: readingVideo('prototype-walkthrough', 'Full demonstration of the Beyond the Page reading prototype, from particles to a scrollable passage and responsive visual effects.', 1920, 1066),
+        caption: 'The full walkthrough shows particles resolving into readable text, navigation through the passage, and the transition to word-level visual feedback.',
       },
       research: [
         'I began with a preliminary investigation into how machine learning is used to read text. In a collaborative study of OCR and typographic hierarchy, I compared text in HTML, PDFs, and images. Text recognition could extract the words, while cues such as emphasis and reading order remained a separate design question.',
@@ -60,32 +60,37 @@ export const experiments = [
           caption: 'The close-up shows the glow shifting from word to word. The other lines stay visible as the active word changes, so readers can keep their place.',
         },
         {
-          title: '03 · Follow the soft-ink effect in the interface',
+          title: '03 · See the Cold Flame preset',
+          media: readingVideo('cold-flame-study', 'A cool-toned glow on a passage of text.'),
+          caption: 'A cool glow emphasizes part of the passage while the surrounding lines remain readable.',
+        },
+        {
+          title: '04 · Follow the soft-ink effect in the interface',
           media: readingVideo('gaze-mouse-demo', 'The full reading interface and command symbols during the soft-ink demonstration.'),
           caption: 'This recording shows the soft-ink effect alongside the command symbols. A mouse simulates the reader’s gaze.',
         },
         {
-          title: '04 · See soft ink at word scale',
+          title: '05 · See soft ink at word scale',
           media: readingVideo('soft-ink-detail', 'Close-up of the soft-ink text effect.', 838, 168),
           caption: 'The close-up shows how the softer emphasis sits within a line of text.',
         },
         {
-          title: '05 · Connect words',
+          title: '06 · Connect words',
           media: readingVideo('connected-words-detail', 'Close-up of the Connected Words preset in a passage.', 848, 218),
           caption: 'This preset explores how visual feedback can relate words across a passage.',
         },
         {
-          title: '06 · Trace the fire transition',
+          title: '07 · Trace the fire transition',
           media: readingVideo('fire-transition-detail', 'Close-up of the fire transition moving through part of a passage.', 848, 218),
           caption: 'The fire transition is a preset study in how the emphasis around words can change over time.',
         },
         {
-          title: '07 · Watch particles rise',
+          title: '08 · Watch particles rise',
           media: readingVideo('dust-up-study', 'Text and interface in the upward dust particle study.'),
           caption: 'The upward Dust variant uses particles that drift above the text. The focus input is simulated with a mouse.',
         },
         {
-          title: '08 · Watch particles fall',
+          title: '09 · Watch particles fall',
           media: readingVideo('dust-down-study', 'Text and interface in the downward dust particle study.'),
           caption: 'The downward Dust variant reverses the direction of the particle motion. This recording also uses mouse-simulated focus.',
         },

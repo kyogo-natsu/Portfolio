@@ -49,6 +49,11 @@ function detailText(heading, text, id) {
 }
 
 function detailBlock(block) {
+  if (block.type === 'flipbook') {
+    return `<section class="detail-media blue-zine-reader" aria-label="${esc(block.title)}">
+      ${projectFlipbook(block.items, `<h3 class="blue-zine-title">${esc(block.title)}</h3>`, true)}
+    </section>`;
+  }
   if (block.type === 'placeholder') {
     return `<div class="detail-media detail-preview-placeholder">
       <span class="placeholder-corner" aria-hidden="true"></span>
@@ -205,9 +210,9 @@ function interactionStudyPage(item) {
   });
 }
 
-function projectFlipbook(images, copy) {
+function projectFlipbook(images, copy, inline = false) {
   return `<div class="project-book" data-project-book>
-    <div class="project-book-stage" data-book-stage>
+    <div class="project-book-stage" data-book-stage${inline ? ' tabindex="0" role="group" aria-label="Pages. Use the left and right arrow keys to turn pages."' : ''}>
       ${images.map((image, index) => {
         const { width, height } = image.crop ?? image;
         return `<div class="project-book-sheet" style="--sheet-ratio: ${width / height}"${index ? ' hidden' : ''}>${detailBlock(image)}</div>`;

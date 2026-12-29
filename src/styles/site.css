@@ -573,6 +573,11 @@ html:has(.project-viewer[open]) { overflow: hidden; }
 .blue-project-development { max-width: 65ch; margin-top: var(--space-xs); color: var(--muted); font-size: .875rem; }
 .blue-project-gallery { display: grid; width: 100%; gap: var(--space-sm); }
 .blue-project-gallery .detail-media { width: 100%; margin-bottom: 0; }
+.blue-zine-reader { background: radial-gradient(ellipse at center, #222, #121212 80%); border: 1px solid var(--line); }
+.blue-zine-reader .project-book { min-height: 0; padding: var(--space-sm); }
+.blue-zine-reader .project-book-stage { --book-page-height: min(64svh, 67vw, 42rem); width: 100%; }
+.blue-zine-reader .project-book-footer { width: 100%; padding: var(--space-sm) 0 0; align-items: center; }
+.blue-zine-title { color: var(--paper); font: .9rem/1.2 var(--font-label); }
 .blue-project-book-media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); width: 100%; }
 .blue-project-return {
   margin-top: var(--space-lg);
