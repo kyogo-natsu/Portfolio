@@ -168,6 +168,7 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
   const [previous, nextButton] = book.querySelectorAll('[data-book-turn]');
   const position = book.querySelector('[data-book-position]');
   const viewer = book.closest('dialog');
+  const crossfade = book.hasAttribute('data-book-crossfade');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let page = 0;
   let turning = false;
@@ -194,8 +195,9 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
       return;
     }
     const outgoing = sheets[page];
+    const incoming = sheets[next];
     page = next;
-    sheets[page].hidden = false;
+    incoming.hidden = false;
     if (!viewer) preloadNext();
     position.textContent = `${page + 1} / ${sheets.length}`;
     previous.setAttribute('aria-disabled', String(page === 0));
@@ -209,17 +211,27 @@ for (const book of document.querySelectorAll('[data-project-book]')) {
     outgoing.setAttribute('data-book-turning', '');
     outgoing.setAttribute('aria-hidden', 'true');
     const origin = delta > 0 ? 'left center' : 'right center';
-    const flip = outgoing.animate([
-      { transform: 'perspective(1250px) rotateY(0deg)', transformOrigin: origin, opacity: 1 },
-      { transform: `perspective(1250px) rotateY(${delta * -82}deg)`, transformOrigin: origin, opacity: 0 },
-    ], { duration: viewer ? 340 : 420, easing: 'cubic-bezier(.4, 0, .2, 1)' });
-    const finish = () => {
-      outgoing.hidden = true;
-      outgoing.removeAttribute('data-book-turning');
-      outgoing.removeAttribute('aria-hidden');
-      turning = false;
-    };
-    flip.finished.then(finish, finish);
+    const timing = { duration: crossfade ? 420 : 340, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' };
+    let animations;
+    if (crossfade) {
+      stage.setAttribute('data-book-crossfading', '');
+      animations = [
+        outgoing.animate({ opacity: [1, 0] }, timing),
+        incoming.animate({ opacity: [0, 1] }, timing),
+      ];
+    } else {
+      animations = [outgoing.animate([
+        { transform: 'perspective(1250px) rotateY(0deg)', transformOrigin: origin, opacity: 1 },
+        { transform: `perspective(1250px) rotateY(${delta * -82}deg)`, transformOrigin: origin, opacity: 0 },
+      ], timing)];
+    }
+    await Promise.allSettled(animations.map((animation) => animation.finished));
+    outgoing.hidden = true;
+    outgoing.removeAttribute('data-book-turning');
+    outgoing.removeAttribute('aria-hidden');
+    stage.removeAttribute('data-book-crossfading');
+    for (const animation of animations) animation.cancel();
+    turning = false;
   }
 
   previous.addEventListener('click', () => turn(-1));

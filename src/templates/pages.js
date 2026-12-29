@@ -211,7 +211,7 @@ function interactionStudyPage(item) {
 }
 
 function projectFlipbook(images, copy, inline = false) {
-  return `<div class="project-book" data-project-book>
+  return `<div class="project-book" data-project-book${inline ? ' data-book-crossfade' : ''}>
     <div class="project-book-stage" data-book-stage${inline ? ' tabindex="0" role="group" aria-label="Pages. Use the left and right arrow keys to turn pages."' : ''}>
       ${images.map((image, index) => {
         const { width, height } = image.crop ?? image;

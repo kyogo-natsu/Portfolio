@@ -521,6 +521,8 @@ html:has(.project-viewer[open]) { overflow: hidden; }
   box-shadow: 0 .7rem 2.4rem #0009;
 }
 .project-book-sheet[data-book-turning] { z-index: 1; }
+.project-book-stage[data-book-crossfading] { isolation: isolate; }
+.project-book-stage[data-book-crossfading] > .project-book-sheet { mix-blend-mode: plus-lighter; }
 .project-book-sheet .detail-media { margin: 0; max-width: none; }
 .project-book-sheet img { outline: none; }
 .project-book-footer {
