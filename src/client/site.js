@@ -136,6 +136,92 @@ if (pixelTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const wordmark = document.querySelector('[data-wordmark]');
 if (wordmark) setupWordmark(wordmark);
 
+for (const trigger of document.querySelectorAll('[data-project-open]')) {
+  const viewer = document.getElementById(trigger.dataset.projectOpen);
+  const scroller = viewer.querySelector('.project-viewer-scroll');
+  const gallery = viewer.querySelector('[data-project-gallery]');
+  trigger.addEventListener('click', () => {
+    viewer.showModal();
+    scroller.scrollTop = 0;
+    for (const image of viewer.querySelectorAll('[data-book-stage] img')) image.loading = 'eager';
+  });
+  viewer.querySelector('[data-project-jump]')?.addEventListener('click', () => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gallery.focus({ preventScroll: true });
+    scroller.scrollTo({ top: gallery.offsetTop, behavior: reducedMotion ? 'instant' : 'smooth' });
+  });
+}
+
+for (const book of document.querySelectorAll('[data-project-book]')) {
+  const stage = book.querySelector('[data-book-stage]');
+  const sheets = [...stage.children];
+  const [previous, nextButton] = book.querySelectorAll('[data-book-turn]');
+  const position = book.querySelector('[data-book-position]');
+  const viewer = book.closest('dialog');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let page = 0;
+  let turning = false;
+  let touchStart;
+
+  async function turn(delta) {
+    const next = page + delta;
+    if (turning || next < 0 || next >= sheets.length) return;
+    turning = true;
+    await sheets[next].querySelector('img').decode().catch(() => {});
+    if (!viewer.open) {
+      turning = false;
+      return;
+    }
+    const outgoing = sheets[page];
+    page = next;
+    sheets[page].hidden = false;
+    position.textContent = `${page + 1} / ${sheets.length}`;
+    previous.setAttribute('aria-disabled', String(page === 0));
+    nextButton.setAttribute('aria-disabled', String(page === sheets.length - 1));
+    if (reducedMotion.matches) {
+      outgoing.hidden = true;
+      turning = false;
+      return;
+    }
+
+    outgoing.setAttribute('data-book-turning', '');
+    outgoing.setAttribute('aria-hidden', 'true');
+    const origin = delta > 0 ? 'left center' : 'right center';
+    const flip = outgoing.animate([
+      { transform: 'perspective(1250px) rotateY(0deg)', transformOrigin: origin, opacity: 1 },
+      { transform: `perspective(1250px) rotateY(${delta * -82}deg)`, transformOrigin: origin, opacity: 0 },
+    ], { duration: 340, easing: 'cubic-bezier(.4, 0, .2, 1)' });
+    const finish = () => {
+      outgoing.hidden = true;
+      outgoing.removeAttribute('data-book-turning');
+      outgoing.removeAttribute('aria-hidden');
+      turning = false;
+    };
+    flip.finished.then(finish, finish);
+  }
+
+  previous.addEventListener('click', () => turn(-1));
+  nextButton.addEventListener('click', () => turn(1));
+  viewer.addEventListener('keydown', (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      turn(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  stage.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch' && event.isPrimary) touchStart = { x: event.clientX, y: event.clientY };
+  });
+  stage.addEventListener('pointerup', (event) => {
+    if (!touchStart || !event.isPrimary) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = undefined;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+  });
+  stage.addEventListener('pointercancel', () => { touchStart = undefined; });
+}
+
 const homeStrips = document.querySelector('[data-home-strips]');
 if (homeStrips) setupHomeStrips(homeStrips);
 

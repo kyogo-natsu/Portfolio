@@ -258,19 +258,41 @@ export const pixelAnimationPortfolio = {
   ],
 };
 
+const echoCover = other('echo-bites-identity', 'The Echo Bites bilingual wordmark in green, yellow, and pink.', 1920, 1080, { responsive: true });
+const magazineCover = other('work-cover', 'The Paper-Based Notes magazine cover.', 1440, 1080);
+
 export const otherPortfolio = {
   preserveCoverRatio: true,
-  cover: other('echo-bites-identity', 'The Echo Bites bilingual wordmark in green, yellow, and pink.', 1920, 1080, { responsive: true }),
-  workCover: other('work-cover', 'The Paper-Based Notes magazine cover.', 1440, 1080),
-  blocks: [
-    text('Echo Bites'),
-    other('echo-bites-style', 'Echo Bites moodboard, palette, and typography.'),
-    other('echo-bites-packaging', 'Echo Bites packaging and merchandise.'),
-    other('echo-bites-digital', 'Echo Bites layouts shown on a phone and desktop.'),
-    text('Magazine Design (Team Project)'),
-    other('magazine-cover', 'Paper-Based Notes magazine cover.', 1920, 1080, { crop: { x: 568, y: 34, width: 776, height: 1003 } }),
-    other('magazine-brain-spread', 'Monochrome editorial spread featuring a brain illustration.', 1920, 1080, { crop: { x: 160, y: 20, width: 1600, height: 1036 } }),
-    other('magazine-editorial-spread', 'Black-and-white magazine spread with a close-up of an eye.', 1920, 1080, { crop: { x: 177, y: 28, width: 1581, height: 1026 } }),
-    other('magazine-first-brain', 'Magazine page titled First Brain.', 1920, 1080, { crop: { x: 565, y: 26, width: 788, height: 1024 } }),
+  cover: echoCover,
+  workCover: magazineCover,
+  projectGallery: [
+    {
+      id: 'echo-bites',
+      title: 'Echo Bites',
+      tags: 'Brand Identity · Packaging · Digital Design',
+      summary: 'A bilingual visual identity for a Chinese cake brand, applied across packaging, merchandise, and digital layouts.',
+      cover: echoCover,
+      workLayers: ['echo-packaging', 'echo-digital'],
+      images: [
+        other('echo-bites-style', 'Echo Bites moodboard, palette, and typography.'),
+        other('echo-bites-packaging', 'Echo Bites packaging and merchandise.'),
+        other('echo-bites-digital', 'Echo Bites layouts shown on a phone and desktop.'),
+      ],
+    },
+    {
+      id: 'paper-based-notes',
+      title: 'Paper-Based Notes',
+      tags: 'Editorial Design · Team Project',
+      summary: 'A magazine design collaboration, presented through the cover, editorial spreads, and a close-up of the First Brain page.',
+      cover: magazineCover,
+      workLayers: ['other-brain', 'other-editorial'],
+      flipbook: true,
+      images: [
+        other('magazine-cover', 'Paper-Based Notes magazine cover.', 1920, 1080, { crop: { x: 568, y: 34, width: 776, height: 1003 } }),
+        other('magazine-brain-spread', 'Monochrome editorial spread featuring a brain illustration.', 1920, 1080, { crop: { x: 160, y: 20, width: 1600, height: 1036 } }),
+        other('magazine-editorial-spread', 'Black-and-white magazine spread with a close-up of an eye.', 1920, 1080, { crop: { x: 177, y: 28, width: 1581, height: 1026 } }),
+        other('magazine-first-brain', 'Magazine page titled First Brain.', 1920, 1080, { crop: { x: 565, y: 26, width: 788, height: 1024 } }),
+      ],
+    },
   ],
 };

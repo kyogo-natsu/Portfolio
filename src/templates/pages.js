@@ -1,6 +1,6 @@
 import { home } from '../../content/home.js';
 import { profile } from '../../content/profile.js';
-import { actionLink, arrow, card, contactList, esc, featuredStrip, filters, marquee, media, nameVisual, pageTitle, projectTags, shell } from './components.js';
+import { actionLink, arrow, card, contactList, esc, featuredStrip, filters, marquee, media, nameVisual, pageTitle, projectArtwork, projectTags, shell } from './components.js';
 
 const paragraphs = (lines = []) => lines.map((line) => `<p>${esc(line)}</p>`).join('');
 const detailTheme = { bodyClass: 'project-detail-page' };
@@ -205,9 +205,76 @@ function interactionStudyPage(item) {
   });
 }
 
+function projectFlipbook(images) {
+  return `<div class="project-book" data-project-book>
+    <div class="project-book-stage" data-book-stage>
+      ${images.map((image, index) => {
+        const { width, height } = image.crop ?? image;
+        return `<div class="project-book-sheet" style="--sheet-ratio: ${width / height}"${index ? ' hidden' : ''}>${detailBlock(image)}</div>`;
+      }).join('')}
+    </div>
+    <div class="project-book-controls">
+      <button class="button-face" type="button" data-book-turn="-1" aria-disabled="true">${arrow('←')} Previous<span class="sr-only"> page</span></button>
+      <output aria-live="polite" data-book-position>1 / ${images.length}</output>
+      <button class="button-face" type="button" data-book-turn="1">Next<span class="sr-only"> page</span> ${arrow('→')}</button>
+    </div>
+  </div>`;
+}
+
+function projectGalleryPage(item) {
+  return shell({
+    title: item.title,
+    description: item.summary,
+    ...detailTheme,
+    body: `<article class="detail wrap">
+      ${workDetailHeading(item)}
+      <div class="card-grid">
+        ${item.projectGallery.map((project, index) => {
+          const id = esc(project.id);
+          const dialogId = `viewer-${id}`;
+          const copy = `<header class="project-viewer-copy wrap">
+            <div>
+              <h2 class="project-viewer-title" id="${id}-title">${esc(project.title)}</h2>
+              <p>${esc(project.summary)}</p>
+              <span class="project-gallery-tags">${esc(project.tags)}</span>
+            </div>
+            ${project.flipbook ? '' : `<button class="button-face project-viewer-jump" type="button" data-project-jump>View details ${arrow('↓')}</button>`}
+          </header>`;
+          return `<section class="card">
+            <button class="project-gallery-trigger" type="button" aria-haspopup="dialog" aria-controls="${dialogId}"
+              data-project-open="${dialogId}">
+              <span class="card-media">${projectArtwork({ ...project.cover, alt: '' }, project.workLayers, {
+                priority: index === 0, sizes: '(min-width: 760px) min(32vw, 400px), 68vw',
+              })}</span>
+              <span class="card-caption">
+                <span><span class="card-title">${esc(project.title)}</span><span class="project-gallery-tags">${esc(project.tags)}</span></span>
+                <span class="project-gallery-icon">${arrow('↗')}</span>
+              </span>
+            </button>
+            <dialog class="project-viewer${project.flipbook ? ' project-viewer--book' : ''}" id="${dialogId}" aria-labelledby="${id}-title">
+              <form method="dialog" class="project-viewer-close"><button class="button-face" autofocus>Close <span aria-hidden="true">×</span></button></form>
+              <div class="project-viewer-scroll">
+                ${project.flipbook ? `${copy}${projectFlipbook(project.images)}` : `
+                  <div class="project-viewer-hero">
+                    ${media(project.cover, { sizes: '100vw' })}
+                    ${copy}
+                  </div>
+                  <div class="project-viewer-gallery wrap" tabindex="-1" data-project-gallery>
+                    ${project.images.map(detailBlock).join('')}
+                  </div>`}
+              </div>
+            </dialog>
+          </section>`;
+        }).join('')}
+      </div>
+    </article>`,
+  });
+}
+
 export function detailPage(item, section = 'work') {
   if (item.caseStudy) return blueDetailPage(item);
   if (item.interactionStudy) return interactionStudyPage(item);
+  if (item.projectGallery) return projectGalleryPage(item);
   const isWork = section === 'work';
   const cover = item.detailCover ?? item.cover;
   const summary = item.summary && item.showSummary !== false ? detailText('Overview', [item.summary]) : '';
