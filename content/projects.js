@@ -8,7 +8,6 @@ import {
 export const projects = [
   {
     slug: 'carepath',
-    workLayers: ['carepath-handheld', 'carepath-app'],
     title: 'CarePath',
     categories: ['branding', 'digital', 'editorial'],
     tags: ['Brand Identity', 'UI/UX Design', 'Information Design'],
@@ -17,7 +16,6 @@ export const projects = [
   },
   {
     slug: 'the-blue-i-could-not-keep',
-    workLayers: ['blue-open', 'blue-spread'],
     title: 'The Blue I Can’t Keep',
     categories: ['digital', 'editorial'],
     tags: ['Editorial Design', 'Web Design', 'Creative Coding', 'Photography'],
@@ -36,7 +34,6 @@ export const projects = [
   },
   {
     slug: 'new-chinese-zodiac',
-    workLayers: ['zodiac-applications', 'zodiac-details'],
     title: 'New Chinese Zodiac',
     categories: ['branding', 'editorial'],
     tags: ['Brand Identity', 'Character Design', 'Editorial Design'],
@@ -45,7 +42,6 @@ export const projects = [
   },
   {
     slug: 'weed-museum',
-    workLayers: ['weed-guide', 'weed-exhibition'],
     title: 'Weed Museum',
     categories: ['branding', 'editorial'],
     tags: ['Brand Identity', 'Wayfinding', 'Exhibition Graphics'],
@@ -79,7 +75,6 @@ export const projects = [
   },
   {
     slug: 'where-we-live',
-    workLayers: ['where-earth', 'where-milky-way'],
     title: 'Where We Live',
     showSummary: false,
     categories: ['editorial'],
@@ -89,7 +84,6 @@ export const projects = [
   },
   {
     slug: 'pre-made-marriage',
-    workLayers: ['marriage-posters', 'marriage-menu'],
     title: 'Pre-made Marriage',
     categories: ['editorial'],
     tags: ['Graphic Design', 'Installation', 'Editorial Design'],
@@ -98,7 +92,6 @@ export const projects = [
   },
   {
     slug: 'a-silent-mining-disaster',
-    workLayers: ['mining-spreads', 'mining-book'],
     title: 'A Silent Mining Disaster',
     categories: ['editorial'],
     tags: ['Experimental Publication', 'Editorial Design'],
@@ -107,7 +100,6 @@ export const projects = [
   },
   {
     slug: 'pixel-style-animation-project',
-    workLayers: ['pixel-yayale', 'pixel-pop-mart'],
     title: 'Pixel-style Animation Project',
     categories: ['digital'],
     tags: ['Motion Design', 'Pixel Art'],
@@ -116,7 +108,6 @@ export const projects = [
   },
   {
     slug: 'other-projects',
-    workLayers: ['other-echo', 'other-editorial'],
     title: 'Other Projects',
     categories: ['branding', 'editorial'],
     tags: ['Brand Design', 'Magazine Design'],

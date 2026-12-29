@@ -258,15 +258,6 @@ function cardMedia(item, options) {
   return media(item, options);
 }
 
-export function projectArtwork(artwork, layers, options) {
-  const main = cardMedia(artwork, options);
-  if (!layers?.length) return main;
-  return `<span class="project-art-stack">
-    <span class="project-art-front">${main}</span>
-    ${layers.map((layer) => `<span class="project-art-layer" aria-hidden="true"><img src="/media/work-layers/${esc(layer)}.webp" alt="" loading="lazy" decoding="async"></span>`).join('')}
-  </span>`;
-}
-
 function projectUrl(item, isWork, from) {
   return `/${isWork ? 'projects' : 'lab'}/${encodeURIComponent(item.slug)}/${from ? `?from=${from}` : ''}`;
 }
@@ -286,15 +277,13 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
   const artwork = isWork ? item.workCover ?? item.cover : item.cover;
-  const layers = isWork ? item.workLayers : null;
-  const artRatio = isWork && !layers?.length && item.preserveCoverRatio && artwork?.width && artwork?.height
+  const artRatio = isWork && item.preserveCoverRatio && artwork?.width && artwork?.height
     ? ` style="--card-ratio: ${esc(artwork.width)} / ${esc(artwork.height)}"`
     : '';
   const cover = artwork?.type === 'video' && !artwork.poster && href
     ? `<div class="card-media">${media(artwork)}</div>`
     : null;
-  const artworkOptions = { priority: isWork && index === 0, sizes: layers ? '(min-width: 760px) min(32vw, 520px), 65vw' : undefined };
-  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${projectArtwork(artwork, layers, artworkOptions) || (item.previewLabel ? `<div class="interaction-media-slot">${esc(item.previewLabel)}</div>` : '')}</div>`}${description}`;
+  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(artwork, { priority: isWork && index === 0 }) || (item.previewLabel ? `<div class="interaction-media-slot">${esc(item.previewLabel)}</div>` : '')}</div>`}${description}`;
 
   return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}

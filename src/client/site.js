@@ -140,15 +140,25 @@ for (const trigger of document.querySelectorAll('[data-project-open]')) {
   const viewer = document.getElementById(trigger.dataset.projectOpen);
   const scroller = viewer.querySelector('.project-viewer-scroll');
   const gallery = viewer.querySelector('[data-project-gallery]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   trigger.addEventListener('click', () => {
+    const tile = trigger.getBoundingClientRect();
     viewer.showModal();
     scroller.scrollTop = 0;
     for (const image of viewer.querySelectorAll('[data-book-stage] img')) image.loading = 'eager';
+    if (!reducedMotion.matches) {
+      const frame = viewer.getBoundingClientRect();
+      const edges = [tile.top - frame.top, frame.right - tile.right, frame.bottom - tile.bottom, tile.left - frame.left];
+      const inset = edges.map((edge) => `${Math.max(0, edge)}px`).join(' ');
+      viewer.animate([{ clipPath: `inset(${inset})` }, { clipPath: 'inset(0px)' }], {
+        duration: 410,
+        easing: 'cubic-bezier(.22, 1, .36, 1)',
+      });
+    }
   });
   viewer.querySelector('[data-project-jump]')?.addEventListener('click', () => {
-    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     gallery.focus({ preventScroll: true });
-    scroller.scrollTo({ top: gallery.offsetTop, behavior: reducedMotion ? 'instant' : 'smooth' });
+    scroller.scrollTo({ top: gallery.offsetTop, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   });
 }
 
