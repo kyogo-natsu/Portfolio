@@ -6,6 +6,8 @@ export function setupWordmark(hero) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const hold = Number(hero.dataset.wordmarkHoldMs);
   const entrance = stage.getAnimations().find((animation) => animation.animationName === 'home-section-enter');
+  let introPending = Boolean(entrance);
+  if (introPending) hero.setAttribute('data-wordmark-sequencing', '');
   let active = artworks.findIndex((item) => !item.hidden);
   let inView = false;
   let initialReady = false;
@@ -19,6 +21,7 @@ export function setupWordmark(hero) {
 
   const nextIndex = () => (active + 1) % artworks.length;
   const canPlay = () => entranceStarted && initialReady && inView && !document.hidden && !motion.matches;
+  const showIntro = () => hero.setAttribute('data-wordmark-intro-ready', '');
 
   function preload(index) {
     const image = artworks[index].querySelector('img');
@@ -60,8 +63,12 @@ export function setupWordmark(hero) {
     const artwork = artworks[active];
     if (!artwork.hasAttribute('data-wordmark-entering')) {
       artwork.setAttribute('data-wordmark-entering', '');
-      const entranceEndTimes = artwork.getAnimations({ subtree: true })
-        .map((animation) => animation.effect.getComputedTiming().endTime);
+      const entranceAnimations = artwork.getAnimations({ subtree: true });
+      const entranceEndTimes = entranceAnimations.map((animation) => animation.effect.getComputedTiming().endTime);
+      if (introPending) {
+        introPending = false;
+        Promise.allSettled(entranceAnimations.map((animation) => animation.finished)).then(showIntro);
+      }
       remaining = Math.max(0, ...entranceEndTimes) + hold;
     }
     start = performance.now();
@@ -124,6 +131,10 @@ export function setupWordmark(hero) {
   }
   preload(active).then((decoded) => {
     initialReady = decoded;
+    if (!decoded && introPending) {
+      introPending = false;
+      entrance.finished.then(showIntro, showIntro);
+    }
     syncTimer();
   });
 }
