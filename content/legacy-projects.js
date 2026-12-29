@@ -108,18 +108,22 @@ export const carepathPortfolio = {
   ],
 };
 
-const zodiacCover = zodiac('visual-dictionary-original', 'A person holding the illustrated ring-bound zodiac visual dictionary.', { width: 3200, height: 1800, responsive: true });
-const zodiacPrints = zodiac('printed-details-original', 'The original photo board with both dictionary covers and five spreads.', { width: 1920, height: 1080, responsive: true });
+const zodiacHighRes = { width: 3200, height: 1800, responsive: true };
+const zodiacCover = zodiac('dictionary-photo-board', 'Photos of the illustrated zodiac dictionary, with its fanned pages and three open spreads.', zodiacHighRes);
+const zodiacDictionaryCovers = zodiac('dictionary-covers-hd', 'Two overlapping blue covers of the ring-bound zodiac dictionary.', zodiacHighRes);
 
 export const zodiacPortfolio = {
   preserveCoverRatio: true,
   cover: zodiacCover,
-  featuredCovers: { default: { ...zodiacCover, fit: 'contain' }, alternate: { ...zodiacPrints, fit: 'contain' } },
+  featuredCovers: {
+    default: { ...zodiacCover, fit: 'contain' },
+    alternate: { ...zodiacDictionaryCovers, fit: 'contain', backdrop: 'dark' },
+  },
   blocks: [
     text('Character design and visual extension',
       'Contemporary young audiences frequently use animals to symbolize personal identity and emotional states. This project reinterprets the traditional zodiac system to reflect modern psychological archetypes rather than inherited mythology.',
       'Twelve new animal symbols were selected through cultural observation and behavioral research. Each character was designed as a scalable vector system adaptable across multiple applications. The identity was extended into stamps, a visual dictionary, and a calendar series to demonstrate system flexibility and cross-media consistency.'),
-    zodiac('character-stamps-original', 'The full set of twelve character stamps arranged in three rows.', { width: 1920, height: 1080, responsive: true }),
+    zodiac('stamps-hd', 'The full set of twelve character stamps arranged in three rows.', zodiacHighRes),
     {
       type: 'image',
       src: '/media/new-chinese-zodiac/malou-motion.gif',
@@ -130,7 +134,7 @@ export const zodiacPortfolio = {
       alt: 'Malou character animation featuring two monkeys and a ringing phone.',
     },
     zodiac('identity-applications-original', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080, responsive: true }),
-    zodiacPrints,
+    zodiacDictionaryCovers,
     text('Conclusion', 'The project translates the shared pressures and emotional experiences of contemporary Chinese youth into a recognizable visual language. By reframing animal memes within the traditional zodiac, it offers a playful way to express difficult feelings, recognize shared experiences, and reflect on the social conditions behind them. It also connects an inherited cultural form with contemporary self-expression, inviting viewers to consider how traditions can evolve to reflect the lives of new generations.'),
   ],
 };
