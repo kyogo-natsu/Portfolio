@@ -109,7 +109,7 @@ export const carepathPortfolio = {
 };
 
 const zodiacHighRes = { width: 3200, height: 1800, responsive: true };
-const zodiacCover = zodiac('dictionary-photo-board', 'Photos of the illustrated zodiac dictionary, with its fanned pages and three open spreads.', zodiacHighRes);
+const zodiacCover = zodiac('dictionary-in-hand-hd', 'A reader holds the illustrated zodiac dictionary open to the Malou spread.', zodiacHighRes);
 const zodiacDictionaryCovers = zodiac('dictionary-covers-hd', 'Two overlapping blue covers of the ring-bound zodiac dictionary.', zodiacHighRes);
 
 export const zodiacPortfolio = {
@@ -135,6 +135,7 @@ export const zodiacPortfolio = {
     },
     zodiac('identity-applications-original', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080, responsive: true }),
     zodiacDictionaryCovers,
+    zodiac('dictionary-photo-board', 'Photos of the illustrated zodiac dictionary, with its fanned pages and three open spreads.', zodiacHighRes),
     text('Conclusion', 'The project translates the shared pressures and emotional experiences of contemporary Chinese youth into a recognizable visual language. By reframing animal memes within the traditional zodiac, it offers a playful way to express difficult feelings, recognize shared experiences, and reflect on the social conditions behind them. It also connects an inherited cultural form with contemporary self-expression, inviting viewers to consider how traditions can evolve to reflect the lives of new generations.'),
   ],
 };
