@@ -310,6 +310,7 @@
   pointer-events: none;
 }
 .featured-media-alternate img { object-position: var(--featured-alternate-position, center); }
+.featured-media--contain > img { object-fit: contain; }
 .featured-media-alternate--contain img {
   box-sizing: border-box;
   padding-block: 5%;

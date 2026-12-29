@@ -108,25 +108,18 @@ export const carepathPortfolio = {
   ],
 };
 
-const zodiacStamps = [
-  'Sloth', 'Cat', 'Mouse', 'Cyber Police',
-  'Happy Dog', 'Panda', 'Capybara', 'Cattle Horse',
-  'Dragon Tiger', 'Bear', 'Malou', 'Lazy Pig',
-];
-const dictionaryCover = zodiac('dictionary-cover', 'Two overlapping blue New Chinese Zodiac dictionaries with turquoise binding rings.', { width: 645, height: 590 });
+const zodiacCover = zodiac('visual-dictionary-original', 'A person holding the illustrated ring-bound zodiac visual dictionary.', { width: 3200, height: 1800, responsive: true });
+const zodiacPrints = zodiac('printed-details-original', 'The original photo board with both dictionary covers and five spreads.', { width: 1920, height: 1080, responsive: true });
 
 export const zodiacPortfolio = {
-  cover: zodiac('visual-dictionary-hd', 'A person holding the illustrated ring-bound zodiac visual dictionary.', { width: 2560, height: 1440, responsive: true }),
-  featuredCovers: { alternate: { ...dictionaryCover, fit: 'contain', backdrop: 'dark' } },
+  preserveCoverRatio: true,
+  cover: zodiacCover,
+  featuredCovers: { default: { ...zodiacCover, fit: 'contain' }, alternate: { ...zodiacPrints, fit: 'contain' } },
   blocks: [
     text('Character design and visual extension',
       'Contemporary young audiences frequently use animals to symbolize personal identity and emotional states. This project reinterprets the traditional zodiac system to reflect modern psychological archetypes rather than inherited mythology.',
       'Twelve new animal symbols were selected through cultural observation and behavioral research. Each character was designed as a scalable vector system adaptable across multiple applications. The identity was extended into stamps, a visual dictionary, and a calendar series to demonstrate system flexibility and cross-media consistency.'),
-    {
-      type: 'image-grid',
-      label: 'The twelve New Chinese Zodiac character stamps',
-      items: zodiacStamps.map((name, index) => zodiac(`stamp-${index + 1}`, `${name} character stamp.`, { width: 292, height: 292 })),
-    },
+    zodiac('character-stamps-original', 'The full set of twelve character stamps arranged in three rows.', { width: 1920, height: 1080, responsive: true }),
     {
       type: 'image',
       src: '/media/new-chinese-zodiac/malou-motion.gif',
@@ -136,20 +129,8 @@ export const zodiacPortfolio = {
       height: 660,
       alt: 'Malou character animation featuring two monkeys and a ringing phone.',
     },
-    zodiac('identity-applications-hd', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080 }),
-    { ...dictionaryCover, nativeSize: true },
-    {
-      type: 'image-grid',
-      layout: 'spreads',
-      label: 'Printed zodiac dictionary spreads',
-      items: [
-        zodiac('dictionary-cyber-police', 'Cyber Police spread on pink pages.', { width: 440, height: 267 }),
-        zodiac('dictionary-bear', 'Bear spread open to navy pages.', { width: 439, height: 267 }),
-        zodiac('dictionary-dragon-tiger', 'Dragon Tiger spread on bright blue pages.', { width: 440, height: 264 }),
-        zodiac('dictionary-pig', 'Pig spread with the dictionary pages fanned open.', { width: 532, height: 499 }),
-        zodiac('dictionary-cat', 'Cat spread showing the character’s design details.', { width: 533, height: 285 }),
-      ],
-    },
+    zodiac('identity-applications-original', 'Zodiac illustrations applied across the calendar, printed cards, and other objects.', { width: 1920, height: 1080, responsive: true }),
+    zodiacPrints,
     text('Conclusion', 'The project translates the shared pressures and emotional experiences of contemporary Chinese youth into a recognizable visual language. By reframing animal memes within the traditional zodiac, it offers a playful way to express difficult feelings, recognize shared experiences, and reflect on the social conditions behind them. It also connects an inherited cultural form with contemporary self-expression, inviting viewers to consider how traditions can evolve to reflect the lives of new generations.'),
   ],
 };
