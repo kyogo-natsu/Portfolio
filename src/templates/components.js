@@ -20,15 +20,15 @@ function navLabel(label) {
 export function contactList() {
   const { email, linkedin, resume } = profile.contact;
   const contacts = [
-    ['Email', email && `mailto:${email}`],
+    [email || 'Email', email && `mailto:${email}`],
     ['LinkedIn', linkedin],
     ['Resume', resume],
   ];
 
   return `<ul class="contact-list" role="list">${contacts.map(([label, href]) =>
     href
-      ? `<li><a class="contact-link" href="${esc(href)}">${label} ${arrow('↗')}</a></li>`
-      : `<li>${label} <span class="contact-status">Pending</span></li>`,
+      ? `<li><a class="contact-link" href="${esc(href)}">${esc(label)} ${arrow('↗')}</a></li>`
+      : `<li>${esc(label)} <span class="contact-status">Pending</span></li>`,
   ).join('')}</ul>`;
 }
 

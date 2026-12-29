@@ -30,8 +30,8 @@ export const profile = {
     },
   ],
   contact: {
-    email: null,
-    linkedin: null,
+    email: 'mingqingqian@qq.com',
+    linkedin: 'https://www.linkedin.com/in/mingqing-qian-82b770382/',
     instagram: null,
     resume: null,
   },
