@@ -49,6 +49,12 @@ export const blueCaseStudy = {
         image('book-spread', 'The closing blue spread with metallic rings, blue typography, and a photograph of water.', 1360, 1020),
       ],
     },
+    {
+      type: 'video', src: '/media/blue/zine-walkthrough.mp4', mime: 'video/mp4',
+      poster: '/media/blue/zine-walkthrough.webp', width: 1440, height: 810,
+      alt: 'Silent walkthrough of the physical ring-bound book and its printed pages.',
+      caption: 'Printed zine walkthrough',
+    },
   ],
   website: {
     href: 'https://nit-plasma-40024783.figma.site/',
