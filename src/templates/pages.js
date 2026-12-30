@@ -153,7 +153,7 @@ function blueDetailPage(item) {
 }
 
 function interactionStudyPage(item) {
-  const { subtitle, introduction, context, demonstration, research, inputs, notes, walkthrough, reflection, credits } = item.interactionStudy;
+  const { subtitle, introduction, context, demonstration, research, notes, walkthroughIntro, walkthrough, reflection, credits } = item.interactionStudy;
   return shell({
     current: 'lab',
     title: item.title,
@@ -178,9 +178,6 @@ function interactionStudyPage(item) {
         <div>
           <h3>From Machine Reading to Responsive Text</h3>
           ${paragraphs(research)}
-          <dl class="interaction-inputs" aria-label="Three inputs for responsive reading">
-            ${inputs.map(({ name, role, detail }) => `<div><dt>${esc(name)}</dt><dd><strong>${esc(role)}</strong> ${esc(detail)}</dd></div>`).join('')}
-          </dl>
           <details class="interaction-notes">
             <summary>Research Notes</summary>
             ${notes.map(({ title, text }) => `<h3>${esc(title)}</h3>${paragraphs([text])}`).join('')}
@@ -189,6 +186,7 @@ function interactionStudyPage(item) {
       </section>
       <section class="interaction-walkthrough" aria-labelledby="interaction-walkthrough">
         <h2 id="interaction-walkthrough">How It Works</h2>
+        <p class="lede">${esc(walkthroughIntro)}</p>
         <div class="interaction-clips">
           ${walkthrough.map((step) => `<figure class="detail-media">
             ${media(step.media)}

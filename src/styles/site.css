@@ -595,21 +595,12 @@ html:has(.project-viewer[open]) { overflow: hidden; }
   font-size: clamp(1.1rem, 2vw, 1.5rem);
 }
 .interaction-demo { margin-top: var(--space-sm); }
-.interaction-inputs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xs);
-  margin-top: var(--space-sm);
-}
-.interaction-inputs > div { padding: var(--space-xs); border-top: 1px solid var(--line); }
-.interaction-inputs dt { margin-bottom: .3rem; color: var(--neon-pink); font-family: var(--font-label); }
-.interaction-inputs dd { margin: 0; color: var(--copy); font-size: .9rem; }
-.interaction-inputs dd strong { display: block; }
 .interaction-context { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .interaction-notes { margin-top: var(--space-sm); }
 .interaction-notes summary { width: fit-content; cursor: pointer; color: var(--yellow); }
 .interaction-notes h3 { margin-top: var(--space-sm); }
 .interaction-walkthrough { border-top: 1px solid var(--line); padding-block: var(--space-md) var(--space-lg); }
+.interaction-walkthrough > .lede { max-width: 68ch; margin-top: var(--space-xs); }
 .interaction-clips { display: grid; gap: var(--space-md); margin-top: var(--space-sm); }
 .interaction-clips .detail-media { margin-bottom: 0; }
 .interaction-clips h3 { color: var(--paper); font-size: clamp(1.05rem, 1.6vw, 1.35rem); }
@@ -645,7 +636,6 @@ html:has(.project-viewer[open]) { overflow: hidden; }
   .info-intro > img { max-width: 20rem; }
   .info-copy { grid-column: auto; margin-inline-end: 0; }
   .blue-project-book-media { grid-template-columns: 1fr; }
-  .interaction-inputs { grid-template-columns: 1fr; }
   .filter-bar { row-gap: .75rem; }
   .work-count { width: 100%; }
   .card-grid { row-gap: var(--space-md); }
