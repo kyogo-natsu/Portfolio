@@ -61,10 +61,10 @@ export const experiments = [
           title: '02 · Scroll and select with the right index finger',
           media: {
             type: 'image',
-            src: '/media/beyond-the-page/walkthrough-scroll.gif',
-            still: '/media/beyond-the-page/walkthrough-scroll.webp',
+            src: '/media/beyond-the-page/walkthrough-scroll-cropped.gif',
+            still: '/media/beyond-the-page/walkthrough-scroll-cropped.webp',
             width: 960,
-            height: 630,
+            height: 610,
             alt: 'The text scrolls vertically, then one paragraph is isolated for reading.',
           },
           caption: 'Move your right index finger up or down to scroll through the text. Point at the paragraph you want and keep pointing to confirm the selection. The paragraph opens on its own.',
