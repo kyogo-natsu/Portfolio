@@ -113,7 +113,6 @@ const zodiacCover = zodiac('dictionary-in-hand-fill', 'A reader holds the illust
 const zodiacDictionaryCovers = zodiac('dictionary-covers-hd', 'Two overlapping blue covers of the ring-bound zodiac dictionary.', zodiacHighRes);
 
 export const zodiacPortfolio = {
-  preserveCoverRatio: true,
   cover: zodiacCover,
   featuredCovers: {
     alternate: { ...zodiacDictionaryCovers, fit: 'contain', backdrop: 'dark' },
@@ -226,7 +225,6 @@ export const miningPortfolio = {
 };
 
 export const pixelAnimationPortfolio = {
-  preserveCoverRatio: true,
   cover: pixel('title-art', 'Pixel-style Animation Project title art with a character and two stacked screens.', 1920, 1080, { responsive: true }),
   workCover: pixel('work-cover', 'A Pop Mart pixel character in a forest clearing.', 1440, 1080),
   blocks: [
@@ -248,7 +246,6 @@ const magazineCover = other('work-cover', 'The Paper-Based Notes magazine cover.
 const trimmedMagazineCover = other('magazine-cover-trimmed', 'Paper-Based Notes magazine cover.', 774, 1003);
 
 export const otherPortfolio = {
-  preserveCoverRatio: true,
   cover: echoCover,
   workCover: magazineCover,
   projectGallery: [

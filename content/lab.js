@@ -20,7 +20,14 @@ export const experiments = [
     tags: ['TouchDesigner', 'Interaction Experiment'],
     summary: 'Gesture-controlled reading and responsive typography.',
     showCardSummary: true,
-    previewLabel: 'Short demo · 10–15 sec',
+    cover: {
+      type: 'image',
+      src: '/media/beyond-the-page/burning-text-cover.gif',
+      still: '/media/beyond-the-page/burning-text-cover-still.webp',
+      width: 1024,
+      height: 640,
+      alt: 'Colorful flames flicker around words in the Beyond the Page reading prototype.',
+    },
     interactionStudy: {
       subtitle: 'An experiment in responsive reading.',
       introduction: 'A TouchDesigner prototype exploring how symbols, hand gestures, and visual attention can shape the way we encounter text. Particles gather into words, gestures guide navigation, and visual feedback makes interaction visible.',

@@ -142,7 +142,7 @@ img, video { display: block; width: 100%; height: auto; }
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }
 .card { container-type: inline-size; }
 .card-link { display: block; text-decoration: none; }
-.card-media { aspect-ratio: var(--card-ratio, 16 / 10); background: var(--placeholder); overflow: hidden; }
+.card-media { aspect-ratio: 16 / 10; background: var(--placeholder); overflow: hidden; }
 .card-media img, .card-media video { height: 100%; object-fit: cover; }
 .card-media img { transition: transform .42s ease; }
 @media (hover: hover) and (pointer: fine) {
@@ -595,17 +595,6 @@ html:has(.project-viewer[open]) { overflow: hidden; }
   font-size: clamp(1.1rem, 2vw, 1.5rem);
 }
 .interaction-demo { margin-top: var(--space-sm); }
-.interaction-media-slot {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  padding: var(--space-sm);
-  background: var(--placeholder);
-  color: var(--muted);
-  font: .85rem/1.5 var(--font-label);
-  text-align: center;
-}
-.card-media > .interaction-media-slot { height: 100%; }
 .interaction-inputs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

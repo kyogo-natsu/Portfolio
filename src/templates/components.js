@@ -277,13 +277,10 @@ export function card(item, { section = 'work', index = 0, heading = 'h3' } = {})
     ${href ? arrow('↗') : placeholder ? '<span class="card-status">Placeholder</span>' : ''}
   </div>`;
   const artwork = isWork ? item.workCover ?? item.cover : item.cover;
-  const artRatio = isWork && item.preserveCoverRatio && artwork?.width && artwork?.height
-    ? ` style="--card-ratio: ${esc(artwork.width)} / ${esc(artwork.height)}"`
-    : '';
   const cover = artwork?.type === 'video' && !artwork.poster && href
     ? `<div class="card-media">${media(artwork)}</div>`
     : null;
-  const inside = `${cover ? '' : `<div class="card-media"${artRatio}>${cardMedia(artwork, { priority: isWork && index === 0 }) || (item.previewLabel ? `<div class="interaction-media-slot">${esc(item.previewLabel)}</div>` : '')}</div>`}${description}`;
+  const inside = `${cover ? '' : `<div class="card-media">${cardMedia(artwork, { priority: isWork && index === 0 })}</div>`}${description}`;
 
   return `<article class="card${placeholder ? ' card--placeholder' : ''}"${isWork ? ` data-categories="${esc(item.categories.join(' '))}"` : ''}>
     ${cover || ''}
