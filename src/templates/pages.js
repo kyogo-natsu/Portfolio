@@ -186,7 +186,7 @@ function interactionStudyPage(item) {
       </section>
       <section class="interaction-walkthrough" aria-labelledby="interaction-walkthrough">
         <h2 id="interaction-walkthrough">How It Works</h2>
-        <p class="lede">${esc(walkthroughIntro)}</p>
+        <p>${esc(walkthroughIntro)}</p>
         <div class="interaction-clips">
           ${walkthrough.map((step) => `<figure class="detail-media">
             ${media(step.media)}
