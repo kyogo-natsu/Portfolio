@@ -109,14 +109,13 @@ export const carepathPortfolio = {
 };
 
 const zodiacHighRes = { width: 3200, height: 1800, responsive: true };
-const zodiacCover = zodiac('dictionary-in-hand-hd', 'A reader holds the illustrated zodiac dictionary open to the Malou spread.', zodiacHighRes);
+const zodiacCover = zodiac('dictionary-in-hand-fill', 'A reader holds the illustrated zodiac dictionary open to the Malou spread.', zodiacHighRes);
 const zodiacDictionaryCovers = zodiac('dictionary-covers-hd', 'Two overlapping blue covers of the ring-bound zodiac dictionary.', zodiacHighRes);
 
 export const zodiacPortfolio = {
   preserveCoverRatio: true,
   cover: zodiacCover,
   featuredCovers: {
-    default: { ...zodiacCover, fit: 'contain' },
     alternate: { ...zodiacDictionaryCovers, fit: 'contain', backdrop: 'dark' },
   },
   blocks: [

@@ -188,7 +188,6 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
         ${projects.map((item) => {
           const cover = item.featuredCovers?.default ?? (!placeholders ? item.cover : null);
           const showCover = cover && (cover.type !== 'video' || cover.poster);
-          const coverFit = cover?.fit === 'contain' ? ' featured-media--contain' : '';
           const alternate = showCover ? item.featuredCovers?.alternate : null;
           const alternateFit = alternate?.fit === 'contain' ? ' featured-media-alternate--contain' : '';
           const alternateBackdrop = alternate?.backdrop === 'dark' ? ' featured-media-alternate--dark' : '';
@@ -203,7 +202,7 @@ export function featuredStrip(projects, { placeholders = false } = {}) {
               <h3>${esc(item.title)}</h3>
               <ul class="featured-tags" role="list">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>
             </div>
-            <div class="featured-media${coverFit}"${showCover ? '' : ' aria-hidden="true"'}>
+            <div class="featured-media"${showCover ? '' : ' aria-hidden="true"'}>
               ${showCover ? cardMedia(cover, coverSizes) : ''}
               ${alternate ? `<span class="featured-media-alternate${alternateFit}${alternateBackdrop}" aria-hidden="true"${alternatePosition}>${cardMedia({ ...alternate, alt: '' }, coverSizes)}</span>` : ''}
             </div>
