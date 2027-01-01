@@ -224,6 +224,15 @@ export const miningPortfolio = {
   ],
 };
 
+const pixelLoop = (name, alt) => ({
+  type: 'image',
+  src: `/media/pixel-style-animation-project/${name}.gif`,
+  still: `/media/pixel-style-animation-project/${name}-still.webp`,
+  width: 960,
+  height: 540,
+  alt,
+});
+
 export const pixelAnimationPortfolio = {
   cover: pixel('title-art', 'Pixel-style Animation Project title art with a character and two stacked screens.', 1920, 1080, { responsive: true }),
   workCover: pixel('work-cover', 'A Pop Mart pixel character in a forest clearing.', 1440, 1080),
@@ -231,9 +240,38 @@ export const pixelAnimationPortfolio = {
     { type: 'link', href: 'https://miqian20.myportfolio.com/pixel-style-animation-project', label: 'Watch the animations' },
     text('YayaLe Children’s Toothpaste',
       'This first work is a video advertisement designed for Yayale Children\'s Toothpaste. The target audience for the product includes children under 12 years old and their parents. I drew inspiration from the brand\'s strategy guide, specifically the keyword “Wormhole Battle.” I chose a pixel art game style for the design, as it resonates with children\'s curiosity and interests. Moreover, this art style is easier for children to understand. For parents, pixel art evokes a sense of nostalgia, adding an emotional connection to the advertisement.'),
+    {
+      type: 'image-grid',
+      layout: 'pair',
+      label: 'YayaLe character animation loops',
+      items: [
+        pixelLoop('yayale-walk', 'The YayaLe character walks as the pixel landscape scrolls behind them.'),
+        pixelLoop('yayale-attack', 'The YayaLe character swings a toothbrush at a pink germ.'),
+      ],
+    },
     pixel('yayale-character', 'Three poses of the YayaLe pixel character.'),
     pixel('yayale-sprites', 'Pixel sprites for the YayaLe animation.'),
     text('Pop Mart'),
+    {
+      type: 'image-grid',
+      layout: 'pair',
+      label: 'Pop Mart character animation loops',
+      items: [
+        pixelLoop('pop-mart-walk', 'The Pop Mart character walks through a pixel-art forest.'),
+        pixelLoop('pop-mart-balloon-rise', 'A red balloon lifts the Pop Mart character into the air.'),
+      ],
+    },
+    {
+      type: 'video',
+      src: '/media/pixel-style-animation-project/pop-mart-full-animation.mp4',
+      poster: '/media/pixel-style-animation-project/pop-mart-full-animation.webp',
+      mime: 'video/mp4',
+      width: 1920,
+      height: 1080,
+      loop: false,
+      alt: 'Full Pop Mart pixel-art animation.',
+      caption: 'Full Pop Mart animation',
+    },
     pixel('pop-mart-character', 'Pop Mart character design and sample settings for the pixel animation.'),
     pixel('pop-mart-interior', 'A pixel character in a dark blue room.'),
     pixel('pop-mart-forest', 'The same character in a wooded setting.'),
