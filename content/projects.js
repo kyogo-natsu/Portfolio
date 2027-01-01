@@ -12,9 +12,8 @@ const sleepPhoto = (name, alt, height = 1440) => ({
   height,
   alt,
 });
-const sleepCover = sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707);
-const sleepHover = sleepPhoto('accordion-hover', 'The sleep booklet standing open with its pink history spread in front of blue panels.', 1707);
-const sleepFoldout = sleepPhoto('full-foldout', 'The sleep booklet fully unfolded, showing its accordion structure and illustrated data panels.');
+const sleepCover = sleepPhoto('full-foldout', 'The sleep booklet fully unfolded, showing its accordion structure and illustrated data panels.');
+const sleepHover = sleepPhoto('standing-foldout', 'The accordion booklet standing up, with data panels on age, geography, and social structures.');
 
 // The array order is the display order in every category.
 export const projects = [
@@ -80,14 +79,14 @@ export const projects = [
       },
       { type: 'text', heading: 'The physical foldout' },
       sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.'),
-      sleepFoldout,
+      sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707),
       { type: 'text', heading: 'Selected spreads' },
       sleepPhoto('sleep-across-ages', 'The table of contents beside a bar chart comparing sleep duration across age groups.'),
       sleepPhoto('recommended-sleep', 'An open spread on recommended sleep for adults, illustrated with a clock diagram.'),
       sleepPhoto('sleep-through-history', 'A hand holds the pink Sleep Through History spread with an illustrated timeline.'),
       sleepPhoto('sleep-around-the-world', 'The folded booklet transitions from the sleep-history timeline to a world map of sleep practices.'),
       { type: 'text', heading: 'The folded form' },
-      sleepPhoto('standing-foldout', 'The accordion booklet standing up, with data panels on age, geography, and social structures.'),
+      sleepHover,
       sleepPhoto('booklet-in-the-round', 'A close-up of the standing booklet with pink Good Night lettering and overlapping blue panels.'),
     ],
   },
