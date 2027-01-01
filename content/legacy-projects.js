@@ -115,7 +115,7 @@ const zodiacDictionaryCovers = zodiac('dictionary-covers-hd', 'Two overlapping b
 export const zodiacPortfolio = {
   cover: zodiacCover,
   featuredCovers: {
-    alternate: { ...zodiacDictionaryCovers, fit: 'contain', backdrop: 'dark' },
+    alternate: { ...zodiacDictionaryCovers, fit: 'contain' },
   },
   blocks: [
     text('Character design and visual extension',
