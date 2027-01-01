@@ -4,6 +4,17 @@ import {
   pixelAnimationPortfolio, weedPortfolio, wherePortfolio, zodiacPortfolio,
 } from './legacy-projects.js';
 
+const sleepPhoto = (name, alt) => ({
+  type: 'image',
+  src: `/media/enough-hours-enough-rest/${name}.webp`,
+  srcset: `/media/enough-hours-enough-rest/${name}-mobile.webp 800w, /media/enough-hours-enough-rest/${name}.webp 2560w`,
+  width: 2560,
+  height: 1440,
+  alt,
+});
+const sleepCover = sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.');
+const sleepFoldout = sleepPhoto('full-foldout', 'The sleep booklet fully unfolded, showing its accordion structure and illustrated data panels.');
+
 // The array order is the display order in every category.
 export const projects = [
   {
@@ -55,7 +66,8 @@ export const projects = [
     categories: ['editorial'],
     tags: ['Data Visualization', 'Information Design', 'Editorial Design'],
     summary: 'A foldout publication about how long we sleep and what shapes the quality of our rest.',
-    coverPlaceholder: 'Booklet cover photo',
+    cover: sleepCover,
+    featuredCovers: { alternate: sleepFoldout },
     blocks: [
       {
         type: 'text',
@@ -66,11 +78,15 @@ export const projects = [
         ],
       },
       { type: 'text', heading: 'The physical foldout' },
-      { type: 'placeholder', label: 'Closed cover, first opening, and full foldout' },
+      sleepFoldout,
       { type: 'text', heading: 'Selected spreads' },
-      { type: 'placeholder', label: 'Sleep duration, history, and geography' },
-      { type: 'text', heading: 'Interactive foldout' },
-      { type: 'placeholder', label: 'Interactive edition preview' },
+      sleepPhoto('sleep-across-ages', 'The table of contents beside a bar chart comparing sleep duration across age groups.'),
+      sleepPhoto('recommended-sleep', 'An open spread on recommended sleep for adults, illustrated with a clock diagram.'),
+      sleepPhoto('sleep-through-history', 'A hand holds the pink Sleep Through History spread with an illustrated timeline.'),
+      sleepPhoto('sleep-around-the-world', 'The folded booklet transitions from the sleep-history timeline to a world map of sleep practices.'),
+      { type: 'text', heading: 'The folded form' },
+      sleepPhoto('standing-foldout', 'The accordion booklet standing up, with data panels on age, geography, and social structures.'),
+      sleepPhoto('booklet-in-the-round', 'A close-up of the standing booklet with pink Good Night lettering and overlapping blue panels.'),
     ],
   },
   {
