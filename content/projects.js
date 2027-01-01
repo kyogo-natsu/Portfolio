@@ -71,22 +71,39 @@ export const projects = [
     blocks: [
       {
         type: 'text',
-        heading: 'About the booklet',
+        heading: 'Research question',
         text: [
-          'How many hours of sleep did you get last night? Enough Hours, Enough Rest? is a foldout booklet that starts with this familiar question and looks at what shapes the way we sleep. It moves from recommended sleep duration to sleep across different ages, historical periods, and places, then brings the focus back to the social conditions and everyday experiences that influence our own rest.',
-          'The folded format lets readers move through the booklet one panel at a time or open several panels to see them side by side. Charts, maps, and archival collage give each topic a distinct visual form, while deep blue, lilac, and turquoise tie the panels together. The booklet closes with a prompt to consider one’s own sleep, bringing the wider story back to a routine we experience every night.',
+          'Sleep advice often starts with a number. I began this project with the familiar recommendation of seven to nine hours for most adults and asked what that range could tell us about how people actually sleep. As I compared public health guidance with historical accounts and time-use research, I became interested in a second question. How do work schedules, social expectations, and the environments we live in shape the time we have available for rest?',
         ],
       },
-      { type: 'text', heading: 'The physical foldout' },
-      sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.'),
-      sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707),
-      { type: 'text', heading: 'Selected spreads' },
-      sleepPhoto('sleep-across-ages', 'The table of contents beside a bar chart comparing sleep duration across age groups.'),
+      {
+        type: 'text',
+        heading: 'Selected spreads',
+        text: [
+          'The booklet opens with a clock-inspired graphic that introduces the recommended sleep range, followed by a contents page and a bar chart comparing average sleep duration across age groups. A two-panel historical collage traces different ways of organizing sleep, from medieval devotional practices to industrial night shifts and contemporary office life. A world map then brings together examples from different communities. The final panels look at work schedules and everyday conditions such as room light, bedroom temperature, and screen use, before inviting readers to keep a one-week sleep diary.',
+        ],
+      },
       sleepPhoto('recommended-sleep', 'An open spread on recommended sleep for adults, illustrated with a clock diagram.'),
+      sleepPhoto('sleep-across-ages', 'The table of contents beside a bar chart comparing sleep duration across age groups.'),
       sleepPhoto('sleep-through-history', 'A hand holds the pink Sleep Through History spread with an illustrated timeline.'),
       sleepPhoto('sleep-around-the-world', 'The folded booklet transitions from the sleep-history timeline to a world map of sleep practices.'),
-      { type: 'text', heading: 'The folded form' },
+      {
+        type: 'text',
+        heading: 'The folded form',
+        text: [
+          'I combined data visualization with photographic collage, using deep blue to evoke nighttime and soft, hazy lettering to suggest the visual quality of dreams. The shaped cover opens to reveal the first square panel. From there, readers can move through the accordion one spread at a time or unfold several panels to compare them side by side. The historical collage and world map each run across a fold, so opening the spread reveals the full image and the relationships within it.',
+        ],
+      },
+      sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.'),
+      sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707),
       sleepHover,
+      {
+        type: 'text',
+        heading: 'A week of observing sleep',
+        text: [
+          'The project is designed for general readers who want to understand their own sleep patterns. By putting individual experiences alongside examples from different times, places, and working conditions, the booklet gives readers a way to think about both the habits they can adjust and the circumstances that shape their opportunities for rest. The closing diary turns that broader story into something they can observe in their own lives.',
+        ],
+      },
       sleepPhoto('booklet-in-the-round', 'A close-up of the standing booklet with pink Good Night lettering and overlapping blue panels.'),
     ],
   },
