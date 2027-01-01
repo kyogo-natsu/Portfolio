@@ -4,15 +4,16 @@ import {
   pixelAnimationPortfolio, weedPortfolio, wherePortfolio, zodiacPortfolio,
 } from './legacy-projects.js';
 
-const sleepPhoto = (name, alt) => ({
+const sleepPhoto = (name, alt, height = 1440) => ({
   type: 'image',
   src: `/media/enough-hours-enough-rest/${name}.webp`,
   srcset: `/media/enough-hours-enough-rest/${name}-mobile.webp 800w, /media/enough-hours-enough-rest/${name}.webp 2560w`,
   width: 2560,
-  height: 1440,
+  height,
   alt,
 });
-const sleepCover = sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.');
+const sleepCover = sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707);
+const sleepHover = sleepPhoto('accordion-hover', 'The sleep booklet standing open with its pink history spread in front of blue panels.', 1707);
 const sleepFoldout = sleepPhoto('full-foldout', 'The sleep booklet fully unfolded, showing its accordion structure and illustrated data panels.');
 
 // The array order is the display order in every category.
@@ -67,7 +68,7 @@ export const projects = [
     tags: ['Data Visualization', 'Information Design', 'Editorial Design'],
     summary: 'A foldout publication about how long we sleep and what shapes the quality of our rest.',
     cover: sleepCover,
-    featuredCovers: { alternate: sleepFoldout },
+    featuredCovers: { alternate: sleepHover },
     blocks: [
       {
         type: 'text',
@@ -78,6 +79,7 @@ export const projects = [
         ],
       },
       { type: 'text', heading: 'The physical foldout' },
+      sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.'),
       sleepFoldout,
       { type: 'text', heading: 'Selected spreads' },
       sleepPhoto('sleep-across-ages', 'The table of contents beside a bar chart comparing sleep duration across age groups.'),
