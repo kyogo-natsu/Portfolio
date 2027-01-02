@@ -238,7 +238,7 @@ export const pixelAnimationPortfolio = {
   workCover: pixel('work-cover', 'A Pop Mart pixel character in a forest clearing.', 1440, 1080),
   blocks: [
     { type: 'link', href: 'https://miqian20.myportfolio.com/pixel-style-animation-project', label: 'Watch the animations' },
-    text('YayaLe Children’s Toothpaste',
+    text('Yayale Wormhole Adventure',
       'This first work is a video advertisement designed for Yayale Children\'s Toothpaste. The target audience for the product includes children under 12 years old and their parents. I drew inspiration from the brand\'s strategy guide, specifically the keyword “Wormhole Battle.” I chose a pixel art game style for the design, as it resonates with children\'s curiosity and interests. Moreover, this art style is easier for children to understand. For parents, pixel art evokes a sense of nostalgia, adding an emotional connection to the advertisement.'),
     {
       type: 'image-grid',
@@ -251,7 +251,7 @@ export const pixelAnimationPortfolio = {
     },
     pixel('yayale-character-transparent', 'The YayaLe pixel character and four walking poses.', 2560, 1440),
     pixel('yayale-sprites-transparent', 'Three pixel-art germ enemies inspired by Streptococcus, Lactobacillus, and Actinomyces.', 2560, 1000),
-    text('Pop Mart'),
+    text('Zsiga’s Adventure'),
     pixel('pop-mart-character', 'Pop Mart character design and sample settings for the pixel animation.'),
     {
       type: 'video',
