@@ -250,6 +250,18 @@ export const pixelAnimationPortfolio = {
     },
     pixel('yayale-character', 'Pipi, the YayaLe mascot, with three pixel-art poses against a gradient background.'),
     pixel('yayale-sprites-transparent', 'Three pixel-art germ enemies inspired by Streptococcus, Lactobacillus, and Actinomyces.', 2560, 1000),
+    {
+      type: 'video',
+      src: '/media/pixel-style-animation-project/yayale-full-animation.mp4',
+      poster: '/media/pixel-style-animation-project/yayale-walk-still.webp',
+      mime: 'video/mp4',
+      width: 1906,
+      height: 1080,
+      autoplay: true,
+      loop: false,
+      alt: 'Full Yayale Wormhole Adventure pixel-art animation.',
+      caption: 'Full Yayale Wormhole Adventure animation',
+    },
     text('Zsiga’s Adventure'),
     pixel('pop-mart-character', 'Pop Mart character design and sample settings for the pixel animation.'),
     {
