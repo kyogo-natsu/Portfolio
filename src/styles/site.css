@@ -312,6 +312,17 @@ img, video { display: block; width: 100%; height: auto; }
 .actions:empty { display: none; }
 .action { gap: .55rem; }
 .detail-media { margin-bottom: var(--space-lg); }
+.detail-media img[src$="/yayale-sprites-transparent.webp"] {
+  background: linear-gradient(
+    180deg,
+    #000 0%,
+    #062608 24%,
+    #0a2e46 40%,
+    #1c2d80 56%,
+    #613e8d 74%,
+    #ce509f 100%
+  );
+}
 .detail-image-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
