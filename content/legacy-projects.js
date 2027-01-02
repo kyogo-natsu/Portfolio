@@ -248,7 +248,7 @@ export const pixelAnimationPortfolio = {
         pixelLoop('yayale-attack', 'The YayaLe character swings a toothbrush at a pink germ.'),
       ],
     },
-    pixel('yayale-character-transparent', 'The YayaLe pixel character and four walking poses.', 2560, 1440),
+    pixel('yayale-character', 'Pipi, the YayaLe mascot, with three pixel-art poses against a gradient background.'),
     pixel('yayale-sprites-transparent', 'Three pixel-art germ enemies inspired by Streptococcus, Lactobacillus, and Actinomyces.', 2560, 1000),
     text('Zsiga’s Adventure'),
     pixel('pop-mart-character', 'Pop Mart character design and sample settings for the pixel animation.'),
