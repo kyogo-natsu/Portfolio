@@ -405,7 +405,12 @@ img, video { display: block; width: 100%; height: auto; }
 }
 .detail-text { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-md); padding-bottom: var(--space-lg); }
 .detail-text p { max-width: 60ch; color: var(--copy); }
-.detail-text--body { display: block; }
+.detail-text--body {
+  display: block;
+  border-top: 0;
+  text-align: center;
+}
+.detail-text--body p { max-width: 82ch; margin-inline: auto; }
 
 .project-detail-page .back-link { color: var(--yellow); }
 .project-detail-page [data-work-return] { font-family: var(--font-label); }
