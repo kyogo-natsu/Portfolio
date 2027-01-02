@@ -136,6 +136,38 @@ if (pixelTitle && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const wordmark = document.querySelector('[data-wordmark]');
 if (wordmark) setupWordmark(wordmark);
 
+const detail = document.querySelector('.project-detail-page .detail');
+if (detail && !location.hash && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const blocks = detail.querySelectorAll(`
+    :scope > :not(.blue-project-section, .interaction-walkthrough, .project-gallery-tiles, [aria-labelledby="interaction-demo"]),
+    :scope > .blue-project-section > :not(.blue-project-gallery),
+    .blue-project-gallery > *,
+    :scope > [aria-labelledby="interaction-demo"] > *,
+    :scope > .interaction-walkthrough > :not(.interaction-clips),
+    .interaction-clips > *,
+    .project-gallery-tiles > .card > .project-gallery-trigger
+  `);
+  const restoredPosition = window.scrollY > 0
+    || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  const observer = new IntersectionObserver((entries) => {
+    const entering = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    for (const [index, { target }] of entering.entries()) {
+      target.style.setProperty('--detail-reveal-delay', `${Math.min(index, 4) * 85}ms`);
+      target.dataset.detailReveal = 'shown';
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '0px 0px 24px 0px' });
+
+  for (const block of blocks) {
+    const bounds = block.getBoundingClientRect();
+    if (bounds.bottom <= 0 || (restoredPosition && bounds.top < window.innerHeight)) continue;
+    block.dataset.detailReveal = 'pending';
+    observer.observe(block);
+  }
+}
+
 for (const trigger of document.querySelectorAll('[data-project-open]')) {
   const viewer = document.getElementById(trigger.dataset.projectOpen);
   const scroller = viewer.querySelector('.project-viewer-scroll');
