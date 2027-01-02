@@ -89,7 +89,6 @@ export const projects = [
       sleepPhoto('sleep-around-the-world', 'The folded booklet transitions from the sleep-history timeline to a world map of sleep practices.'),
       {
         type: 'text',
-        heading: 'The folded form',
         text: [
           'I combined data visualization with photographic collage, using deep blue to evoke nighttime and soft, hazy lettering to suggest the visual quality of dreams. The shaped cover opens to reveal the first square panel. From there, readers can move through the accordion one spread at a time or unfold several panels to compare them side by side. The historical collage and world map each run across a fold, so opening the spread reveals the full image and the relationships within it.',
         ],
@@ -97,14 +96,13 @@ export const projects = [
       sleepPhoto('booklet-cover', 'The closed blue and lilac sleep booklet with bold die-cut cover lettering.'),
       sleepPhoto('accordion-cover', 'The blue and pink sleep booklet unfolded into a long accordion on a light backdrop.', 1707),
       sleepHover,
+      sleepPhoto('booklet-in-the-round', 'A close-up of the standing booklet with pink Good Night lettering and overlapping blue panels.'),
       {
         type: 'text',
-        heading: 'A week of observing sleep',
         text: [
           'The project is designed for general readers who want to understand their own sleep patterns. By putting individual experiences alongside examples from different times, places, and working conditions, the booklet gives readers a way to think about both the habits they can adjust and the circumstances that shape their opportunities for rest. The closing diary turns that broader story into something they can observe in their own lives.',
         ],
       },
-      sleepPhoto('booklet-in-the-round', 'A close-up of the standing booklet with pink Good Night lettering and overlapping blue panels.'),
     ],
   },
   {

@@ -405,6 +405,7 @@ img, video { display: block; width: 100%; height: auto; }
 }
 .detail-text { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: var(--space-md); padding-bottom: var(--space-lg); }
 .detail-text p { max-width: 60ch; color: var(--copy); }
+.detail-text--body { display: block; }
 
 .project-detail-page .back-link { color: var(--yellow); }
 .project-detail-page [data-work-return] { font-family: var(--font-label); }

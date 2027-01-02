@@ -42,6 +42,7 @@ export function workPage(projects) {
 }
 
 function detailText(heading, text, id) {
+  if (!heading) return `<div class="detail-text detail-text--body">${paragraphs(text)}</div>`;
   const title = `<h2${id ? ` id="${esc(id)}"` : ''}>${esc(heading)}</h2>`;
   return `<section class="detail-text">
     ${title}${text?.length ? `<div>${paragraphs(text)}</div>` : ''}
